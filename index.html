@@ -3,26 +3,26 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TomTom TOWNS — 遊びながら学べるクイズゲーム集</title>
+<title>Tommy-Go — 遊びながら学べるクイズゲーム集</title>
 
 <!-- SEO -->
-<meta name="description" content="TomTom TOWNS（とみやんのゲームランド）は、囲碁・テニス・サッカー・野球・クイズ・歴史・文化・地理・旅行・語学・ビジネス・テクノロジー・エンタメなど68種類のゲームが無料で遊べるポータルサイトです。遊びながら楽しく知識が身につきます。">
-<meta name="keywords" content="クイズゲーム,囲碁クイズ,地理クイズ,テニスクイズ,サッカークイズ,バレーボールクイズ,韓国語クイズ,株式クイズ,映画クイズ,五島列島クイズ,高千穂クイズ,無料ゲーム,とみやん,TomTom TOWNS,Tommy-Go,とみやんのゲームランド">
+<meta name="description" content="Tommy-Go（とみやんのゲームランド）は、囲碁・テニス・サッカー・野球・クイズ・歴史・文化・地理・旅行・語学・ビジネス・テクノロジー・エンタメなど68種類のゲームが無料で遊べるポータルサイトです。遊びながら楽しく知識が身につきます。">
+<meta name="keywords" content="クイズゲーム,囲碁クイズ,地理クイズ,テニスクイズ,サッカークイズ,バレーボールクイズ,韓国語クイズ,株式クイズ,映画クイズ,五島列島クイズ,高千穂クイズ,無料ゲーム,とみやん,Tommy-Go,とみやんのゲームランド">
 <meta name="author" content="Tommy (とみやん)">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://pecpec37-gift.github.io/portal/">
 
 <!-- OGP（SNSシェア時の表示） -->
 <meta property="og:type" content="website">
-<meta property="og:title" content="TomTom TOWNS — 遊びながら学べるクイズゲーム集">
+<meta property="og:title" content="Tommy-Go — 遊びながら学べるクイズゲーム集">
 <meta property="og:description" content="囲碁・地理・テニス・サッカーなど12種類のクイズゲームが無料で遊べます。遊びながら楽しく知識が身につくゲームコレクション。">
 <meta property="og:url" content="https://pecpec37-gift.github.io/portal/">
 <meta property="og:locale" content="ja_JP">
-<meta property="og:site_name" content="TomTom TOWNS">
+<meta property="og:site_name" content="Tommy-Go">
 
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="TomTom TOWNS — 遊びながら学べるクイズゲーム集">
+<meta name="twitter:title" content="Tommy-Go — 遊びながら学べるクイズゲーム集">
 <meta name="twitter:description" content="囲碁・地理・テニス・サッカーなど12種類のクイズゲームが無料で遊べます。">
 <!-- Google Analytics -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-DYGBJDX1JV"></script>
@@ -169,7 +169,7 @@
   .player-section { background: var(--ink); border-top: 1px solid rgba(250,248,243,0.06); }
   .player-inner { max-width: 1100px; margin: 0 auto; padding: 20px 24px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
   .player-label { font-family: 'Share Tech Mono', monospace; font-size: 10px; letter-spacing: 0.18em; color: rgba(250,248,243,0.4); text-transform: uppercase; white-space: nowrap; }
-  .player-input { flex: 1; min-width: 100px; max-width: 200px; background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.15); border-radius: 3px; padding: 8px 12px; font-family: 'Noto Sans JP', sans-serif; font-size: 13px; color: var(--paper); outline: none; transition: border-color 0.15s; }
+  .player-input { flex: 1; min-width: 160px; max-width: 280px; background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.15); border-radius: 3px; padding: 8px 12px; font-family: 'Noto Sans JP', sans-serif; font-size: 13px; color: var(--paper); outline: none; transition: border-color 0.15s; }
   .player-input::placeholder { color: rgba(255,255,255,0.25); }
   .player-input:focus { border-color: rgba(240,208,96,0.5); }
   .player-save-btn { font-family: 'Share Tech Mono', monospace; font-size: 10px; letter-spacing: 0.12em; padding: 8px 16px; background: none; border: 1px solid rgba(240,208,96,0.35); color: var(--gold2); border-radius: 3px; cursor: pointer; transition: all 0.15s; white-space: nowrap; }
@@ -265,15 +265,6 @@ a.ranking-row:hover .popular-go{opacity:1;}
 .bt-player-name{flex:1;font-family:'Zen Kaku Gothic New',sans-serif;font-weight:700;font-size:16px;}
 .bt-player-tag{font-family:'Share Tech Mono',monospace;font-size:10px;letter-spacing:.08em;color:rgba(250,248,243,.5);}
 .bt-player-pick{font-family:'Share Tech Mono',monospace;font-size:11px;color:#f4d06a;}
-.bt-player.pickable.selected{border-color:#f4d06a;background:rgba(244,208,106,.12);}
-.bt-check{width:24px;height:24px;border-radius:50%;border:2px solid rgba(250,248,243,.3);display:flex;align-items:center;justify-content:center;font-size:13px;color:#1a1512;font-weight:900;flex-shrink:0;}
-.bt-player.pickable.selected .bt-check{background:#f4d06a;border-color:#f4d06a;}
-.bt-countpick{display:flex;align-items:center;justify-content:center;gap:10px;margin:2px 0 16px;}
-.bt-countpick .lbl{font-family:'Share Tech Mono',monospace;font-size:12px;color:rgba(250,248,243,.6);}
-.bt-seg{display:inline-flex;border:1px solid rgba(250,248,243,.22);border-radius:8px;overflow:hidden;}
-.bt-seg-btn{background:transparent;color:rgba(250,248,243,.7);border:none;padding:8px 18px;font-family:'Zen Kaku Gothic New',sans-serif;font-weight:900;font-size:15px;cursor:pointer;}
-.bt-seg-btn.active{background:#f4d06a;color:#1a1512;}
-.bt-btn[disabled]{opacity:.4;cursor:not-allowed;filter:none;transform:none;}
 .bt-empty{text-align:center;font-family:'Share Tech Mono',monospace;font-size:11px;color:rgba(250,248,243,.4);padding:24px;line-height:1.8;}
 .bt-spinner{width:14px;height:14px;border:2px solid rgba(250,248,243,.2);border-top-color:#f4d06a;border-radius:50%;display:inline-block;animation:btspin 0.8s linear infinite;vertical-align:middle;}
 @keyframes btspin{to{transform:rotate(360deg);}}
@@ -297,20 +288,6 @@ a.ranking-row:hover .popular-go{opacity:1;}
 .bt-verdict.win{color:#f4d06a;}
 .bt-verdict.lose{color:#ff7a90;}
 .bt-verdict.draw{color:#9fd6c0;}
-
-  /* ===== ゲーム検索 ===== */
-  .search-section { max-width: 1100px; margin: 0 auto; padding: 26px 24px 0; }
-  .search-inner { display: flex; align-items: center; gap: 10px; background: var(--paper2); border: 1px solid var(--border); border-radius: 10px; padding: 12px 16px; transition: border-color 0.15s, box-shadow 0.15s; }
-  .search-inner:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(192,57,43,0.10); }
-  .search-icon { font-size: 16px; opacity: 0.7; line-height: 1; flex-shrink: 0; }
-  .search-input { flex: 1; min-width: 0; border: none; background: none; outline: none; font-family: 'Noto Sans JP', sans-serif; font-size: 15px; color: var(--ink); }
-  .search-input::placeholder { color: var(--ink3); }
-  .search-input::-webkit-search-cancel-button { -webkit-appearance: none; }
-  .search-clear { flex-shrink: 0; border: none; background: none; color: var(--ink3); font-size: 14px; cursor: pointer; padding: 4px 7px; line-height: 1; border-radius: 6px; font-family: inherit; }
-  .search-clear:hover { color: var(--ink); background: rgba(26,26,26,0.06); }
-  .search-hint { font-family: 'Share Tech Mono', monospace; font-size: 10px; letter-spacing: 0.06em; color: var(--ink3); margin: 8px 2px 0; }
-  .search-empty { max-width: 1100px; margin: 10px auto 0; padding: 40px 24px; text-align: center; font-family: 'Noto Sans JP', sans-serif; font-size: 14px; line-height: 1.9; color: var(--ink3); }
-  @media (max-width: 560px) { .search-section { padding: 18px 16px 0; } .search-input { font-size: 14px; } }
 </style>
 <script src="https://pecpec37-gift.github.io/portal/battle.js"></script>
 </head>
@@ -320,9 +297,9 @@ a.ranking-row:hover .popular-go{opacity:1;}
   <div class="header-stripe"></div>
   <div class="header-inner">
     <div class="header-logo">
-      <span class="header-sub">TomTom's Appli Portal</span>
-      <h1 class="header-title">TomTom <span>TOWNS</span></h1>
-      <p class="header-tagline">研鑽錬磨できるかもしれないアプリコレクション</p>
+      <span class="header-sub">Tommy's Quiz Portal</span>
+      <h1 class="header-title">Tommy<span>-Go</span></h1>
+      <p class="header-tagline">遊びながら学べるゲームコレクション</p>
     </div>
     <div class="header-divider"></div>
     <div class="header-badge">
@@ -340,8 +317,9 @@ a.ranking-row:hover .popular-go{opacity:1;}
     </button>
     <div id="from-tommy-body" style="display:none;margin-top:12px;">
       <p class="message-text">
-        クイズやゲーム・ツールなど、思いついたアプリを作ってみました。
-        お役に立てれば幸いです。
+        囲碁・クイズ・地理・語学・株式…様々なジャンルのゲームを作ってみました。
+        どれも「遊びながら学べる」をコンセプトに、楽しく知識が身につくよう工夫しています。
+        これからも新しいゲームを増やしていく予定なので、ぜひお気に入りを見つけてください！
       </p>
     </div>
   </div>
@@ -361,7 +339,7 @@ function toggleTommyMsg() {
 <section class="player-section">
   <div class="player-inner">
     <span class="player-label">// Your Name</span>
-    <input class="player-input" id="player-input" type="text" maxlength="10" placeholder="プレーヤー名を入力（スタンプ獲得に必要）">
+    <input class="player-input" id="player-input" type="text" maxlength="20" placeholder="プレーヤー名を入力（スタンプ獲得に必要）">
     <button class="player-save-btn" id="player-save-btn">保存する</button>
     <span class="player-saved-msg" id="player-saved-msg">✓ 保存しました</span>
   </div>
@@ -418,10 +396,10 @@ function togglePopular() {
 <section class="ranking-section">
   <div class="ranking-inner">
     <button id="ranking-toggle-btn" onclick="toggleRanking()" style="display:flex;align-items:center;gap:10px;background:none;border:none;cursor:pointer;padding:0;width:100%;">
-      <div class="ranking-header" style="margin-bottom:0;flex:1;flex-wrap:nowrap;gap:10px;min-width:0;">
-        <span class="ranking-title" style="flex-shrink:0;"><span class="hanagata-stamp-sm" aria-hidden="true"></span> 花丸スタンプ TOP10</span>
-        <span class="ranking-sub" style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">// Hall of Fame</span>
-        <button id="stamp-help-btn" onclick="event.stopPropagation();document.getElementById('stamp-help-popup').classList.add('open')" style="background:rgba(250,248,243,0.1);border:1px solid rgba(250,248,243,0.2);color:rgba(250,248,243,0.6);font-family:'Share Tech Mono',monospace;font-size:12px;width:26px;height:26px;border-radius:50%;cursor:pointer;transition:all 0.15s;flex-shrink:0;" onmouseover="this.style.background='rgba(250,248,243,0.2)';this.style.color='white'" onmouseout="this.style.background='rgba(250,248,243,0.1)';this.style.color='rgba(250,248,243,0.6)'">?</button>
+      <div class="ranking-header" style="margin-bottom:0;flex:1;">
+        <span class="ranking-title"><span class="hanagata-stamp-sm" aria-hidden="true"></span> 花丸スタンプ TOP10</span>
+        <span class="ranking-sub">// Hall of Fame</span>
+        <button id="stamp-help-btn" onclick="event.stopPropagation();document.getElementById('stamp-help-popup').classList.add('open')" style="margin-left:auto;background:rgba(250,248,243,0.1);border:1px solid rgba(250,248,243,0.2);color:rgba(250,248,243,0.6);font-family:'Share Tech Mono',monospace;font-size:12px;width:26px;height:26px;border-radius:50%;cursor:pointer;transition:all 0.15s;flex-shrink:0;" onmouseover="this.style.background='rgba(250,248,243,0.2)';this.style.color='white'" onmouseout="this.style.background='rgba(250,248,243,0.1)';this.style.color='rgba(250,248,243,0.6)'">?</button>
       </div>
       <span id="ranking-arrow" style="font-family:'Share Tech Mono',monospace;font-size:12px;color:rgba(250,248,243,0.4);transition:transform 0.2s;flex-shrink:0;">▶</span>
     </button>
@@ -460,21 +438,12 @@ function toggleRanking() {
 }
 </script>
 
-<section class="search-section">
-  <div class="search-inner">
-    <span class="search-icon">&#x1F50D;</span>
-    <input type="search" id="game-search" class="search-input" placeholder="ゲームを検索（例：囲碁、憲法、漢字、テニス、牛…）" autocomplete="off" aria-label="ゲームを検索">
-    <button type="button" id="search-clear" class="search-clear" aria-label="検索をクリア" style="display:none;">&#x2715; クリア</button>
-  </div>
-  <div class="search-hint">// ゲーム名・説明・ジャンルからキーワード検索できます（スペース区切りで絞り込み）</div>
-</section>
-
 <section class="genre-section" id="genre-section">
   <h2 class="genre-heading">ジャンルを選ぶ</h2>
   <p class="genre-subheading">遊びたいジャンルを選んでください</p>
   <div class="genre-grid" id="genre-grid"></div>
   <div class="battle-mini">
-    <span class="battle-mini-label">🃏 神経衰弱・💬 名言クイズ・🔢 ヒット＆ブロー・🐂 薩摩牛クイズで対戦できます</span>
+    <span class="battle-mini-label">🃏 神経衰弱道場・💬 名言クイズ道場で対戦できます</span>
     <div class="battle-mini-btns">
       <button class="battle-mini-btn" onclick="btOpen()">⚔️ 対戦モード</button>
       <button class="battle-mini-btn" onclick="btOpenResults()">🏆 対戦結果</button>
@@ -485,7 +454,6 @@ function toggleRanking() {
 <nav class="filter-section is-hidden" role="navigation" aria-label="カテゴリフィルター">
   <div class="filter-inner">
     <button class="filter-btn active" data-filter="all">すべて</button>
-    <button class="filter-btn" data-filter="news">ニュース</button>
     <button class="filter-btn" data-filter="learning">学習・雑学</button>
     <button class="filter-btn" data-filter="kanken">漢字検定</button>
     <button class="filter-btn" data-filter="entertainment">エンタメ</button>
@@ -503,104 +471,14 @@ function toggleRanking() {
   <div class="section-label" id="grid-label">ALL GAMES — <span id="grid-count"></span> titles</div>
   <div class="games-grid" id="games-grid">
 
-    <a class="game-card" href="https://pecpec37-gift.github.io/portal/kusuriya-quiz.html" target="_blank" rel="noopener" data-cat="entertainment" data-key="kusuriya-quiz" data-new="true">
-      <div class="game-card-accent" style="background:#3f9d7a;"></div>
-      <div class="new-badge">NEW</div>
-      <div class="game-card-body">
-        <span class="game-card-tag" style="background:#f3e8ff;color:#7e22ce;">エンタメ</span>
-        <span class="game-card-icon">&#x1F33F;</span>
-        <h2 class="game-card-title">薬屋のひとりごとクイズ道場</h2>
-        <p class="game-card-desc">アニメ『薬屋のひとりごと』を4択で！登場人物・後宮・薬と毒・事件・主題歌・原作の6分野91問。100点以上で花丸。</p>
-      </div>
-      <div class="game-card-footer">
-        <div class="game-card-difficulty" aria-label="難易度: 中"><div class="diff-dot filled"></div><div class="diff-dot filled"></div><div class="diff-dot"></div></div>
-        <span class="game-card-play">PLAY <span class="play-arrow">&#x2192;</span></span>
-      </div>
-    </a>
-
-    <a class="game-card" href="https://pecpec37-gift.github.io/kojiki-quiz/" target="_blank" rel="noopener" data-cat="learning" data-key="kojiki-quiz" data-new="true">
-      <div class="game-card-accent" style="background:#d8402f;"></div>
-      <div class="new-badge">NEW</div>
-      <div class="game-card-body">
-        <span class="game-card-tag" style="background:#e3edf7;color:#1e3a5f;">学習・雑学</span>
-        <span class="game-card-icon">&#x26E9;&#xFE0F;</span>
-        <h2 class="game-card-title">古事記クイズ道場</h2>
-        <p class="game-card-desc">日本最古の歴史書『古事記』を4択クイズで！国生み・天岩戸・出雲神話・天孫降臨・ヤマトタケルまで全56問。答えと解説をめくる学習モードつき。</p>
-      </div>
-      <div class="game-card-footer">
-        <div class="game-card-difficulty" aria-label="難易度: 中"><div class="diff-dot filled"></div><div class="diff-dot filled"></div><div class="diff-dot"></div></div>
-        <span class="game-card-play">PLAY <span class="play-arrow">&#x2192;</span></span>
-      </div>
-    </a>
-
-    <a class="game-card" href="https://pecpec37-gift.github.io/seiji-quiz/" target="_blank" rel="noopener" data-cat="learning" data-key="seiji-quiz" data-new="true">
-      <div class="game-card-accent" style="background:#c0392b;"></div>
-      <div class="new-badge">NEW</div>
-      <div class="game-card-body">
-        <span class="game-card-tag" style="background:#e3edf7;color:#1e3a5f;">学習・雑学</span>
-        <span class="game-card-icon">&#x1F3DB;&#xFE0F;</span>
-        <h2 class="game-card-title">政治クイズ道場</h2>
-        <p class="game-card-desc">国会・内閣・選挙・憲法・司法を4択クイズで！公民のきほんから2026年10月時点の内閣まで全61問。答えと解説をめくる学習モードつき。</p>
-      </div>
-      <div class="game-card-footer">
-        <div class="game-card-difficulty" aria-label="難易度: 中"><div class="diff-dot filled"></div><div class="diff-dot filled"></div><div class="diff-dot"></div></div>
-        <span class="game-card-play">PLAY <span class="play-arrow">&#x2192;</span></span>
-      </div>
-    </a>
-
-    <a class="game-card" href="https://pecpec37-gift.github.io/kanji-cross/" target="_blank" rel="noopener" data-cat="learning" data-key="kanji-cross" data-new="true">
-      <div class="game-card-accent" style="background:#0f766e;"></div>
-      <div class="new-badge">NEW</div>
-      <div class="game-card-body">
-        <span class="game-card-tag" style="background:#e3edf7;color:#1e3a5f;">学習・雑学</span>
-        <span class="game-card-icon">&#x1F004;&#xFE0F;</span>
-        <h2 class="game-card-title">漢字十字クロス</h2>
-        <p class="game-card-desc">真ん中の□に漢字を1文字入れて、4つの二字熟語を完成させるひらめきパズル！1問60秒、10問・20問・全50問から挑戦できます。</p>
-      </div>
-      <div class="game-card-footer">
-        <div class="game-card-difficulty" aria-label="難易度: 中"><div class="diff-dot filled"></div><div class="diff-dot filled"></div><div class="diff-dot"></div></div>
-        <span class="game-card-play">PLAY <span class="play-arrow">&#x2192;</span></span>
-      </div>
-    </a>
-
-    <a class="game-card" href="https://pecpec37-gift.github.io/portal/life-mandala.html" target="_blank" rel="noopener" data-cat="other" data-key="life-mandala" data-new="true">
-      <div class="game-card-accent" style="background:#4338ca;"></div>
+    <a class="game-card" href="https://pecpec37-gift.github.io/satsuma-beef-quiz-dojo/" target="_blank" rel="noopener" data-cat="other" data-key="satsuma-beef-quiz-dojo" data-new="true">
+      <div class="game-card-accent" style="background:#9a3412;"></div>
       <div class="new-badge">NEW</div>
       <div class="game-card-body">
         <span class="game-card-tag" style="background:#e0e7ff;color:#3730a3;">おまけ</span>
-        <span class="game-card-icon">&#x1F338;</span>
-        <h2 class="game-card-title">人生マンダラ</h2>
-        <p class="game-card-desc">「幸福な人生を歩む」を中心に、家族・友人・健康・仕事・趣味・学びの8分野を81マスで見える化。暮らしながら行動目標を追加・更新し、振り返りを記録できます。</p>
-      </div>
-      <div class="game-card-footer">
-        <div class="game-card-difficulty" aria-label="便利ツール"><div class="diff-dot filled"></div><div class="diff-dot"></div><div class="diff-dot"></div></div>
-        <span class="game-card-play">OPEN <span class="play-arrow">&#x2192;</span></span>
-      </div>
-    </a>
-
-    <a class="game-card" href="https://pecpec37-gift.github.io/FlowMind/" target="_blank" rel="noopener" data-cat="other" data-key="FlowMind" data-new="true">
-      <div class="game-card-accent" style="background:#6366f1;"></div>
-      <div class="new-badge">NEW</div>
-      <div class="game-card-body">
-        <span class="game-card-tag" style="background:#e0e7ff;color:#3730a3;">おまけ</span>
-        <span class="game-card-icon">&#x1F32C;&#xFE0F;</span>
-        <h2 class="game-card-title">心のエール</h2>
-        <p class="game-card-desc">毎日の呼吸に合わせて、心にそっと届くアファメーション。１４カテゴリーの肯定の言葉と環境音で、静かに整えるお守りのようなアプリ。</p>
-      </div>
-      <div class="game-card-footer">
-        <div class="game-card-difficulty" aria-label="おだやか"><div class="diff-dot filled"></div><div class="diff-dot"></div><div class="diff-dot"></div></div>
-        <span class="game-card-play">OPEN <span class="play-arrow">&#x2192;</span></span>
-      </div>
-    </a>
-
-    <a class="game-card" href="https://pecpec37-gift.github.io/nazomoji/" target="_blank" rel="noopener" data-cat="other" data-key="nazomoji" data-new="true">
-      <div class="game-card-accent" style="background:#8b5cf6;"></div>
-      <div class="new-badge">NEW</div>
-      <div class="game-card-body">
-        <span class="game-card-tag" style="background:#e0e7ff;color:#3730a3;">おまけ</span>
-        <span class="game-card-icon">&#x1F9E9;</span>
-        <h2 class="game-card-title">何て読む？ 図案クイズ道場</h2>
-        <p class="game-card-desc">デザインされた図案文字を「何て読む？」と当てるひらめき勝負のクイズ。目のつけどころがカギ！すきま時間の頭の体操にもぴったり。</p>
+        <span class="game-card-icon">&#x1F402;</span>
+        <h2 class="game-card-title">薩摩牛クイズ道場</h2>
+        <p class="game-card-desc">薩摩牛と鹿児島黒牛の世界を早押しクイズで！全５ジャンル・１５０問超。正解で時間が延び、１００点以上で🌸花丸スタンプを獲得。</p>
       </div>
       <div class="game-card-footer">
         <div class="game-card-difficulty" aria-label="難易度: 中"><div class="diff-dot filled"></div><div class="diff-dot filled"></div><div class="diff-dot"></div></div>
@@ -623,14 +501,14 @@ function toggleRanking() {
       </div>
     </a>
 
-    <a class="game-card" href="https://pecpec37-gift.github.io/satsuma-beef-quiz-dojo/" target="_blank" rel="noopener" data-cat="other" data-key="satsuma-beef-quiz-dojo" data-new="true">
-      <div class="game-card-accent" style="background:#9a3412;"></div>
+    <a class="game-card" href="https://pecpec37-gift.github.io/nazomoji/" target="_blank" rel="noopener" data-cat="other" data-key="nazomoji" data-new="true">
+      <div class="game-card-accent" style="background:#8b5cf6;"></div>
       <div class="new-badge">NEW</div>
       <div class="game-card-body">
         <span class="game-card-tag" style="background:#e0e7ff;color:#3730a3;">おまけ</span>
-        <span class="game-card-icon">&#x1F402;</span>
-        <h2 class="game-card-title">薩摩牛クイズ道場</h2>
-        <p class="game-card-desc">薩摩牛と鹿児島黒牛の世界を早押しクイズで！全５ジャンル・１５０問超。正解で時間が延び、１００点以上で🌸花丸スタンプを獲得。</p>
+        <span class="game-card-icon">&#x1F9E9;</span>
+        <h2 class="game-card-title">何て読む？ 図案クイズ道場</h2>
+        <p class="game-card-desc">デザインされた図案文字を「何て読む？」と当てるひらめき勝負のクイズ。目のつけどころがカギ！すきま時間の頭の体操にもぴったり。</p>
       </div>
       <div class="game-card-footer">
         <div class="game-card-difficulty" aria-label="難易度: 中"><div class="diff-dot filled"></div><div class="diff-dot filled"></div><div class="diff-dot"></div></div>
@@ -668,18 +546,18 @@ function toggleRanking() {
       </div>
     </a>
 
-    <a class="game-card" href="https://pecpec37-gift.github.io/bosai-quiz-dojo/" target="_blank" rel="noopener" data-cat="other" data-key="bosai-quiz-dojo" data-new="true">
-      <div class="game-card-accent" style="background:#059669;"></div>
+    <a class="game-card" href="https://pecpec37-gift.github.io/FlowMind/" target="_blank" rel="noopener" data-cat="other" data-key="FlowMind" data-new="true">
+      <div class="game-card-accent" style="background:#6366f1;"></div>
       <div class="new-badge">NEW</div>
       <div class="game-card-body">
         <span class="game-card-tag" style="background:#e0e7ff;color:#3730a3;">おまけ</span>
-        <span class="game-card-icon">&#x1F6E1;&#xFE0F;</span>
-        <h2 class="game-card-title">防災クイズ道場</h2>
-        <p class="game-card-desc">地震や災害への備えを早押しクイズで！4択＋○×の10問ミックス、正解で時間が延びる。楽しく学んで、正解率90%以上で🌸花丸スタンプを獲得。</p>
+        <span class="game-card-icon">&#x1F32C;&#xFE0F;</span>
+        <h2 class="game-card-title">心のエール</h2>
+        <p class="game-card-desc">毎日の呼吸に合わせて、心にそっと届くアファメーション。１４カテゴリーの肯定の言葉と環境音で、静かに整えるお守りのようなアプリ。</p>
       </div>
       <div class="game-card-footer">
-        <div class="game-card-difficulty" aria-label="難易度: 中"><div class="diff-dot filled"></div><div class="diff-dot filled"></div><div class="diff-dot"></div></div>
-        <span class="game-card-play">PLAY <span class="play-arrow">&#x2192;</span></span>
+        <div class="game-card-difficulty" aria-label="おだやか"><div class="diff-dot filled"></div><div class="diff-dot"></div><div class="diff-dot"></div></div>
+        <span class="game-card-play">OPEN <span class="play-arrow">&#x2192;</span></span>
       </div>
     </a>
 
@@ -767,96 +645,6 @@ function toggleRanking() {
       <div class="game-card-footer">
         <div class="game-card-difficulty" aria-label="難易度: 中"><div class="diff-dot filled"></div><div class="diff-dot filled"></div><div class="diff-dot"></div></div>
         <span class="game-card-play">PLAY <span class="play-arrow">&#x2192;</span></span>
-      </div>
-    </a>
-
-    <a class="game-card" href="https://pecpec37-gift.github.io/court-checker/" target="_blank" rel="noopener" data-cat="sports" data-key="court-checker" data-new="true">
-      <div class="game-card-accent" style="background:#0d9488;"></div>
-      <div class="new-badge">NEW</div>
-      <div class="game-card-body">
-        <span class="game-card-tag" style="background:#ccfbf1;color:#115e59;">スポーツ</span>
-        <span class="game-card-icon">&#x1F3BE;</span>
-        <h2 class="game-card-title">福岡市テニスコート 空き状況</h2>
-        <p class="game-card-desc">福岡市の公営テニスコート（舞鶴・汐井・西南杜の湖畔）の空きコマを自動チェック！前回からの増加や2時間以上のまとまった空きもひと目で分かる確認ツール。</p>
-      </div>
-      <div class="game-card-footer">
-        <div class="game-card-difficulty" aria-label="便利ツール"><div class="diff-dot filled"></div><div class="diff-dot"></div><div class="diff-dot"></div></div>
-        <span class="game-card-play">OPEN <span class="play-arrow">&#x2192;</span></span>
-      </div>
-    </a>
-
-    <a class="game-card" href="https://pecpec37-gift.github.io/yodogawa-tennis/" target="_blank" rel="noopener" data-cat="sports" data-key="yodogawa-tennis" data-new="true">
-      <div class="game-card-accent" style="background:#0369a1;"></div>
-      <div class="new-badge">NEW</div>
-      <div class="game-card-body">
-        <span class="game-card-tag" style="background:#dbeafe;color:#075985;">スポーツ</span>
-        <span class="game-card-icon">&#x1F3BE;</span>
-        <h2 class="game-card-title">空きテニスコートcheck_淀川河川敷</h2>
-        <p class="game-card-desc">淀川河川敷のテニスコートの空き状況をまとめてチェック！予約前の確認にそのまま使える、空きコート確認アプリ。</p>
-      </div>
-      <div class="game-card-footer">
-        <div class="game-card-difficulty" aria-label="便利ツール"><div class="diff-dot filled"></div><div class="diff-dot"></div><div class="diff-dot"></div></div>
-        <span class="game-card-play">OPEN <span class="play-arrow">&#x2192;</span></span>
-      </div>
-    </a>
-
-    <a class="game-card" href="https://pecpec37-gift.github.io/tennis-ai-coach/" target="_blank" rel="noopener" data-cat="sports" data-key="tennis-ai-coach" data-new="true">
-      <div class="game-card-accent" style="background:#15803d;"></div>
-      <div class="new-badge">NEW</div>
-      <div class="game-card-body">
-        <span class="game-card-tag" style="background:#e3f5ec;color:#15803d;">スポーツ</span>
-        <span class="game-card-icon">&#x1F3BE;</span>
-        <h2 class="game-card-title">テニスAIコーチ</h2>
-        <p class="game-card-desc">フォアハンドの動画をAIが10項目で採点！改善点を3つ提案し、再撮影で上達もチェックできるテニス練習アプリ（試作版）。</p>
-      </div>
-      <div class="game-card-footer">
-        <div class="game-card-difficulty" aria-label="試作版"><div class="diff-dot filled"></div><div class="diff-dot"></div><div class="diff-dot"></div></div>
-        <span class="game-card-play">OPEN <span class="play-arrow">&#x2192;</span></span>
-      </div>
-    </a>
-
-    <a class="game-card" href="https://pecpec37-gift.github.io/tennis-check/" target="_blank" rel="noopener" data-cat="sports" data-key="tennis-check" data-new="true">
-      <div class="game-card-accent" style="background:#15803d;"></div>
-      <div class="new-badge">NEW</div>
-      <div class="game-card-body">
-        <span class="game-card-tag" style="background:#e3f5ec;color:#15803d;">スポーツ</span>
-        <span class="game-card-icon">&#x2705;</span>
-        <h2 class="game-card-title">テニス上達チェック</h2>
-        <p class="game-card-desc">上達メモから今日意識することを☆で選んでプレー前に確認。プレー後は○△×で記録して、上達の具合をふり返れるテニス練習アプリ。</p>
-      </div>
-      <div class="game-card-footer">
-        <div class="game-card-difficulty" aria-label="便利ツール"><div class="diff-dot filled"></div><div class="diff-dot"></div><div class="diff-dot"></div></div>
-        <span class="game-card-play">OPEN <span class="play-arrow">&#x2192;</span></span>
-      </div>
-    </a>
-
-    <a class="game-card" href="https://pecpec37-gift.github.io/portal/tennis-mandala.html" target="_blank" rel="noopener" data-cat="sports" data-key="tennis-mandala" data-new="true">
-      <div class="game-card-accent" style="background:#1f6f4a;"></div>
-      <div class="new-badge">NEW</div>
-      <div class="game-card-body">
-        <span class="game-card-tag" style="background:#e2f1e6;color:#1f6f4a;">スポーツ</span>
-        <span class="game-card-icon">&#x1F3BE;</span>
-        <h2 class="game-card-title">テニス上達マンダラ</h2>
-        <p class="game-card-desc">81マスのマンダラチャートで「中級へ」の道を見える化！練習しながらマスを追加・更新し、重点項目と振り返りメモで上達を記録するスマホ向けツール。</p>
-      </div>
-      <div class="game-card-footer">
-        <div class="game-card-difficulty" aria-label="便利ツール"><div class="diff-dot filled"></div><div class="diff-dot"></div><div class="diff-dot"></div></div>
-        <span class="game-card-play">OPEN <span class="play-arrow">&#x2192;</span></span>
-      </div>
-    </a>
-
-    <a class="game-card" href="https://pecpec37-gift.github.io/portal/sub4-mandala.html" target="_blank" rel="noopener" data-cat="sports" data-key="sub4-mandala" data-new="true">
-      <div class="game-card-accent" style="background:#c2410c;"></div>
-      <div class="new-badge">NEW</div>
-      <div class="game-card-body">
-        <span class="game-card-tag" style="background:#ffe7d6;color:#9a3412;">スポーツ</span>
-        <span class="game-card-icon">&#x1F3C3;</span>
-        <h2 class="game-card-title">サブ4マンダラ</h2>
-        <p class="game-card-desc">フルマラソン4時間切りを81マスで見える化！ペース・補給・ケアなど8テーマの課題を練習しながら更新。大会日までのカウントダウン付き。</p>
-      </div>
-      <div class="game-card-footer">
-        <div class="game-card-difficulty" aria-label="便利ツール"><div class="diff-dot filled"></div><div class="diff-dot"></div><div class="diff-dot"></div></div>
-        <span class="game-card-play">OPEN <span class="play-arrow">&#x2192;</span></span>
       </div>
     </a>
 
@@ -959,21 +747,6 @@ function toggleRanking() {
       <div class="game-card-footer">
         <div class="game-card-difficulty" aria-label="難易度: 中"><div class="diff-dot filled"></div><div class="diff-dot filled"></div><div class="diff-dot"></div></div>
         <span class="game-card-play">PLAY <span class="play-arrow">&#x2192;</span></span>
-      </div>
-    </a>
-
-    <a class="game-card" href="https://pecpec37-gift.github.io/portal/igo-mandala.html" target="_blank" rel="noopener" data-cat="board" data-key="igo-mandala" data-new="true">
-      <div class="game-card-accent" style="background:#1a1a1a;"></div>
-      <div class="new-badge">NEW</div>
-      <div class="game-card-body">
-        <span class="game-card-tag" style="background:#1a1a1a;color:#faf8f3;">ボードゲーム</span>
-        <span class="game-card-icon">&#x26AB;</span>
-        <h2 class="game-card-title">囲碁上達マンダラ</h2>
-        <p class="game-card-desc">81マスのマンダラチャートで「初段」への道を見える化！詰碁・布石・ヨセなど8テーマの課題を対局や勉強しながら追加・更新し、重点と振り返りメモで上達を記録。</p>
-      </div>
-      <div class="game-card-footer">
-        <div class="game-card-difficulty" aria-label="便利ツール"><div class="diff-dot filled"></div><div class="diff-dot"></div><div class="diff-dot"></div></div>
-        <span class="game-card-play">OPEN <span class="play-arrow">&#x2192;</span></span>
       </div>
     </a>
 
@@ -1124,81 +897,6 @@ function toggleRanking() {
       <div class="game-card-footer">
         <div class="game-card-difficulty" aria-label="難易度: 中"><div class="diff-dot filled"></div><div class="diff-dot filled"></div><div class="diff-dot"></div></div>
         <span class="game-card-play">PLAY <span class="play-arrow">&#x2192;</span></span>
-      </div>
-    </a>
-
-    <a class="game-card" href="https://pecpec37-gift.github.io/GAFAM-News/" target="_blank" rel="noopener" data-cat="news" data-key="GAFAM-News" data-new="true">
-      <div class="game-card-accent" style="background:#d9822b;"></div>
-      <div class="new-badge">NEW</div>
-      <div class="game-card-body">
-        <span class="game-card-tag" style="background:#fef3c7;color:#b45309;">ニュース</span>
-        <span class="game-card-icon">🌅</span>
-        <h2 class="game-card-title">朝5分GAFAMニュース</h2>
-        <p class="game-card-desc">Google・Apple・Meta・Amazon・Microsoftの最新ニュースを、毎朝5分で読める日本語ダイジェストに。毎朝6時ごろ新しい号が届きます。</p>
-      </div>
-      <div class="game-card-footer">
-        <div class="game-card-difficulty" aria-label="便利ツール"><div class="diff-dot filled"></div><div class="diff-dot"></div><div class="diff-dot"></div></div>
-        <span class="game-card-play">READ <span class="play-arrow">&#x2192;</span></span>
-      </div>
-    </a>
-
-    <a class="game-card" href="https://pecpec37-gift.github.io/Cyber-News/" target="_blank" rel="noopener" data-cat="news" data-key="Cyber-News" data-new="true">
-      <div class="game-card-accent" style="background:#0f7c84;"></div>
-      <div class="new-badge">NEW</div>
-      <div class="game-card-body">
-        <span class="game-card-tag" style="background:#fef3c7;color:#b45309;">ニュース</span>
-        <span class="game-card-icon">🛡️</span>
-        <h2 class="game-card-title">朝5分サイバーNews</h2>
-        <p class="game-card-desc">攻撃・脆弱性・国内の被害・AI・規制・業界の動き。サイバーセキュリティの最新動向を毎朝5分で。記事ごとに「やること」付き。</p>
-      </div>
-      <div class="game-card-footer">
-        <div class="game-card-difficulty" aria-label="便利ツール"><div class="diff-dot filled"></div><div class="diff-dot"></div><div class="diff-dot"></div></div>
-        <span class="game-card-play">READ <span class="play-arrow">&#x2192;</span></span>
-      </div>
-    </a>
-
-    <a class="game-card" href="https://pecpec37-gift.github.io/PhysicalAI-News/" target="_blank" rel="noopener" data-cat="news" data-key="PhysicalAI-News" data-new="true">
-      <div class="game-card-accent" style="background:#5443c9;"></div>
-      <div class="new-badge">NEW</div>
-      <div class="game-card-body">
-        <span class="game-card-tag" style="background:#fef3c7;color:#b45309;">ニュース</span>
-        <span class="game-card-icon">🤖</span>
-        <h2 class="game-card-title">朝5分フィジカルAI</h2>
-        <p class="game-card-desc">人型ロボット・工場や物流のロボット・自動運転・ロボット用AI。フィジカルAIの最新情報と企業の動きを毎朝5分で。</p>
-      </div>
-      <div class="game-card-footer">
-        <div class="game-card-difficulty" aria-label="便利ツール"><div class="diff-dot filled"></div><div class="diff-dot"></div><div class="diff-dot"></div></div>
-        <span class="game-card-play">READ <span class="play-arrow">&#x2192;</span></span>
-      </div>
-    </a>
-
-    <a class="game-card" href="https://pecpec37-gift.github.io/FCCL-News/" target="_blank" rel="noopener" data-cat="news" data-key="FCCL-News" data-new="true">
-      <div class="game-card-accent" style="background:#c0392b;"></div>
-      <div class="new-badge">NEW</div>
-      <div class="game-card-body">
-        <span class="game-card-tag" style="background:#fef3c7;color:#b45309;">ニュース</span>
-        <span class="game-card-icon">💻</span>
-        <h2 class="game-card-title">FCCL-News朝刊</h2>
-        <p class="game-card-desc">パソコン業界や家電量販店の最新ニュースを、毎朝5分で読める日本語ダイジェストに。</p>
-      </div>
-      <div class="game-card-footer">
-        <div class="game-card-difficulty" aria-label="便利ツール"><div class="diff-dot filled"></div><div class="diff-dot"></div><div class="diff-dot"></div></div>
-        <span class="game-card-play">READ <span class="play-arrow">&#x2192;</span></span>
-      </div>
-    </a>
-
-    <a class="game-card" href="https://pecpec37-gift.github.io/US-News/" target="_blank" rel="noopener" data-cat="news" data-key="US-News" data-new="true">
-      <div class="game-card-accent" style="background:#a8322d;"></div>
-      <div class="new-badge">NEW</div>
-      <div class="game-card-body">
-        <span class="game-card-tag" style="background:#fef3c7;color:#b45309;">ニュース</span>
-        <span class="game-card-icon">🇺🇸</span>
-        <h2 class="game-card-title">朝5分USニュース</h2>
-        <p class="game-card-desc">ホワイトハウス・FRB・議会・最高裁などの公式発表をもとに、アメリカの重要な時事ニュースを毎朝5分で。日本への影響つき。</p>
-      </div>
-      <div class="game-card-footer">
-        <div class="game-card-difficulty" aria-label="便利ツール"><div class="diff-dot filled"></div><div class="diff-dot"></div><div class="diff-dot"></div></div>
-        <span class="game-card-play">READ <span class="play-arrow">&#x2192;</span></span>
       </div>
     </a>
 
@@ -1880,7 +1578,7 @@ function toggleRanking() {
 </main>
 
 <footer>
-  <span>TomTom TOWNS</span> &nbsp;|&nbsp; Games will keep growing!
+  <span>Tommy-Go</span> &nbsp;|&nbsp; Games will keep growing!
 </footer>
 
 <!-- ⭐ スタンプガイド ポップアップ -->
@@ -1997,27 +1695,17 @@ const KEY_VISITS = 'tomy_gl_visits';
 const KEY_CLICKS = 'tomy_gl_clicks';
 
 const GAME_NAMES = {
-  'kusuriya-quiz':  '薬屋のひとりごとクイズ道場',
-  'kanji-cross':    '漢字十字クロス',
-  'seiji-quiz':     '政治クイズ道場',
-  'kojiki-quiz':    '古事記クイズ道場',
   'sokudoku':       '速読道場',
   'satsuma-beef-quiz-dojo': '薩摩牛クイズ道場',
   'hitblow':        'ヒット＆ブロー推理道場',
   'nazomoji':       '何て読む？ 図案クイズ道場',
   'igo-capture':    '9路盤 石取りゲーム',
   'FlowMind':       '心のエール',
-  'GAFAM-News':     '朝5分GAFAMニュース',
-  'US-News':        '朝5分USニュース',
-  'Cyber-News':     '朝5分サイバーNews',
-  'PhysicalAI-News': '朝5分フィジカルAI',
-  'FCCL-News':      'FCCL-News朝刊',
   'igo-dojo':       '囲碁棋譜道場',
   'quiz-app':       '地理クイズ',
   'goto-ilands':    '五島列島クイズ道場',
   'takachiho-quiz': '高千穂クイズ道場',
   'tennis-quiz':    'テニスクイズ道場',
-  'tennis-check':   'テニス上達チェック',
   'soccer-quiz':    'サッカー選手クイズ',
   'korean-quiz':    '韓国語クイズ道場Part1',
   'korean-quiz-dojo-p2': '韓国語クイズ道場Part2',
@@ -2135,28 +1823,100 @@ function getLocalPopular(days) {
     .slice(0, 10);
 }
 
-/* GASへクリックを1件送信（JSONP: CORS回避 & 別タブ遷移でも完了する） */
-function sendClickToGas(key) {
+/* =========================================================
+   クリック集計（取りこぼし対策版）
+   - 送信待ちを localStorage の「送信箱(outbox)」に貯める
+   - JSONPで送信し、サーバーの確認(ok)が返って初めて箱から消す
+   - 失敗/未確認はページを開くたび・復帰するたびに自動で再送
+   - ページを閉じる瞬間は sendBeacon で最後のひと押し
+   - 各クリックに一意ID(cid)を付与 → サーバー側で重複排除するので
+     何度再送しても二重カウントされない
+   ========================================================= */
+const KEY_CLICK_OUTBOX = 'tomy_gl_click_outbox';
+const OUTBOX_MAX   = 300;   // 箱に残す上限（これより古いものは捨てる）
+const OUTBOX_TRIES = 30;    // この回数送っても確認が取れない項目は破棄（肥大化防止）
+
+function loadOutbox() {
   try {
-    if (!key || typeof GAS_BASE_URL !== 'string' || !GAS_BASE_URL) return;
-    const cbName = 'gasClickCb_' + Date.now() + '_' + Math.random().toString(36).slice(2);
-    const script = document.createElement('script');
-    let cleaned = false;
-    function cleanup() {
-      if (cleaned) return;
-      cleaned = true;
-      try { delete window[cbName]; } catch (e) { window[cbName] = undefined; }
-      try { if (script.parentNode) script.parentNode.removeChild(script); } catch (e) {}
+    const a = JSON.parse(localStorage.getItem(KEY_CLICK_OUTBOX) || '[]');
+    return Array.isArray(a) ? a : [];
+  } catch (e) { return []; }
+}
+function saveOutbox(a) {
+  try { localStorage.setItem(KEY_CLICK_OUTBOX, JSON.stringify(a.slice(-OUTBOX_MAX))); } catch (e) {}
+}
+function makeCid() {
+  return Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10);
+}
+
+/* 送信待ちに1件積んで、すぐ送信を試みる */
+function queueClick(key) {
+  if (!key) return;
+  const box = loadOutbox();
+  box.push({ cid: makeCid(), key: key, name: (GAME_NAMES[key] || key), ts: Date.now(), tries: 0 });
+  saveOutbox(box);
+  flushOutbox();
+}
+
+/* JSONPで1件送信。サーバーが ok を返したら onDone(true) */
+function sendClickJsonp(item, onDone) {
+  let done = false;
+  const cbName = 'gasClickCb_' + String(item.cid).replace(/[^a-zA-Z0-9]/g, '');
+  const script = document.createElement('script');
+  function cleanup() {
+    try { delete window[cbName]; } catch (e) { window[cbName] = undefined; }
+    try { if (script.parentNode) script.parentNode.removeChild(script); } catch (e) {}
+  }
+  const finish = (ok) => { if (done) return; done = true; cleanup(); onDone(ok); };
+  window[cbName] = function(res) { finish(!!(res && res.ok)); };
+  script.onerror = function() { finish(false); };
+  setTimeout(function() { finish(false); }, 8000);   // 8秒で未確認＝失敗扱い（箱には残す）
+  script.src = GAS_BASE_URL +
+    '?action=addClick' +
+    '&game=' + encodeURIComponent(item.key) +
+    '&name=' + encodeURIComponent(item.name) +
+    '&cid='  + encodeURIComponent(item.cid) +
+    '&callback=' + cbName;
+  document.body.appendChild(script);
+}
+
+/* 送信箱を先頭から順に送る（確認が取れたものだけ削除） */
+let outboxFlushing = false;
+function flushOutbox() {
+  if (outboxFlushing) return;
+  if (typeof GAS_BASE_URL !== 'string' || !GAS_BASE_URL) return;
+  let box = loadOutbox();
+  if (!box.length) return;
+  outboxFlushing = true;
+
+  const item = box[0];
+  box[0].tries = (box[0].tries || 0) + 1;
+  saveOutbox(box);
+
+  sendClickJsonp(item, function(ok) {
+    const b = loadOutbox();
+    const idx = b.findIndex(x => x.cid === item.cid);
+    if (ok) {
+      if (idx >= 0) { b.splice(idx, 1); saveOutbox(b); }        // 成功 → 削除
+    } else if (idx >= 0 && b[idx].tries >= OUTBOX_TRIES) {
+      b.splice(idx, 1); saveOutbox(b);                          // 見限り → 破棄
     }
-    window[cbName] = function() { cleanup(); };
-    script.onerror = cleanup;
-    setTimeout(cleanup, 10000);
-    script.src = GAS_BASE_URL +
-      '?action=addClick' +
-      '&game=' + encodeURIComponent(key) +
-      '&name=' + encodeURIComponent(GAME_NAMES[key] || key) +
-      '&callback=' + cbName;
-    document.body.appendChild(script);
+    outboxFlushing = false;
+    if (ok && loadOutbox().length) setTimeout(flushOutbox, 120); // 成功時のみ続けて次へ
+  });
+}
+
+/* ページを離れる瞬間：未送信をまとめて sendBeacon（確実に届く最後のひと押し） */
+function beaconFlush() {
+  try {
+    if (!navigator.sendBeacon || typeof GAS_BASE_URL !== 'string' || !GAS_BASE_URL) return;
+    const box = loadOutbox();
+    for (let i = 0; i < box.length; i++) {
+      const it = box[i];
+      const body = JSON.stringify({ action: 'addClick', game: it.key, name: it.name, cid: it.cid });
+      navigator.sendBeacon(GAS_BASE_URL, new Blob([body], { type: 'text/plain;charset=UTF-8' }));
+      // 確認は取れないので箱からは消さない（次回JSONPで確定／重複はサーバーが排除）
+    }
   } catch (e) {}
 }
 
@@ -2179,8 +1939,8 @@ function recordClick(key) {
   log[t][key] = (log[t][key] || 0) + 1;
   saveClickLog(log);
 
-  // (3) GASへ送信（全ユーザー合算の人気ランキング）
-  sendClickToGas(key);
+  // (3) サーバーへ送信（送信箱経由で確実に）
+  queueClick(key);
 }
 
 /* ---- game click count + URL登録 ---- */
@@ -2190,7 +1950,8 @@ document.querySelectorAll('.game-card[data-key]').forEach(card => {
     url:    card.getAttribute('href') || '',
     target: card.getAttribute('target') || '_self'
   };
-  card.addEventListener('click', () => recordClick(key));
+  card.addEventListener('click',    () => recordClick(key));                               // 左クリック / タップ / Ctrl・Cmd+クリック
+  card.addEventListener('auxclick', (e) => { if (e.button === 1) recordClick(key); });     // ホイール(中)クリック＝別タブで開く
 });
 
 /* 人気メニューTOP10の行クリック時（起動はhrefで行われ、ここではカウントのみ） */
@@ -2198,12 +1959,27 @@ function popularRowClick(key) {
   recordClick(key);
 }
 
+/* 人気ランキング行を中クリック（別タブ）した場合もカウント */
+document.addEventListener('auxclick', function(e) {
+  if (e.button !== 1) return;
+  const a = (e.target && e.target.closest) ? e.target.closest('a.ranking-row[data-key]') : null;
+  if (a && a.dataset.key) recordClick(a.dataset.key);
+});
+
+/* 送信箱の再送トリガー：表示完了・タブ復帰・離脱時 */
+window.addEventListener('load', function() { flushOutbox(); });
+document.addEventListener('visibilitychange', function() {
+  if (document.visibilityState === 'visible') flushOutbox();
+  else beaconFlush();
+});
+window.addEventListener('pagehide', beaconFlush);
+
 /* ---- filter ---- */
 const filterBtns = document.querySelectorAll('.filter-btn');
 const cards = document.querySelectorAll('.game-card');
 const label = document.getElementById('grid-label');
 const countEl = document.getElementById('game-count');
-const catLabels = { all:'ALL GAMES', news:'NEWS', board:'BOARD GAME', geo:'地理・旅行', sports:'SPORTS', learning:'学習・雑学', business:'BUSINESS', tech:'TECHNOLOGY', entertainment:'エンタメ', kanken:'漢字検定', other:'おまけ' };
+const catLabels = { all:'ALL GAMES', board:'BOARD GAME', geo:'地理・旅行', sports:'SPORTS', learning:'学習・雑学', business:'BUSINESS', tech:'TECHNOLOGY', entertainment:'エンタメ', kanken:'漢字検定', other:'おまけ' };
 
 function updateFilter(f) {
   let n = 0;
@@ -2225,7 +2001,6 @@ countEl.textContent = cards.length;
 /* ---- 2-step navigation: genre landing -> game list ---- */
 const GENRES = [
   { cat:'all',           name:'すべて',       icon:'🎲',  accent:'#1a1a1a' },
-  { cat:'news',          name:'ニュース',      icon:'📰',  accent:'#d97706' },
   { cat:'learning',      name:'学習・雑学',    icon:'📚',  accent:'#c0392b' },
   { cat:'kanken',        name:'漢字検定',      icon:'🖌️', accent:'#7c3aed' },
   { cat:'entertainment', name:'エンタメ',      icon:'🎬',  accent:'#db2777' },
@@ -2273,61 +2048,7 @@ function showGenreLanding(){
   filterSection.classList.add('is-hidden');
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
-document.getElementById('back-to-genres').addEventListener('click', backToLanding);
-
-/* ---- キーワード検索 ---- */
-const searchInput = document.getElementById('game-search');
-const searchClear = document.getElementById('search-clear');
-const cardSearchText = new Map();
-cards.forEach(c => {
-  const t = (c.querySelector('.game-card-title') || {}).textContent || '';
-  const d = (c.querySelector('.game-card-desc')  || {}).textContent || '';
-  const g = (c.querySelector('.game-card-tag')   || {}).textContent || '';
-  const k = c.dataset.key || '';
-  cardSearchText.set(c, (t + ' ' + d + ' ' + g + ' ' + k).toLowerCase());
-});
-let searchEmptyEl = null;
-function runSearch(raw){
-  const q = (raw || '').trim();
-  if (!q) { exitSearch(); return; }
-  searchClear.style.display = '';
-  genreSection.classList.add('is-hidden');
-  filterSection.classList.add('is-hidden');
-  gamesSection.classList.remove('is-hidden');
-  const terms = q.toLowerCase().split(/\s+/).filter(Boolean);
-  let n = 0;
-  cards.forEach(c => {
-    const text = cardSearchText.get(c) || '';
-    const ok = terms.every(t => text.indexOf(t) !== -1);
-    c.classList.toggle('hidden', !ok);
-    if (ok) n++;
-  });
-  label.textContent = '「' + q + '」の検索結果 — ' + n + ' 件';
-  if (!searchEmptyEl) {
-    searchEmptyEl = document.createElement('div');
-    searchEmptyEl.id = 'search-empty';
-    searchEmptyEl.className = 'search-empty';
-    gamesSection.appendChild(searchEmptyEl);
-  }
-  if (n === 0) {
-    searchEmptyEl.textContent = '🔍「' + q + '」に一致するゲームは見つかりませんでした。別のキーワードをお試しください。';
-    searchEmptyEl.style.display = '';
-  } else {
-    searchEmptyEl.style.display = 'none';
-  }
-}
-function exitSearch(){
-  if (searchInput) searchInput.value = '';
-  searchClear.style.display = 'none';
-  if (searchEmptyEl) searchEmptyEl.style.display = 'none';
-  cards.forEach(c => c.classList.remove('hidden'));
-  showGenreLanding();
-}
-// 「ジャンルに戻る」：検索中ならクリアも兼ねる
-function backToLanding(){ exitSearch(); }
-searchInput.addEventListener('input', function(){ runSearch(searchInput.value); });
-searchClear.addEventListener('click', function(){ exitSearch(); searchInput.focus(); });
-searchInput.addEventListener('keydown', function(e){ if (e.key === 'Escape') { exitSearch(); } });
+document.getElementById('back-to-genres').addEventListener('click', showGenreLanding);
 
 updateFilter('all');
 showGenreLanding();
@@ -2541,6 +2262,7 @@ function paintPopular(rows, listId, noteId, noteText) {
       const safeKey = String(g.key).replace(/[^a-zA-Z0-9_-]/g, '');
       return '<a class="ranking-row ' + rankClass + '" href="' + info.url + '"' +
              ' target="' + (info.target || '_self') + '" rel="noopener"' +
+             ' data-key="' + safeKey + '"' +
              ' onclick="popularRowClick(\'' + safeKey + '\')">' + inner + '</a>';
     }
     return '<div class="ranking-row ' + rankClass + '">' + inner + '</div>';
@@ -2601,17 +2323,9 @@ countVisit();
 
     <!-- ロビー -->
     <div class="bt-view" id="bt-view-lobby">
-      <p class="bt-lead">対戦人数を選び、相手をタップして選んでください。</p>
-      <div class="bt-countpick">
-        <span class="lbl">対戦人数</span>
-        <div class="bt-seg">
-          <button class="bt-seg-btn active" id="bt-seg-2" onclick="btSetCount(2)">2人</button>
-          <button class="bt-seg-btn" id="bt-seg-3" onclick="btSetCount(3)">3人</button>
-        </div>
-      </div>
+      <p class="bt-lead">対戦したい相手を選んでください。その後、ゲームを選択すると対戦が始まります。</p>
       <div class="bt-section-label">■ 対戦を待っているプレーヤー</div>
       <div class="bt-players" id="bt-players"></div>
-      <button class="bt-btn" id="bt-start-btn" style="display:none" disabled onclick="btConfirmOpponents()">対戦をはじめる ▶</button>
       <button class="bt-btn ghost" onclick="btClose()">ロビーから退出する</button>
     </div>
 
@@ -2627,7 +2341,7 @@ countVisit();
       <div class="bt-count-box">
         <div class="bt-count-vs"><span class="me" id="bt-count-me">あなた</span> <span style="opacity:.6">VS</span> <span class="op" id="bt-count-op">相手</span></div>
         <div class="bt-count-genre" id="bt-count-genre">テーマ：—</div>
-        <div class="bt-count-num" id="bt-count-num">5</div>
+        <div class="bt-count-num" id="bt-count-num">10</div>
         <div class="bt-count-msg">対戦者が決まりました。まもなく開始します！</div>
       </div>
     </div>
@@ -2693,26 +2407,10 @@ countVisit();
     });
   }
 
-  var lastList=[];              // 最新のロビー一覧（人数変更時の再描画用）
-  var battleCount=2;            // 対戦人数（2 or 3）
-  var selectedOpps=[];          // 選択中の相手 [{id,name}]
-
-  window.btSetCount=function(n){
-    battleCount=n; selectedOpps=[];
-    var b2=document.getElementById('bt-seg-2'), b3=document.getElementById('bt-seg-3');
-    if(b2)b2.classList.toggle('active',n===2);
-    if(b3)b3.classList.toggle('active',n===3);
-    renderPlayers(lastList);
-  };
-
   function renderPlayers(list){
-    lastList=list||[];
     var box=document.getElementById('bt-players');
-    var others=lastList.filter(function(p){return !p.self;});
-    var me=lastList.filter(function(p){return p.self;})[0];
-    // ロビーから抜けた相手は選択からも外す
-    selectedOpps=selectedOpps.filter(function(s){return others.some(function(o){return o.id===s.id;});});
-    var required=battleCount-1;
+    var others=list.filter(function(p){return !p.self;});
+    var me=list.filter(function(p){return p.self;})[0];
     var html='';
     if(me){
       html+='<div class="bt-player self"><div class="bt-player-avatar">🙋</div>'+
@@ -2723,44 +2421,19 @@ countVisit();
       html+='<div class="bt-empty"><span class="bt-spinner"></span> ほかのプレーヤーを待っています…<br>友だちにも「対戦モード」を開いてもらってください。</div>';
     } else {
       others.forEach(function(p){
-        var sel=selectedOpps.some(function(s){return s.id===p.id;});
-        html+='<div class="bt-player pickable'+(sel?' selected':'')+'" onclick="btToggleOpp(\''+p.id+'\',\''+escAttr(p.name)+'\')">'+
+        html+='<div class="bt-player pickable" onclick="btPick(\''+p.id+'\',\''+escAttr(p.name)+'\')">'+
               '<div class="bt-player-avatar">🎮</div>'+
               '<div class="bt-player-name">'+esc(p.name)+'</div>'+
-              '<div class="bt-check">'+(sel?'✓':'')+'</div></div>';
+              '<div class="bt-player-pick">対戦する ▶</div></div>';
       });
     }
     box.innerHTML=html;
-    var btn=document.getElementById('bt-start-btn');
-    if(btn){
-      if(others.length===0){ btn.style.display='none'; }
-      else {
-        btn.style.display='';
-        var ok=selectedOpps.length===required;
-        btn.disabled=!ok;
-        btn.textContent = ok ? ('対戦をはじめる ▶（'+battleCount+'人）')
-                             : ('相手を選んでください（'+selectedOpps.length+'/'+required+'人）');
-      }
-    }
   }
 
-  // 相手の選択をトグル（必要人数を超えたら古い選択を外す）
-  window.btToggleOpp=function(id,name){
-    var required=battleCount-1;
-    var i=-1;
-    for(var k=0;k<selectedOpps.length;k++){ if(selectedOpps[k].id===id){ i=k; break; } }
-    if(i>=0){ selectedOpps.splice(i,1); }
-    else { selectedOpps.push({id:id,name:name}); if(selectedOpps.length>required) selectedOpps.shift(); }
-    renderPlayers(lastList);
-  };
-
-  var pendingOpps=[];
-  // 「対戦をはじめる」→ ゲーム選択へ
-  window.btConfirmOpponents=function(){
-    var required=battleCount-1;
-    if(selectedOpps.length!==required) return;
-    pendingOpps=selectedOpps.slice();
-    document.getElementById('bt-game-op').textContent=pendingOpps.map(function(o){return o.name;}).join('・');
+  var pendingOpp=null;
+  window.btPick=function(oppId,oppName){
+    pendingOpp={id:oppId,name:oppName};
+    document.getElementById('bt-game-op').textContent=oppName;
     // 登録ゲームからプレーヤーが選ぶ（ジャンルは各ゲーム内でランダム）
     var games=(window.TomyBattle&&TomyBattle.GAMES)||[];
     var box=document.getElementById('bt-game-choices');
@@ -2774,11 +2447,12 @@ countVisit();
   };
 
   window.btChooseGame=function(gameId){
-    if(!pendingOpps||!pendingOpps.length) return;
+    if(!pendingOpp) return;
+    var opp=pendingOpp;
     showView('count');
     document.getElementById('bt-count-me').textContent=TomyBattle.getName()||'あなた';
-    document.getElementById('bt-count-op').textContent=pendingOpps.map(function(o){return o.name;}).join('・');
-    TomyBattle.pickOpponents(pendingOpps,{gameId:gameId}).then(function(r){
+    document.getElementById('bt-count-op').textContent=opp.name;
+    TomyBattle.pickOpponent(opp.id,opp.name,{gameId:gameId}).then(function(r){
       startCountdown(r.matchId, r.match);
     }).catch(function(){
       alert('対戦の開始に失敗しました。相手がすでに別の対戦に入った可能性があります。');
@@ -2787,18 +2461,19 @@ countVisit();
   };
 
   window.btBackToLobby=function(){
-    pendingOpps=[]; selectedOpps=[];
+    pendingOpp=null;
     var name=TomyBattle.getName();
     if(name){ enterLobby(name); } else { showView('name'); }
   };
 
-  // 相手に選ばれた側（2人でも3人でも、自分以外の全員を表示）
+  // 相手に選ばれた側
   function onMatched(matchId, match){
     if(!match) return;
+    var opName='相手';
     var myPid=TomyBattle.getPid();
-    var others=Object.keys(match.players||{}).filter(function(id){return id!==myPid;}).map(function(id){return match.players[id];});
+    Object.keys(match.players||{}).forEach(function(id){ if(id!==myPid) opName=match.players[id]; });
     document.getElementById('bt-count-me').textContent=TomyBattle.getName()||'あなた';
-    document.getElementById('bt-count-op').textContent=others.join('・')||'相手';
+    document.getElementById('bt-count-op').textContent=opName;
     showView('count');
     startCountdown(matchId, match);
   }
@@ -2812,7 +2487,7 @@ countVisit();
     var gameLabel=game?(game.icon+' '+game.name):'対戦';
     var genreLabel=g?(g.icon+' '+g.name):match.genre;
     document.getElementById('bt-count-genre').textContent=gameLabel+'（'+genreLabel+'）';
-    var target = match.startAt || (Date.now()+5000);
+    var target = match.startAt || (Date.now()+10000);
     if(countTimer) clearInterval(countTimer);
     function tick(){
       var sec=Math.max(0,Math.ceil((target-Date.now())/1000));
