@@ -179,4 +179,11 @@
     <priority>0.8</priority>
   </url>
 
+  <url>
+    <loc>https://pecpec37-gift.github.io/natsume-quiz/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
 </urlset>
