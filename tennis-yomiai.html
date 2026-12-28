@@ -90,7 +90,7 @@ table{width:100%;border-collapse:collapse;font-size:14px;margin:4px 0 12px}td,th
 <li>次に使える速度は、2個一致なら全部、1個一致なら「普通」「遅い」、0個一致なら「遅い」だけです。</li>
 <li>コンピュータは、あなたが今選んだカードを見ていません。</li></ul></details>
 <details><summary>確率表</summary><table id="tbl"></table></details>
-</div><p style="text-align:center;font-size:13px;padding:0 16px 20px">2026年12月29日版（5）</p></section>
+</div><p style="text-align:center;font-size:13px;padding:0 16px 20px">2026年12月29日版（6）</p></section>
 <script>
 /*LOGIC*/
 const TYPE=['フラット','スピン','スライス'],SPD=['速い','普通','遅い'],DIR=[['サイド','ボディ','バック'],['クロス','ロブ','ストレート']];
@@ -175,7 +175,8 @@ function commit(){
   G.phase='fly';draw();fly();timer=setTimeout(finish,still?300:1250);
 }
 // 打った瞬間のプレー内容
-const isDrop=x=>G.n>1&&x[0]===2&&x[1]===2;
+// ドロップショット＝ラリーの「スライス・遅い」（ロブを除く）
+const isDrop=x=>G.n>1&&x[0]===2&&x[1]===2&&x[2]!==1;
 const playText=()=>G.last&&isDrop(G.last.shot)?(G.hitter?'相手がドロップショット！':'ドロップショットを打った！'):G.n===1?(G.hitter?'相手がサーブを打った！':'サーブを打った！'):G.hitter?'相手から返球！':['クロスに打った！','ロブを上げた！','ストレートに打った！'][G.last.shot[2]];
 // あなたが打つ番の見出し（直前の一致数で変わる：0個=遅いだけ 1個=普通・遅い 2個=全部）
 const turnText=()=>G.n===1?(G.serveNo===1?'あなたのサーブ。どう打つ？':'セカンドサーブ。どう打つ？'):['余裕で追いついた！どう打つ？','追いついた！どう打つ？','なんとか追いついた！どう打つ？'][G.fast];
@@ -226,7 +227,7 @@ function draw(){
 }
 function pickState(){
   for(const e of $('body').querySelectorAll('[data-ax]'))e.setAttribute('aria-pressed',G.sel[e.dataset.ax]===+e.dataset.i);
-    $('c12').querySelector('span').textContent=G.n>1&&G.sel[0]===2?'ドロップ':SPD[2];
+    $('c12').querySelector('span').textContent=isDrop([G.sel[0],2,G.sel[2]])?'ドロップ':SPD[2];
   $('go').disabled=G.sel.includes(null);
 }
 function trend(){
