@@ -28,6 +28,8 @@ h1{font-size:19px;line-height:1.2}
 main{max-width:1160px;margin:auto}
 #court{display:block;width:100%;max-height:44vh}
 .p{transition:transform .5s ease-out}
+.pop{animation:pop .28s ease-out both;transform-box:fill-box;transform-origin:50% 100%}@keyframes pop{from{transform:scale(.3);opacity:0}70%{transform:scale(1.12);opacity:1}}
+#talk text{font-weight:800;font-size:16px;text-anchor:middle;fill:#1d2a2e}
 @media(min-width:860px){main{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:center}#court{max-height:78vh}}
 </style>
 <a class="portal" href="https://pecpec37-gift.github.io/portal/">← TomTom TOWNS</a>
@@ -46,6 +48,7 @@ main{max-width:1160px;margin:auto}
 <path fill="none" stroke="#fff" stroke-width="4" d="M80 128Q200 134 320 128"/><path stroke="#17323a" stroke-width="5" stroke-linecap="round" d="M80 125V153M320 125V153"/>
 <g id="near" class="p"></g>
 <ellipse id="shade" rx="5" ry="2.4" fill="#3d1205" opacity=".5"/><g id="ball"><circle r="6.5" fill="#e2f04a" stroke="#93a01c"/><path d="M-5-3Q0 0-3 5M4-5Q1 0 5 3" fill="none" stroke="#fff" stroke-width="1.3"/></g>
+<g id="talk" aria-hidden="true"></g>
 </svg>
 <style>
 #panel{padding:12px 16px 20px;max-width:560px;width:100%;margin:auto}
@@ -86,7 +89,7 @@ table{width:100%;border-collapse:collapse;font-size:14px;margin:4px 0 12px}td,th
 <li>次に使える速度は、2個一致なら全部、1個一致なら「普通」「遅い」、0個一致なら「遅い」だけです。</li>
 <li>コンピュータは、あなたが今選んだカードを見ていません。</li></ul></details>
 <details><summary>確率表</summary><table id="tbl"></table></details>
-</div><p style="text-align:center;font-size:13px;padding:0 16px 20px">2026年12月29日版（3）</p></section>
+</div><p style="text-align:center;font-size:13px;padding:0 16px 20px">2026年12月29日版（4）</p></section>
 <script>
 /*LOGIC*/
 const TYPE=['フラット','スピン','スライス'],SPD=['速い','普通','遅い'],DIR=[['サイド','ボディ','バック'],['クロス','ロブ','ストレート']];
@@ -129,9 +132,23 @@ const man=(shirt,dk,back)=>`<ellipse cy="2" rx="17" ry="4.5" fill="#3d1205" opac
 <circle cy="-63" r="9" fill="#f0b98f"/>${back?'<path fill="#2b1a12" d="M-9-62a9 9 0 0 1 18 0q-1 7-9 7t-9-7z"/>':'<path fill="#2b1a12" d="M-9-64a9 9 0 0 1 18 0q-9-4-18 0z"/><path stroke="#1d2a2e" stroke-width="1.800" stroke-linecap="round" d="M-3-62v1M3-62v1M-2-57.500q2 1.500 4 0"/>'}<path stroke="${back?'#e2f04a':'#fff'}" stroke-width="3" d="M-9-65Q0-69 9-65"/>`;
 $('near').innerHTML=man('#17667a','#0f4d5e',1);$('far').innerHTML=man('#f4f1e6','#d3cdb8',0);
 $('crowd').innerHTML=Array.from({length:90},(_,i)=>{const x=-380+i*13+(i%3)*2,y=10+(i%2)*13,c=['#e8b08a','#c98a62','#f0c9a8'][i%3],s=['#d9733f','#8fb3bb','#e6dfc8','#4b7d8a'][i%4];return`<path fill="${s}" d="M${x-5} ${y+14}q0-10 5-10t5 10z"/><circle cx="${x}" cy="${y}" r="3.6" fill="${c}"/>`}).join('');
-const pos=(who,x)=>$(who?'far':'near').style.transform=who?`translate(${x}px,76px) scale(.72)`:`translate(${x}px,270px) scale(1.12)`;
+const at=[200,200];
+const pos=(who,x)=>(at[who]=x,$(who?'far':'near')).style.transform=who?`translate(${x}px,76px) scale(.72)`:`translate(${x}px,270px) scale(1.12)`;
 const setBall=(x,y,h,s)=>{$('ball').setAttribute('transform',`translate(${x},${y-h}) scale(${s})`);$('shade').setAttribute('transform',`translate(${x},${y}) scale(${s})`)};
-const home=()=>{pos(0,200);pos(1,200);G.hitter?setBall(222,80,42,.75):setBall(238,268,62,1)};
+// 吹き出しのせりふ（自由に追加・変更できます）
+const JOY=['よし！','やった！','いいぞ！','えい！','お〜！','どうだ！'],SAD=['あ！','無理！','くそ！','やられた！','え！','うそ！','なに！'];
+let said=[];
+const pick=a=>{const c=a.filter(x=>!said.includes(x));return c[Math.floor(Math.random()*c.length)]};
+function talk(w){ // w=ポイントを取った人（0:あなた 1:コンピュータ）
+  const words=[0,1].map(p=>pick(p===w?JOY:SAD));said=words;
+  $('talk').innerHTML=words.map((t,p)=>{
+    const W=t.length*16+18,fill=p===w?'#e2f04a':'#fffdf6';
+    // コンピュータは顔の左横、あなたは頭の上に出す
+    const x=p?at[1]-20-W:Math.min(392-W,Math.max(8,at[0]-W/2-22)),y=p?14:150;
+    const tail=p?`M${x+W-3} 24l12 6-12 5z`:`M${at[0]-15} 176h13l1 11z`;
+    return`<g class="pop"><path d="${tail}" fill="${fill}"/><rect x="${x}" y="${y}" width="${W}" height="29" rx="14" fill="${fill}"/><text x="${x+W/2}" y="${y+20.5}">${t}</text></g>`}).join('');
+}
+const home=()=>{$('talk').innerHTML='';pos(0,200);pos(1,200);G.hitter?setBall(222,80,42,.75):setBall(238,268,62,1)};
 function fly(){
   const L=G.last,me=G.hitter===0,lob=G.n>1&&L.shot[2]===1,off=G.n===1?[-58,0,58][L.shot[2]]:[62,0,-52][L.shot[2]];
   let tx=200+(me?off*.8:-off*1.3),ty=me?92:236,h=lob?95:[24,34,46][L.shot[1]],x0=me?238:222,y0=me?268:80;
@@ -168,7 +185,7 @@ function finish(){
   else if(L.r==='miss'){w=H;const ace=sv&&L.k===0;t=ace?'サービスエース！':sv?'リターンミス！':G.n===2?'ナイスリターン！':'ナイスラリー！';if(ace)G.ace[H]++;s=`${NAME[R]}は返せませんでした。`}
   else{t=playText();s=H===0?(sv?'リターンに準備して':'次の球に準備して'):''}
   G.w=w;G.t=t;G.s=s;G.over=false;
-  if(w!==null){const a=addPoint(G.pts,w);G.pts=a.p;G.over=a.win}
+  if(w!==null){const a=addPoint(G.pts,w);G.pts=a.p;G.over=a.win;talk(w)}
   G.phase='show';draw();
 }
 function next(){
