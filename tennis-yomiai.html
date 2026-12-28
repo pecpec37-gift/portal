@@ -52,8 +52,8 @@ main{max-width:1160px;margin:auto}
 </svg>
 <style>
 #panel{padding:12px 16px 20px;max-width:560px;width:100%;margin:auto}
-#say{min-height:32px}#say b{display:block;font-size:21px;line-height:1.3}#say span{font-size:15px}
-.row{display:grid;grid-template-columns:3.2em repeat(3,minmax(0,1fr));gap:8px;align-items:center;margin-top:8px;font-size:15px}
+#say{min-height:32px}#say.hot b{color:var(--ball)}#say b{display:block;font-size:21px;line-height:1.3}#say span{font-size:15px}
+.row button{height:100%}.row{display:grid;grid-template-columns:3.2em repeat(3,minmax(0,1fr));gap:8px;align-items:center;margin-top:8px;font-size:15px}
 .row button{background:var(--card);min-height:58px;padding:4px 2px;box-shadow:0 3px 0 var(--deep);line-height:1.2;font-size:15px;transition:transform .12s}
 .row button svg{display:block;margin:0 auto 1px;width:28px;height:24px}
 .row button[aria-pressed=true]{background:var(--ball);transform:translateY(-4px);box-shadow:0 7px 0 var(--deep)}
@@ -62,8 +62,8 @@ main{max-width:1160px;margin:auto}
 .go:disabled{background:#8b3318;color:#f0c9b9;cursor:default}
 #res{font-size:16px;margin-top:12px;min-height:50px}.go{margin-top:14px}#res+.go{margin-top:4px}
 .cmp .you{color:#9dff8f;font-weight:800}
-.cmp{display:grid;grid-template-columns:6.4em repeat(3,minmax(0,1fr));gap:8px;align-items:center;margin-top:8px;font-size:14px}
-.cmp div{background:var(--card);color:var(--ink);border-radius:10px;padding:9px 2px;text-align:center;font-weight:800;font-size:15px}
+.cmp{display:grid;grid-template-columns:6.1em repeat(3,minmax(0,1fr));gap:6px;align-items:center;margin-top:8px;font-size:14px}
+.cmp div{background:var(--card);color:var(--ink);border-radius:10px;padding:9px 0;text-align:center;font-weight:800;font-size:14px;white-space:nowrap}
 .cmp div{min-height:46px;display:grid;place-content:center;line-height:1.2;padding-block:4px}.cmp small{font-size:13px;font-weight:500;line-height:1.1}
 .cmp .hit{background:var(--ball)}.cmp em{font-style:normal;text-align:center;font-weight:800;font-size:15px}
 .flip div{animation:f .35s both}.flip div:nth-of-type(2){animation-delay:.15s}.flip div:nth-of-type(3){animation-delay:.3s}
@@ -88,22 +88,28 @@ table{width:100%;border-collapse:collapse;font-size:14px;margin:4px 0 12px}td,th
 <li>3個とも一致すると、受けた側のポイントです。</li>
 <li>0～2個一致なら、下の確率で相手がミスします。ミスしなければ、受けた側が打つ番です。</li>
 <li>次に使える速度は、2個一致なら全部、1個一致なら「普通」「遅い」、0個一致なら「遅い」だけです。</li>
+<li>0個か1個一致で返した球は、浮いて「チャンスボール」になることがあります（0個で50%、1個で25%）。同じ人が続けて、決まりやすいスマッシュやボレーを打てます。</li>
 <li>コンピュータは、あなたが今選んだカードを見ていません。</li></ul></details>
 <details><summary>確率表</summary><table id="tbl"></table></details>
-</div><p style="text-align:center;font-size:13px;padding:0 16px 20px">2026年12月29日版（6）</p></section>
+</div><p style="text-align:center;font-size:13px;padding:0 16px 20px">2026年12月29日版（7）</p></section>
 <script>
 /*LOGIC*/
-const TYPE=['フラット','スピン','スライス'],SPD=['速い','普通','遅い'],DIR=[['サイド','ボディ','バック'],['クロス','ロブ','ストレート']];
+// 場面 0=サーブ 1=ラリー 2=チャンスボール
+const TYPE=[['フラット','スピン','スライス'],['フラット','スピン','スライス'],['スマッシュ','ボレー','ドライブボレー']],SPD=['速い','普通','遅い'],DIR=[['サイド','ボディ','バック'],['クロス','ロブ','ストレート'],['クロス','ボディ','ストレート']];
 // 調整用の数値（％）。並びは 速い・普通・遅い
 const FAULT=[40,30,20], OUT=[25,15,5], MISS=[[75,45,20],[50,25,10],[30,10,0]]; // MISS[速度][一致数]
+// チャンスボール：CHANCE[一致数]＝返球が浮く確率、自分のミス率、相手のミス率
+const CHANCE=[50,25,0], OUT_C=[15,10,5], MISS_C=[[95,85,70],[90,75,55],[80,60,35]];
+const outOf=c=>[FAULT,OUT,OUT_C][c],missOf=c=>c===2?MISS_C:MISS;
 // 読みの結果で使える最も速い速度（0=速い 1=普通 2=遅い）
 const UNLOCK=[2,1,0];
 const matchCount=(a,b)=>a.filter((x,i)=>x===b[i]).length;
-function resolve(shot,read,serve,rnd=Math.random){
+function resolve(shot,read,c,rnd=Math.random){
   const k=matchCount(shot,read);
-  if(rnd()*100<(serve?FAULT:OUT)[shot[1]])return{k,r:'out'};
+  if(rnd()*100<outOf(c)[shot[1]])return{k,r:'out'};
   if(k===3)return{k,r:'counter'};
-  return{k,r:rnd()*100<MISS[shot[1]][k]?'miss':'back'};
+  if(rnd()*100<missOf(c)[shot[1]][k])return{k,r:'miss'};
+  return{k,r:'back',float:rnd()*100<CHANCE[k]}; // float＝返球が浮いてチャンスボール
 }
 const weighted=(w,rnd=Math.random)=>{let x=rnd()*w.reduce((a,b)=>a+b,0);for(let i=0;i<w.length;i++)if((x-=w[i])<0)return i;return w.findLastIndex(v=>v>0)};
 // コンピュータの球：試合ごとの「癖」に寄る
@@ -115,14 +121,17 @@ function scoreText(p){const N=['0','15','30','40'];if(p[0]>=3&&p[1]>=3)return p[
 /*END*/
 {
 const $=i=>document.getElementById(i),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const ctx=()=>G.n===1||G.n===undefined?0:G.chance?2:1,br=x=>x.replace('ドライブ','ドライブ<br>');
 const NAME=['あなた','コンピュータ'],r3=()=>Math.floor(Math.random()*3);
-let G={phase:'start',lv:0,server:0,pts:[0,0],hist:[[[],[]],[[],[]]]},timer=0;
+let G={phase:'start',lv:0,server:0,pts:[0,0],hist:[[[],[],[]],[[],[],[]]]},timer=0;
 
 const S=(d,x='')=>`<svg viewBox="0 0 28 24" aria-hidden="true" fill="none" stroke="#1d2a2e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${d}${x}</svg>`,
  B=(x,y)=>`<circle cx="${x}" cy="${y}" r="4.5" fill="#c4d32c"/>`;
 const IC=[[S('<path d="M2 12h12"/>',B(21,12)),S('<path d="M5 14a9 9 0 0 1 17-4M23 4v6h-6"/>',B(14,15)),S('<path d="M23 10a9 9 0 0 1-17 4M5 20v-6h6"/>',B(14,9))],
  [S('<path d="M2 6h10M5 12h8M2 18h10"/>',B(21,12)),S('<path d="M4 9h8M4 15h8"/>',B(20,12)),S('<path d="M7 12h4"/>',B(19,12))]];
 const DI=[[S('<path d="M22 20 7 5M7 12V5h7"/>'),S('<path d="M14 21V4M8 10l6-6 6 6"/>'),S('<path d="M6 20 21 5M14 5h7v7"/>')],[S('<path d="M5 20 22 5M15 5h7v7"/>'),S('<path d="M4 20Q8 2 16 4t8 14M18 15l6 4 1-7"/>'),S('<path d="M14 21V4M8 10l6-6 6 6"/>')]];
+DI[2]=[DI[1][0],S('<circle cx="14" cy="12" r="9"/><circle cx="14" cy="12" r="3.5" fill="#c4d32c"/>'),DI[1][2]];
+const CT=[S('<path d="M10 8 20 21M20 14v7h-7"/>',B(7,6)),S('<path d="M12 12h13M20 7l5 5-5 5"/>',B(6,12)),S('<path d="M11 15Q17 4 25 14M25 7v7h-7"/>',B(6,17))];
 
 // 選手とコート
 const man=(shirt,dk,back)=>`<ellipse cy="2" rx="17" ry="4.5" fill="#3d1205" opacity=".4"/>
@@ -133,8 +142,8 @@ const man=(shirt,dk,back)=>`<ellipse cy="2" rx="17" ry="4.5" fill="#3d1205" opac
 <circle cy="-63" r="9" fill="#f0b98f"/>${back?'<path fill="#2b1a12" d="M-9-62a9 9 0 0 1 18 0q-1 7-9 7t-9-7z"/>':'<path fill="#2b1a12" d="M-9-64a9 9 0 0 1 18 0q-9-4-18 0z"/><path stroke="#1d2a2e" stroke-width="1.800" stroke-linecap="round" d="M-3-62v1M3-62v1M-2-57.500q2 1.500 4 0"/>'}<path stroke="${back?'#e2f04a':'#fff'}" stroke-width="3" d="M-9-65Q0-69 9-65"/>`;
 $('near').innerHTML=man('#17667a','#0f4d5e',1);$('far').innerHTML=man('#f4f1e6','#d3cdb8',0);
 $('crowd').innerHTML=Array.from({length:90},(_,i)=>{const x=-380+i*13+(i%3)*2,y=10+(i%2)*13,c=['#e8b08a','#c98a62','#f0c9a8'][i%3],s=['#d9733f','#8fb3bb','#e6dfc8','#4b7d8a'][i%4];return`<path fill="${s}" d="M${x-5} ${y+14}q0-10 5-10t5 10z"/><circle cx="${x}" cy="${y}" r="3.6" fill="${c}"/>`}).join('');
-const at=[200,200];
-const pos=(who,x,run=0)=>(at[who]=x,$(who?'far':'near')).style.transform=who?`translate(${x}px,${76+run*20}px) scale(.72)`:`translate(${x}px,${270-run*42}px) scale(1.12)`;
+const at=[200,200],up=[0,0];
+const pos=(who,x,run=0)=>(at[who]=x,up[who]=run,$(who?'far':'near')).style.transform=who?`translate(${x}px,${76+run*20}px) scale(.72)`:`translate(${x}px,${270-run*42}px) scale(1.12)`;
 const setBall=(x,y,h,s)=>{$('ball').setAttribute('transform',`translate(${x},${y-h}) scale(${s})`);$('shade').setAttribute('transform',`translate(${x},${y}) scale(${s})`)};
 // 吹き出しのせりふ（自由に追加・変更できます）
 const JOY=['よし！','やった！','いいぞ！','えい！','お〜！','どうだ！','よしよし！','嬉しい〜','\\(^o^)/','良かった〜','良い感じ'],
@@ -144,42 +153,42 @@ const pick=a=>{const c=a.filter(x=>!said.includes(x));return c[Math.floor(Math.r
 function talk(w){ // w=ポイントを取った人（0:あなた 1:コンピュータ）
   const words=[0,1].map(p=>pick(p===w?JOY:SAD));said=words;
   $('talk').innerHTML=words.map((t,p)=>{
-    const W=[...t].reduce((n,c)=>n+(c<'\x7f'?10:16),0)+20,fill=p===w?'#e2f04a':'#fffdf6';
+    const dy=p?up[1]*20:-up[0]*42,W=[...t].reduce((n,c)=>n+(c<'\x7f'?10:16),0)+20,fill=p===w?'#e2f04a':'#fffdf6';
     // コンピュータは顔の左横、あなたは頭の上に出す
     const right=p&&at[1]-20-W<6; // 左に入りきらないときは右横へ
     const x=right?at[1]+46:p?at[1]-20-W:Math.min(392-W,Math.max(8,at[0]-W/2-22)),y=p?14:150;
     const tail=right?`M${x+3} 24l-12 6 12 5z`:p?`M${x+W-3} 24l12 6-12 5z`:`M${at[0]-15} 176h13l1 11z`;
-    return`<g class="pop"><path d="${tail}" fill="${fill}"/><rect x="${x}" y="${y}" width="${W}" height="29" rx="14" fill="${fill}"/><text x="${x+W/2}" y="${y+20.5}">${t}</text></g>`}).join('');
+    return`<g transform="translate(0,${dy})"><g class="pop"><path d="${tail}" fill="${fill}"/><rect x="${x}" y="${y}" width="${W}" height="29" rx="14" fill="${fill}"/><text x="${x+W/2}" y="${y+20.5}">${t}</text></g></g>`}).join('');
 }
-const home=()=>{$('talk').innerHTML='';pos(0,200);pos(1,200);G.hitter?setBall(222,80,42,.75):setBall(238,268,62,1)};
+const home=()=>{$('talk').innerHTML='';const h=G.chance?G.hitter:-1;pos(0,200,h===0?1.3:0);pos(1,200,h===1?1.3:0);h===0?setBall(232,216,104,.95):h===1?setBall(218,102,66,.8):G.hitter?setBall(222,80,42,.75):setBall(238,268,62,1)};
 function fly(){
-  const L=G.last,me=G.hitter===0,drop=isDrop(L.shot),lob=!drop&&G.n>1&&L.shot[2]===1,off=G.n===1?[-58,0,58][L.shot[2]]:[62,0,-52][L.shot[2]];
-  let tx=200+(me?off*.8:-off*1.3),ty=drop?(me?112:184):me?92:236,h=drop?40:lob?95:[24,34,46][L.shot[1]],x0=me?238:222,y0=me?268:80;
+  const L=G.last,me=G.hitter===0,drop=isDrop(L.shot),lob=!drop&&G.n>1&&L.shot[2]===1,ch=G.chance,off=G.n===1?[-58,0,58][L.shot[2]]:[62,0,-52][L.shot[2]];
+  let tx=200+(me?off*.8:-off*1.3),ty=drop?(me?112:184):me?92:236,h=drop?40:lob?95:[24,34,46][L.shot[1]],x0=ch?(me?232:218):me?238:222,y0=ch?(me?216:102):me?268:80,h0=ch?(me?104:66):42;if(ch)h=0;
   if(L.r==='out'){if(L.shot[1]===2){tx=(x0+tx)/2;ty=me?156:126;h=12}else{tx+=me?14:-20;ty=me?64:284}}
   const rec=G.hitter?0:1,mis=L.r==='miss';pos(rec,L.r==='out'?200:mis?200-(tx-200||30)*.5:tx-(rec?14:18),drop&&L.r==='back'?1:0);
   if(still){setBall(tx,ty,6,me?.75:1);return}
-  const D=[620,800,1000][L.shot[1]],t0=performance.now();
+  const D=(ch?[380,520,700]:[620,800,1000])[L.shot[1]],t0=performance.now();
   const step=t=>{if(G.phase!=='fly')return setBall(tx,ty,6,me?.75:1);const u=Math.min(1,Math.max(0,(t-t0)/D)),e=u;
-   setBall(x0+(tx-x0)*e,y0+(ty-y0)*e,(1-u)*42+6*u+4*h*u*(1-u),me?1-.25*u:.75+.25*u);if(u<1)requestAnimationFrame(step)};
+   setBall(x0+(tx-x0)*e,y0+(ty-y0)*e,(1-u)*h0+6*u+4*h*u*(1-u),me?1-.25*u:.75+.25*u);if(u<1)requestAnimationFrame(step)};
   requestAnimationFrame(step);
 }
 // 進行
-function newGame(){G={phase:'pick',lv:G.lv,server:G.server,pts:[0,0],hist:[[[],[]],[[],[]]],hab:[[r3(),r3(),r3()],[r3(),r3(),r3()]],reads:[0,0],ace:[0,0],shots:0};nextPoint()}
-function nextPoint(){Object.assign(G,{phase:'pick',hitter:G.server,n:1,serveNo:1,fast:0,sel:[null,null,null],last:null});home();draw()}
+function newGame(){G={phase:'pick',lv:G.lv,server:G.server,pts:[0,0],hist:[[[],[],[]],[[],[],[]]],hab:[0,1,2].map(()=>[r3(),r3(),r3()]),reads:[0,0],ace:[0,0],shots:0};nextPoint()}
+function nextPoint(){Object.assign(G,{phase:'pick',hitter:G.server,n:1,chance:false,serveNo:1,fast:0,sel:[null,null,null],last:null});home();draw()}
 function commit(){
-  const sv=G.n===1,c=sv?0:1,me=G.hitter===0,mine=[...G.sel];
+  const c=ctx(),me=G.hitter===0,mine=[...G.sel];
   const com=me?comRead(G.hist[0][c],G.lv,G.fast):comShot(G.hab[c],G.lv,G.fast);
   const shot=me?mine:com,read=me?com:mine;
-  G.last={shot,read,...resolve(shot,read,sv)};G.hist[G.hitter][c].push(shot);G.shots++;
+  G.last={shot,read,...resolve(shot,read,c)};G.hist[G.hitter][c].push(shot);G.shots++;
   if(!me){G.reads[0]+=G.last.k;G.reads[1]++}
   G.phase='fly';draw();fly();timer=setTimeout(finish,still?300:1250);
 }
 // 打った瞬間のプレー内容
 // ドロップショット＝ラリーの「スライス・遅い」（ロブを除く）
-const isDrop=x=>G.n>1&&x[0]===2&&x[1]===2&&x[2]!==1;
-const playText=()=>G.last&&isDrop(G.last.shot)?(G.hitter?'相手がドロップショット！':'ドロップショットを打った！'):G.n===1?(G.hitter?'相手がサーブを打った！':'サーブを打った！'):G.hitter?'相手から返球！':['クロスに打った！','ロブを上げた！','ストレートに打った！'][G.last.shot[2]];
+const isDrop=x=>ctx()===1&&x[0]===2&&x[1]===2&&x[2]!==1;
+const playText=()=>G.chance?(G.hitter?`相手が${TYPE[2][G.last.shot[0]]}！`:`${TYPE[2][G.last.shot[0]]}を打った！`):G.last&&isDrop(G.last.shot)?(G.hitter?'相手がドロップショット！':'ドロップショットを打った！'):G.n===1?(G.hitter?'相手がサーブを打った！':'サーブを打った！'):G.hitter?'相手から返球！':['クロスに打った！','ロブを上げた！','ストレートに打った！'][G.last.shot[2]];
 // あなたが打つ番の見出し（直前の一致数で変わる：0個=遅いだけ 1個=普通・遅い 2個=全部）
-const turnText=()=>G.n===1?(G.serveNo===1?'あなたのサーブ。どう打つ？':'セカンドサーブ。どう打つ？'):['余裕で追いついた！どう打つ？','追いついた！どう打つ？','なんとか追いついた！どう打つ？'][G.fast];
+const turnText=()=>G.chance?'チャンスボール！どう打つ？':G.n===1?(G.serveNo===1?'あなたのサーブ。どう打つ？':'セカンドサーブ。どう打つ？'):['余裕で追いついた！どう打つ？','追いついた！どう打つ？','なんとか追いついた！どう打つ？'][G.fast];
 function finish(){
   clearTimeout(timer);
   const L=G.last,H=G.hitter,R=1-H,sv=G.n===1;let w=null,t='',s='';
@@ -187,8 +196,8 @@ function finish(){
     if(sv&&G.serveNo===1)t='フォルト！';
     else{w=R;t=sv?'ダブルフォルト！':'アウト！';s=sv?'':`${NAME[H]}のミスショットです。`}
   }else if(L.r==='counter'){w=R;t=sv?'リターンエース！':'カウンターエース！';s="3個とも読み切りました。"}
-  else if(L.r==='miss'){w=H;const ace=sv&&L.k===0;t=ace?'サービスエース！':sv?'リターンミス！':G.n===2?'ナイスリターン！':'ナイスラリー！';if(ace)G.ace[H]++;s=`${NAME[R]}は返せませんでした。`}
-  else{t=playText();s=H===0?(sv?'リターンに準備して':'次の球に準備して'):''}
+  else if(L.r==='miss'){w=H;const ace=sv&&L.k===0;t=G.chance?`${TYPE[2][L.shot[0]]}が決まった！`:ace?'サービスエース！':sv?'リターンミス！':G.n===2?'ナイスリターン！':'ナイスラリー！';if(ace)G.ace[H]++;s=`${NAME[R]}は返せませんでした。`}
+  else{t=playText();s=L.float?(H===0?'相手の返球が浮いた！':'あなたの返球が浮いた…'):H===0?(sv?'リターンに準備して':'次の球に準備して'):''}
   G.w=w;G.t=t;G.s=s;G.over=false;
   if(w!==null){const a=addPoint(G.pts,w);G.pts=a.p;G.over=a.win;talk(w)}
   G.phase='show';draw();
@@ -196,7 +205,7 @@ function finish(){
 function next(){
   if(G.over){G.phase='end';return draw()}
   if(G.w!==null)return nextPoint();
-  if(G.last.r==='out')G.serveNo=2;else{G.fast=UNLOCK[G.last.k];G.hitter=1-G.hitter;G.n++}
+  if(G.last.r==='out')G.serveNo=2;else if(G.last.float){G.chance=true;G.fast=0;G.n+=2}else{G.chance=false;G.fast=UNLOCK[G.last.k];G.hitter=1-G.hitter;G.n++}
   G.sel=[null,G.fast===2?2:null,null];G.phase='pick';G.last=null;home();draw();
 }
 // 描画
@@ -205,20 +214,20 @@ function draw(){
   const sc=scoreText(G.pts),b=$('body');
   $('score').innerHTML=G.phase==='start'?'試作版・シングルス':NAME.map((n,i)=>`${G.server===i?'<i role="img" aria-label="サーバ"></i>':''}<span>${n}</span><b>${G.over?(G.w===i?'勝ち':sc[i]):sc[i]}</b>`).join('');
   if(G.phase==='start'||G.phase==='end'){
-    if(G.phase==='end'){const a=G.reads[1]?(G.reads[0]/G.reads[1]).toFixed(1):'–';say(G.w===0?'ゲーム！ あなたの勝ち':'ゲーム！ コンピュータの勝ち',`全${G.shots}球。あなたの読みは平均${a}個一致、サービスエースは${G.ace[0]}本でした。`)}
-    else say('1ゲーム勝負','4ポイント先取、40-40からはデュースです。');
+    if(G.phase==='end'){$('say').className='';const a=G.reads[1]?(G.reads[0]/G.reads[1]).toFixed(1):'–';say(G.w===0?'ゲーム！ あなたの勝ち':'ゲーム！ コンピュータの勝ち',`全${G.shots}球。あなたの読みは平均${a}個一致、サービスエースは${G.ace[0]}本でした。`)}
+    else $('say').className='';say('1ゲーム勝負','4ポイント先取、40-40からはデュースです。');
     const o=(id,v,l)=>l.map((x,i)=>`<button id="${id}${i}" data-${id}="${i}" aria-pressed="${v===i}">${x[0]}<small>${x[1]}</small></button>`).join('');
     b.innerHTML=`<p>コンピュータの強さ</p><div class="opt">${o('lv',G.lv,[['やさしい','癖が強く、読みは勘'],['つよい','あなたの癖を読んでくる']])}</div><p>最初の役</p><div class="opt">${o('sv',G.server,[['サーバ','あなたがサーブ'],['レシーバ','あなたがリターン']])}</div><button class="go" id="start">${G.phase==='end'?'もう一度対戦する':'試合を始める'}</button>`;
     return trend();
   }
-  const me=G.hitter===0,sv=G.n===1,dir=DIR[sv?0:1];
+  const me=G.hitter===0,sv=G.n===1,c=ctx(),dir=DIR[c],type=TYPE[c];
   if(G.phase==='pick'){
-    say(me?turnText():'相手の球を読んでください');
-    b.innerHTML=[['球種',TYPE,IC[0]],['速度',SPD,IC[1]],['方向',dir,DI[sv?0:1]]].map(([l,a,ic],ax)=>`<div class="row" role="group" aria-label="${l}"><b>${l}</b>${a.map((x,i)=>`<button id="c${ax}${i}" data-ax="${ax}" data-i="${i}" aria-pressed="${G.sel[ax]===i}" ${ax===1&&i<G.fast?'disabled':''}>${ic[i]}<span>${x}</span></button>`).join('')}</div>`).join('')+`<button class="go" id="go">${me?(sv?'サーブを打つ':'打つ'):'この読みで受ける'}</button>`;
+    say(me?turnText():G.chance?'相手のチャンス！読んで守れ！':'相手の球を読んでください');$('say').className=G.chance?'hot':'';
+    b.innerHTML=[['球種',type,c===2?CT:IC[0]],['速度',SPD,IC[1]],['方向',dir,DI[c]]].map(([l,a,ic],ax)=>`<div class="row" role="group" aria-label="${l}"><b>${l}</b>${a.map((x,i)=>`<button id="c${ax}${i}" data-ax="${ax}" data-i="${i}" aria-pressed="${G.sel[ax]===i}" ${ax===1&&i<G.fast?'disabled':''}>${ic[i]}<span>${br(x)}</span></button>`).join('')}</div>`).join('')+`<button class="go" id="go">${me?(sv?'サーブを打つ':'打つ'):'この読みで受ける'}</button>`;
     pickState();
   }else{
-    const L=G.last,done=G.phase==='show',nm=x=>[TYPE[x[0]],isDrop(x)?'ドロップ<small>遅い</small>':SPD[x[1]],dir[x[2]]];
-    say(done?G.t:playText());
+    const L=G.last,done=G.phase==='show',nm=x=>[br(type[x[0]]),isDrop(x)?'ドロップ<small>遅い</small>':SPD[x[1]],dir[x[2]]];
+    say(done?G.t:playText());$('say').className=G.chance?'hot':'';
     const cards=(l,x)=>`<div class="cmp ${done?'':'flip'}"><span class="${l.startsWith('あなた')?'you':''}">${l}</span>${nm(x).map((v,i)=>`<div class="${L.shot[i]===L.read[i]?'hit':''}">${v}</div>`).join('')}</div>`;
     b.innerHTML=cards(`${me?'あなた':'相手　'}の意思`,L.shot)+cards(`${me?'相手　':'あなた'}の読み`,L.read)+`<div class="cmp"><span>一致${L.k}個</span>${[0,1,2].map(i=>`<em>${L.shot[i]===L.read[i]?'○':'×'}</em>`).join('')}</div><p id="res" aria-live="polite">${done?(G.w!==null?`${NAME[G.w]}のポイント。`:'')+G.s:''}</p>`+`<button class="go" id="next" ${done?'':'disabled'}>${!done?'…':G.over?'結果を見る':G.w!==null?'次のポイントへ':'次へ'}</button>`;
     if(done)$('next').focus({preventScroll:true});
@@ -231,11 +240,12 @@ function pickState(){
   $('go').disabled=G.sel.includes(null);
 }
 function trend(){
-  const c=G.phase==='start'||G.n===1?0:1,h=G.hist[1][c],n=h.length;
-  $('tnote').textContent=n?`${c?'ラリー':'サーブ'} ${n}球`:'まだ記録がありません';
-  $('trend').innerHTML=n?[TYPE,SPD,DIR[c]].map((a,ax)=>a.map((x,i)=>{const k=h.filter(s=>s[ax]===i).length;return`<div class="bar"><span>${x}</span><u><i style="width:${k/n*100}%"></i></u><span>${k}球</span></div>`}).join('')).join('<div style="height:8px"></div>'):'';
+  const c=G.phase==='start'?0:ctx(),nm=['サーブ','ラリー','チャンス'][c],h=G.hist[1][c],n=h.length;
+  $('tnote').textContent=n?`${nm} ${n}球`:'まだ記録がありません';
+  $('trend').innerHTML=n?[TYPE[c],SPD,DIR[c]].map((a,ax)=>a.map((x,i)=>{const k=h.filter(s=>s[ax]===i).length;return`<div class="bar"><span>${br(x)}</span><u><i style="width:${k/n*100}%"></i></u><span>${k}球</span></div>`}).join('')).join('<div style="height:8px"></div>'):'';
 }
-$('tbl').innerHTML=`<tr><th rowspan="2">速度</th><th colspan="2">自分のミス</th><th colspan="3">相手のミス（一致数）</th></tr><tr><th>サーブ</th><th>ラリー</th><th>0個</th><th>1個</th><th>2個</th></tr>`+SPD.map((x,i)=>`<tr><th>${x}</th>${[FAULT[i],OUT[i],...MISS[i]].map(v=>`<td>${v}%</td>`).join('')}</tr>`).join('');
+const rows=(a,m)=>SPD.map((x,i)=>`<tr><th>${x}</th>${[...a.map(o=>o[i]),...m[i]].map(v=>`<td>${v}%</td>`).join('')}</tr>`).join('');
+$('tbl').innerHTML=`<tr><th rowspan="2">速度</th><th colspan="2">自分のミス</th><th colspan="3">相手のミス（一致数）</th></tr><tr><th>サーブ</th><th>ラリー</th><th>0個</th><th>1個</th><th>2個</th></tr>${rows([FAULT,OUT],MISS)}<tr><th rowspan="2">速度</th><th colspan="2">自分のミス</th><th colspan="3">相手のミス（一致数）</th></tr><tr><th colspan="2">チャンス</th><th>0個</th><th>1個</th><th>2個</th></tr>`+SPD.map((x,i)=>`<tr><th>${x}</th><td colspan="2">${OUT_C[i]}%</td>${MISS_C[i].map(v=>`<td>${v}%</td>`).join('')}</tr>`).join('');
 $('body').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset;
   if(d.ax){G.sel[d.ax]=+d.i;pickState()}
