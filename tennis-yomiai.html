@@ -49,7 +49,7 @@ main{max-width:1160px;margin:auto}
 </svg>
 <style>
 #panel{padding:12px 16px 20px;max-width:560px;width:100%;margin:auto}
-#say{min-height:58px}#say b{display:block;font-size:21px;line-height:1.3}#say span{font-size:15px}
+#say{min-height:32px}#say b{display:block;font-size:21px;line-height:1.3}#say span{font-size:15px}
 .row{display:grid;grid-template-columns:3.2em repeat(3,minmax(0,1fr));gap:8px;align-items:center;margin-top:8px;font-size:15px}
 .row button{background:var(--card);min-height:58px;padding:4px 2px;box-shadow:0 3px 0 var(--deep);line-height:1.2;font-size:15px;transition:transform .12s}
 .row button svg{display:block;margin:0 auto 1px;width:28px;height:24px}
@@ -57,7 +57,8 @@ main{max-width:1160px;margin:auto}
 .row button:disabled{background:#8b3318;color:#e9b9a5;box-shadow:none;cursor:default}
 .go{width:100%;background:var(--night);color:#fff;min-height:54px;font-size:19px;margin-top:14px}
 .go:disabled{background:#8b3318;color:#f0c9b9;cursor:default}
-#risk{font-size:15px;margin-top:10px;min-height:24px}
+#res{font-size:16px;margin-top:12px;min-height:50px}.go{margin-top:14px}#res+.go{margin-top:4px}
+.cmp .you{color:#9dff8f;font-weight:800}
 .cmp{display:grid;grid-template-columns:6.4em repeat(3,minmax(0,1fr));gap:8px;align-items:center;margin-top:8px;font-size:14px}
 .cmp div{background:var(--card);color:var(--ink);border-radius:10px;padding:9px 2px;text-align:center;font-weight:800;font-size:15px}
 .cmp .hit{background:var(--ball)}.cmp em{font-style:normal;text-align:center;font-weight:800;font-size:15px}
@@ -78,13 +79,13 @@ table{width:100%;border-collapse:collapse;font-size:14px;margin:4px 0 12px}td,th
 </style>
 <section id="info"><div>
 <div><h2>コンピュータの傾向</h2><p id="tnote" style="font-size:14px"></p><div id="trend"></div></div>
-<details open><summary>遊び方</summary><ul>
+<details><summary>遊び方</summary><ul>
 <li>打つ側は「意思」、受ける側は「読み」を、球種・速度・方向から1枚ずつ選び、同時に公開します。</li>
 <li>3個とも一致すると、受けた側のポイントです。</li>
 <li>0～2個一致なら、下の確率で相手がミスします。ミスしなければ、受けた側が打つ番です。</li>
 <li>次に使える速度は、2個一致なら全部、1個一致なら「普通」「遅い」、0個一致なら「遅い」だけです。</li>
 <li>コンピュータは、あなたが今選んだカードを見ていません。</li></ul></details>
-<div><h2>確率表</h2><table id="tbl"></table></div>
+<details><summary>確率表</summary><table id="tbl"></table></details>
 </div></section>
 <script>
 /*LOGIC*/
@@ -153,15 +154,19 @@ function commit(){
   if(!me){G.reads[0]+=G.last.k;G.reads[1]++}
   G.phase='fly';draw();fly();timer=setTimeout(finish,still?300:1250);
 }
+// 打った瞬間のプレー内容
+const playText=()=>G.n===1?(G.hitter?'相手がサーブを打った！':'サーブを打った！'):G.hitter?'相手から返球！':['クロスに打った！','ロブを上げた！','ストレートに打った！'][G.last.shot[2]];
+// あなたが打つ番の見出し（直前の一致数で変わる：0個=遅いだけ 1個=普通・遅い 2個=全部）
+const turnText=()=>G.n===1?(G.serveNo===1?'あなたのサーブ！':'セカンドサーブ！'):['余裕で追いついた！','追いついた！','なんとか追いついた！'][G.fast];
 function finish(){
   clearTimeout(timer);
   const L=G.last,H=G.hitter,R=1-H,sv=G.n===1;let w=null,t='',s='';
   if(L.r==='out'){
-    if(sv&&G.serveNo===1){t='フォルト';s='セカンドサーブを選び直します。'}
-    else{w=R;t=sv?'ダブルフォルト':'アウト！';s=sv?'':`${NAME[H]}のミスショットです。`}
-  }else if(L.r==='counter'){w=R;t=sv?'リターンエース！':'カウンターエース！';s='3個とも読み切りました。'}
-  else if(L.r==='miss'){w=H;const ace=sv&&L.k===0;t=ace?'サービスエース！':sv?'リターンミス':G.n===2?'ナイスリターン！':'ナイスラリー！';if(ace)G.ace[H]++;s=`${NAME[R]}は返せませんでした（${L.k}個一致・ミス率${MISS[L.shot[1]][L.k]}%）。`}
-  else{t=`${L.k}個一致で返球！`;s=[`${NAME[R]}は「遅い」しか使えません。${NAME[H]}のチャンスボールです。`,`${NAME[R]}は「普通」「遅い」が使えます。`,`${NAME[R]}はすべての速度を使えます。`][L.k]}
+    if(sv&&G.serveNo===1)t='フォルト！';
+    else{w=R;t=sv?'ダブルフォルト！':'アウト！';s=sv?'':`${NAME[H]}のミスショットです。`}
+  }else if(L.r==='counter'){w=R;t=sv?'リターンエース！':'カウンターエース！';s="3個とも読み切りました。"}
+  else if(L.r==='miss'){w=H;const ace=sv&&L.k===0;t=ace?'サービスエース！':sv?'リターンミス！':G.n===2?'ナイスリターン！':'ナイスラリー！';if(ace)G.ace[H]++;s=`${NAME[R]}は返せませんでした。`}
+  else{t=playText();s=H===0?(sv?'リターンに準備して':'次の球に準備して'):''}
   G.w=w;G.t=t;G.s=s;G.over=false;
   if(w!==null){const a=addPoint(G.pts,w);G.pts=a.p;G.over=a.win}
   G.phase='show';draw();
@@ -173,7 +178,7 @@ function next(){
   G.sel=[null,G.fast===2?2:null,null];G.phase='pick';G.last=null;home();draw();
 }
 // 描画
-const say=(t,s)=>$('say').innerHTML=`<b>${t}</b><span>${s}</span>`;
+const say=(t,s)=>$('say').innerHTML=`<b>${t}</b>${s?`<span>${s}</span>`:''}`;
 function draw(){
   const sc=scoreText(G.pts),b=$('body');
   $('score').innerHTML=G.phase==='start'?'試作版・シングルス':NAME.map((n,i)=>`${G.server===i?'<i role="img" aria-label="サーバ"></i>':''}<span>${n}</span><b>${G.over?(G.w===i?'勝ち':sc[i]):sc[i]}</b>`).join('');
@@ -186,28 +191,25 @@ function draw(){
   }
   const me=G.hitter===0,sv=G.n===1,dir=DIR[sv?0:1];
   if(G.phase==='pick'){
-    if(me)say(sv?(G.serveNo===1?'あなたのサーブ':'セカンドサーブ'):'あなたが打つ番','球種・速度・方向を選んでください。');
-    else say(sv?(G.serveNo===1?'コンピュータのサーブを読む':'セカンドサーブを読む'):'コンピュータの球を読む',G.fast===2?'相手は「遅い」しか打てません。チャンスです！':G.fast===1?'相手は「速い」を打てません。':'どんな球が来るか予測してください。');
-    b.innerHTML=[['球種',TYPE,IC[0]],['速度',SPD,IC[1]],['方向',dir,DI[sv?0:1]]].map(([l,a,ic],ax)=>`<div class="row" role="group" aria-label="${l}"><b>${l}</b>${a.map((x,i)=>`<button id="c${ax}${i}" data-ax="${ax}" data-i="${i}" aria-pressed="${G.sel[ax]===i}" ${ax===1&&i<G.fast?'disabled':''}>${ic[i]}${x}</button>`).join('')}</div>`).join('')+`<p id="risk"></p><button class="go" id="go">${me?(sv?'サーブを打つ':'打つ'):'この読みで受ける'}</button>`;
+    say(me?turnText():'相手の球を読んでください');
+    b.innerHTML=[['球種',TYPE,IC[0]],['速度',SPD,IC[1]],['方向',dir,DI[sv?0:1]]].map(([l,a,ic],ax)=>`<div class="row" role="group" aria-label="${l}"><b>${l}</b>${a.map((x,i)=>`<button id="c${ax}${i}" data-ax="${ax}" data-i="${i}" aria-pressed="${G.sel[ax]===i}" ${ax===1&&i<G.fast?'disabled':''}>${ic[i]}${x}</button>`).join('')}</div>`).join('')+`<button class="go" id="go">${me?(sv?'サーブを打つ':'打つ'):'この読みで受ける'}</button>`;
     pickState();
   }else{
     const L=G.last,done=G.phase==='show',nm=x=>[TYPE[x[0]],SPD[x[1]],dir[x[2]]];
-    if(done)say(G.t,(G.w!==null?`${NAME[G.w]}のポイント。`:'')+G.s);else say('オープン！',sv?'サーブは入るか…':'ボールの行方は…');
-    const cards=(l,x)=>`<div class="cmp ${done?'':'flip'}"><span>${l}</span>${nm(x).map((v,i)=>`<div class="${L.shot[i]===L.read[i]?'hit':''}">${v}</div>`).join('')}</div>`;
-    b.innerHTML=cards(`${me?'あなた':'相手'}の意思`,L.shot)+cards(`${me?'相手':'あなた'}の読み`,L.read)+`<div class="cmp"><span>一致 ${L.k}個</span>${[0,1,2].map(i=>`<em>${L.shot[i]===L.read[i]?'○':'×'}</em>`).join('')}</div>`+`<button class="go" id="next" ${done?'':'disabled'}>${!done?'…':G.over?'結果を見る':G.w!==null?'次のポイントへ':'次へ'}</button>`;
+    say(done?G.t:playText());
+    const cards=(l,x)=>`<div class="cmp ${done?'':'flip'}"><span class="${l.startsWith('あなた')?'you':''}">${l}</span>${nm(x).map((v,i)=>`<div class="${L.shot[i]===L.read[i]?'hit':''}">${v}</div>`).join('')}</div>`;
+    b.innerHTML=cards(`${me?'あなた':'相手　'}の意思`,L.shot)+cards(`${me?'相手　':'あなた'}の読み`,L.read)+`<div class="cmp"><span>一致${L.k}個</span>${[0,1,2].map(i=>`<em>${L.shot[i]===L.read[i]?'○':'×'}</em>`).join('')}</div><p id="res" aria-live="polite">${done?(G.w!==null?`${NAME[G.w]}のポイント。`:'')+G.s:''}</p>`+`<button class="go" id="next" ${done?'':'disabled'}>${!done?'…':G.over?'結果を見る':G.w!==null?'次のポイントへ':'次へ'}</button>`;
     if(done)$('next').focus({preventScroll:true});
   }
   trend();
 }
 function pickState(){
   for(const e of $('body').querySelectorAll('[data-ax]'))e.setAttribute('aria-pressed',G.sel[e.dataset.ax]===+e.dataset.i);
-  const me=G.hitter===0,s=G.sel[1],sv=G.n===1;
-  $('go').disabled=G.sel.includes(null);
-  $('risk').textContent=!me?'3個とも当てれば、あなたのポイントです。':s===null?'速い球ほど決まりやすく、自分のミスも増えます。':`「${SPD[s]}」の${sv?'フォルト':'ミス'}率は${(sv?FAULT:OUT)[s]}%。0個一致なら相手は${MISS[s][0]}%でミスします。`;
+    $('go').disabled=G.sel.includes(null);
 }
 function trend(){
   const c=G.phase==='start'||G.n===1?0:1,h=G.hist[1][c],n=h.length;
-  $('tnote').textContent=n?`この試合で打った${c?'ラリー':'サーブ'}${n}球の内訳です。癖を読む手がかりにしてください。`:`${c?'ラリー':'サーブ'}の記録はまだありません。相手が打つと、ここに内訳がたまります。`;
+  $('tnote').textContent=n?`${c?'ラリー':'サーブ'} ${n}球`:'まだ記録がありません';
   $('trend').innerHTML=n?[TYPE,SPD,DIR[c]].map((a,ax)=>a.map((x,i)=>{const k=h.filter(s=>s[ax]===i).length;return`<div class="bar"><span>${x}</span><u><i style="width:${k/n*100}%"></i></u><span>${k}球</span></div>`}).join('')).join('<div style="height:8px"></div>'):'';
 }
 $('tbl').innerHTML=`<tr><th rowspan="2">速度</th><th colspan="2">自分のミス</th><th colspan="3">相手のミス（一致数）</th></tr><tr><th>サーブ</th><th>ラリー</th><th>0個</th><th>1個</th><th>2個</th></tr>`+SPD.map((x,i)=>`<tr><th>${x}</th>${[FAULT[i],OUT[i],...MISS[i]].map(v=>`<td>${v}%</td>`).join('')}</tr>`).join('');
