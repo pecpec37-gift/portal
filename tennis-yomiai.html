@@ -86,7 +86,7 @@ table{width:100%;border-collapse:collapse;font-size:14px;margin:4px 0 12px}td,th
 <li>次に使える速度は、2個一致なら全部、1個一致なら「普通」「遅い」、0個一致なら「遅い」だけです。</li>
 <li>コンピュータは、あなたが今選んだカードを見ていません。</li></ul></details>
 <details><summary>確率表</summary><table id="tbl"></table></details>
-</div></section>
+</div><p style="text-align:center;font-size:13px;padding:0 16px 20px">2026年12月29日版（3）</p></section>
 <script>
 /*LOGIC*/
 const TYPE=['フラット','スピン','スライス'],SPD=['速い','普通','遅い'],DIR=[['サイド','ボディ','バック'],['クロス','ロブ','ストレート']];
@@ -157,7 +157,7 @@ function commit(){
 // 打った瞬間のプレー内容
 const playText=()=>G.n===1?(G.hitter?'相手がサーブを打った！':'サーブを打った！'):G.hitter?'相手から返球！':['クロスに打った！','ロブを上げた！','ストレートに打った！'][G.last.shot[2]];
 // あなたが打つ番の見出し（直前の一致数で変わる：0個=遅いだけ 1個=普通・遅い 2個=全部）
-const turnText=()=>G.n===1?(G.serveNo===1?'あなたのサーブ！':'セカンドサーブ！'):['余裕で追いついた！','追いついた！','なんとか追いついた！'][G.fast];
+const turnText=()=>G.n===1?(G.serveNo===1?'あなたのサーブ。どう打つ？':'セカンドサーブ。どう打つ？'):['余裕で追いついた！どう打つ？','追いついた！どう打つ？','なんとか追いついた！どう打つ？'][G.fast];
 function finish(){
   clearTimeout(timer);
   const L=G.last,H=G.hitter,R=1-H,sv=G.n===1;let w=null,t='',s='';
