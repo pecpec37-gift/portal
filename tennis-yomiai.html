@@ -9,9 +9,9 @@
 <meta property="og:url" content="https://pecpec37-gift.github.io/portal/tennis-yomiai.html">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&display=swap">
 <style>
-:root{color-scheme:light;--clay:#a63f1f;--deep:#6f2510;--night:#17323a;--ball:#e2f04a;--card:#fffdf6;--ink:#1d2a2e}
+:root{color-scheme:light;--court:#2a6340;--deep:#173d26;--night:#17323a;--ball:#e2f04a;--card:#fffdf6;--ink:#1d2a2e}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--clay);color:#fff;font:500 16px/1.55 "M PLUS Rounded 1c","Hiragino Maru Gothic ProN","Yu Gothic",sans-serif;overflow-x:clip}
+body{margin:0;background:var(--court);color:#fff;font:500 16px/1.55 "M PLUS Rounded 1c","Hiragino Maru Gothic ProN","Yu Gothic",sans-serif;overflow-x:clip}
 h1,h2,b,button{font-weight:800}h1,h2,p{margin:0}
 button{font-family:inherit;font-size:16px;color:var(--ink);border:0;border-radius:12px;min-height:44px;cursor:pointer;touch-action:manipulation}
 button:focus-visible,summary:focus-visible{outline:3px solid #fff;outline-offset:2px}
@@ -39,18 +39,20 @@ main{max-width:1160px;margin:auto}
 <div id="room" hidden><span id="rcode"></span><span id="note" role="status"></span><button id="leave">部屋を出る</button></div>
 <main>
 <svg id="court" viewBox="0 0 400 290" role="img" aria-label="テニスコート。手前があなた、奥がコンピュータ">
-<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9733f"/><stop offset="1" stop-color="#c4552d"/></linearGradient></defs>
+<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6da66d"/><stop offset="1" stop-color="#4a8d57"/></linearGradient>
+<pattern id="sand" width="26" height="18" patternUnits="userSpaceOnUse"><g fill="#efe6bd"><circle cx="3" cy="4" r=".8"/><circle cx="12" cy="9" r=".6"/><circle cx="20" cy="3" r=".7"/><circle cx="8" cy="15" r=".7"/><circle cx="23" cy="13" r=".8"/><circle cx="16" cy="16" r=".5"/></g></pattern>
+<clipPath id="in"><path d="M118 72H282L372 272H28z"/></clipPath></defs>
 <path fill="#17323a" d="M-400 0h1200v44h-1200z"/><g id="crowd"></g>
-<path fill="#234a54" d="M-400 34h1200v18h-1200z"/><path fill="#a63f1f" d="M-400 52h1200v240h-1200z"/>
-<path fill="url(#g)" d="M118 72H282L372 272H28z"/>
+<path fill="#234a54" d="M-400 34h1200v18h-1200z"/><path fill="#2a6340" d="M-400 52h1200v240h-1200z"/>
+<path fill="url(#g)" d="M118 72H282L372 272H28z"/><g clip-path="url(#in)" fill="#e9dfb0"><ellipse cx="200" cy="268" rx="118" ry="20" opacity=".3"/><ellipse cx="200" cy="76" rx="58" ry="9" opacity=".3"/><ellipse cx="200" cy="204" rx="70" ry="9" opacity=".16"/></g><path fill="url(#sand)" opacity=".55" d="M118 72H282L372 272H28z"/>
 <g fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"><path d="M118 72H282L372 272H28zM138 72 72 272M262 72 328 272M126 104H274M94 204H306M200 104V204M200 72v5M200 272v-7"/></g>
 <g id="far" class="p"></g>
-<path fill="#5d1f0d" opacity=".35" d="M82 150H318L322 158H78z"/>
+<path fill="#143a22" opacity=".35" d="M82 150H318L322 158H78z"/>
 <path fill="#0c2026" opacity=".55" d="M80 128Q200 134 320 128V151H80z"/>
 <path fill="none" stroke="#0c2026" opacity=".5" d="M80 136H320M80 143H320M100 129v22M120 129v22M140 130v21M160 130v21M180 131v20M200 131v20M220 131v20M240 130v21M260 130v21M280 129v22M300 129v22"/>
 <path fill="none" stroke="#fff" stroke-width="4" d="M80 128Q200 134 320 128"/><path stroke="#17323a" stroke-width="5" stroke-linecap="round" d="M80 125V153M320 125V153"/>
 <g id="near" class="p"></g>
-<ellipse id="shade" rx="5" ry="2.4" fill="#3d1205" opacity=".5"/><g id="ball"><circle r="6.5" fill="#e2f04a" stroke="#93a01c"/><path d="M-5-3Q0 0-3 5M4-5Q1 0 5 3" fill="none" stroke="#fff" stroke-width="1.3"/></g>
+<ellipse id="shade" rx="5" ry="2.4" fill="#0f2a18" opacity=".5"/><g id="ball"><circle r="6.5" fill="#e2f04a" stroke="#93a01c"/><path d="M-5-3Q0 0-3 5M4-5Q1 0 5 3" fill="none" stroke="#fff" stroke-width="1.3"/></g>
 <g id="talk" aria-hidden="true"></g>
 </svg>
 <style>
@@ -60,9 +62,9 @@ main{max-width:1160px;margin:auto}
 .row button{background:var(--card);min-height:58px;padding:4px 2px;box-shadow:0 3px 0 var(--deep);line-height:1.2;font-size:15px;transition:transform .12s}
 .row button svg{display:block;margin:0 auto 1px;width:28px;height:24px}
 .row button[aria-pressed=true]{background:var(--ball);transform:translateY(-4px);box-shadow:0 7px 0 var(--deep)}
-.row button:disabled{background:#8b3318;color:#e9b9a5;box-shadow:none;cursor:default}
+.row button:disabled{background:#1d4a2f;color:#a5cdb1;box-shadow:none;cursor:default}
 .go{width:100%;background:var(--night);color:#fff;min-height:54px;font-size:19px;margin-top:14px}
-.go:disabled{background:#8b3318;color:#f0c9b9;cursor:default}
+.go:disabled{background:#1d4a2f;color:#b9d9c2;cursor:default}
 #res{font-size:16px;margin-top:12px;min-height:50px}.go{margin-top:14px}#res+.go{margin-top:4px}
 .cmp .you{color:#9dff8f;font-weight:800}
 .cmp{display:grid;grid-template-columns:6.1em repeat(3,minmax(0,1fr));gap:6px;align-items:center;margin-top:8px;font-size:14px}
@@ -71,12 +73,13 @@ main{max-width:1160px;margin:auto}
 .cmp .hit{background:var(--ball)}.cmp em{font-style:normal;text-align:center;font-weight:800;font-size:15px}
 .flip div{animation:f .35s both}.flip div:nth-of-type(2){animation-delay:.15s}.flip div:nth-of-type(3){animation-delay:.3s}
 @keyframes f{from{transform:rotateY(90deg)}}
+.go.alt{background:var(--card);color:var(--ink)}.or{margin:14px 0 6px;text-align:center}#tojoin{margin-top:0}
 .sub{width:100%;background:none;color:#fff;text-decoration:underline;font-weight:500;margin-top:6px}
 #body label{display:block;margin-top:4px}#body input{width:100%;font-family:inherit;font-weight:800;font-size:18px;color:var(--ink);background:var(--card);border:0;border-radius:12px;min-height:50px;padding:8px 14px;margin:4px 0 12px}#body input:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:2px}
 #code{letter-spacing:.25em}#err{background:var(--night);border-radius:10px;padding:8px 12px;font-size:15px}
 .num{font-size:52px;font-weight:800;line-height:1.2;letter-spacing:.12em;text-align:center;background:var(--card);color:var(--ink);border-radius:14px;padding:10px 0 10px .12em;margin:6px 0 12px}
 a.go{display:grid;place-items:center;border-radius:12px;font-weight:800;text-decoration:none}
-.opt button:disabled{background:#8b3318;color:#f0c9b9;cursor:default}
+.opt button:disabled{background:#1d4a2f;color:#b9d9c2;cursor:default}
 .row button:disabled[aria-pressed=true]{background:#b9c545;color:var(--ink);transform:none}
 .opt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:4px 0 12px}
 .opt button{background:var(--card);padding:8px 6px;line-height:1.35}.opt button[aria-pressed=true]{background:var(--ball)}.opt small{display:block;font-weight:500;font-size:13px}
@@ -101,7 +104,7 @@ table{width:100%;border-collapse:collapse;font-size:14px;margin:4px 0 12px}td,th
 <li>0個か1個一致で返した球は、浮いて「チャンスボール」になることがあります（0個で50%、1個で25%）。同じ人が続けて、決まりやすいスマッシュやボレーを打てます。</li>
 <li>コンピュータは、あなたが今選んだカードを見ていません。友人との対戦でも、2人が選び終わるまで相手のカードは開きません。</li></ul></details>
 <details><summary>確率表</summary><table id="tbl"></table></details>
-</div><p style="text-align:center;font-size:13px;padding:0 16px 20px">2026年12月29日版（9）</p></section>
+</div><p style="text-align:center;font-size:13px;padding:0 16px 20px">2026年12月29日版（10）</p></section>
 <script>
 /*LOGIC*/
 // 場面 0=サーブ 1=ラリー 2=チャンスボール
@@ -153,7 +156,7 @@ DI[2]=[DI[1][0],S('<circle cx="14" cy="12" r="9"/><circle cx="14" cy="12" r="3.5
 const CT=[S('<path d="M10 8 20 21M20 14v7h-7"/>',B(7,6)),S('<path d="M12 12h13M20 7l5 5-5 5"/>',B(6,12)),S('<path d="M11 15Q17 4 25 14M25 7v7h-7"/>',B(6,17))];
 
 // 選手とコート
-const man=(shirt,dk,back)=>`<ellipse cy="2" rx="17" ry="4.5" fill="#3d1205" opacity=".4"/>
+const man=(shirt,dk,back)=>`<ellipse cy="2" rx="17" ry="4.5" fill="#0f2a18" opacity=".4"/>
 <path stroke="#f0b98f" stroke-width="6" stroke-linecap="round" d="M-6-18-8-2M6-18 9-2"/><path stroke="#fff" stroke-width="6" stroke-linecap="round" d="M-9 0h-2M10 0h2"/>
 <path fill="#fff" d="M-11-28H11L12-14H2L0-20-2-14H-12z"/><path fill="${shirt}" d="M-11-52Q0-57 11-52L12-26H-12z"/><path fill="${dk}" d="M4-54.500 11-52 12-26H5z"/>
 <path stroke="#f0b98f" stroke-width="5" stroke-linecap="round" fill="none" d="M-11-48-18-36-12-30M11-48 20-40 26-47"/>
@@ -248,13 +251,13 @@ function draw(){
       const a=G.reads[1]?(G.reads[0]/G.reads[1]).toFixed(1):'–';
       say(`ゲーム！ ${NAME[G.w]}の勝ち`,`全${G.shots}球。あなたの読みは平均${a}個一致、サービスエースは${G.ace[0]}本でした。`);
       if(O){b.innerHTML=`<button class="go" id="again">もう一度対戦する</button><button class="sub" id="leave2">部屋を出る</button>`;notice();return trend()}
-    }else say('1ゲーム勝負','4ポイント先取、40-40からはデュースです。');
+    }else say('1ゲーム勝負',form.mode?'':'4ポイント先取、40-40からはデュースです。');
     const role=l=>`<p>最初の役</p><div class="opt">${o('sv',G.server,[['サーバ','あなたがサーブ'],['レシーバ','あなたがリターン']])}</div>`;
     const nameBox=`<label for="name">あなたの名前（8文字まで）</label><input id="name" maxlength="8" autocomplete="nickname" value="${esc(form.name)}">`;
     const err=form.err?`<p id="err" role="alert">${esc(form.err)}</p>`:'',off=form.busy?'disabled':'';
     b.innerHTML=`<p>対戦相手</p><div class="opt">${o('md',form.mode,[['コンピュータ','ひとりで遊ぶ'],['友人',FB?'2台のスマホで対戦':'準備中',!FB]])}</div>`+(form.mode?
-      form.invited?`${nameBox}<label for="code">ルームコード</label><input id="code" inputmode="numeric" maxlength="6" value="${esc(form.code)}">${err}<button class="go" id="join" ${off}>${form.busy||'参加する'}</button><button class="sub" id="nojoin">自分で部屋を作る</button>`
-      :`${nameBox}${role()}${err}<button class="go" id="make" ${off}>${form.busy||'部屋を作る'}</button><button class="sub" id="tojoin">ルームコードを入れて参加する</button>`
+      form.invited?`${nameBox}<label for="code">ルームコード（4けた）</label><input id="code" inputmode="numeric" maxlength="4" value="${esc(form.code)}">${err}<button class="go" id="join" ${off}>${form.busy||'参加する'}</button><button class="go alt" id="nojoin">自分で部屋を作る</button>`
+      :`<button class="go alt" id="tojoin">ルームコードを入れて参加する</button><p class="or">または、自分で部屋を作る</p>${nameBox}${role()}${err}<button class="go" id="make" ${off}>${form.busy||'部屋を作る'}</button>`
       :`<p>コンピュータの強さ</p><div class="opt">${o('lv',G.lv,[['やさしい','癖が強く、読みは勘'],['つよい','あなたの癖を読んでくる']])}</div>${role()}<button class="go" id="start">${G.phase==='end'?'もう一度対戦する':'試合を始める'}</button>`);
     return trend();
   }
@@ -296,6 +299,7 @@ const net=()=>netReady??=(async()=>{
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const why=e=>e?.say||(e?.code==='permission-denied'?'対戦の準備ができていないか、この部屋には入れません。':'通信できませんでした。電波の良い所でもう一度お試しください。');
 const fail=t=>Object.assign(new Error(t),{say:t});
+const dayKey=back=>String((Math.floor(Date.now()/864e5)-back)%100).padStart(2,'0'),shown=id=>id.slice(-4);
 const roomRef=(n,code)=>n.F.doc(n.db,'tennis',code);
 const moveRef=(n,o,q,seat)=>n.F.doc(n.db,'tennis',o.code,'turns',`${o.game}-${q}`,'moves',String(seat));
 const peek=async ref=>{const n=await net();try{const d=await n.F.getDocFromServer(ref);return d.exists()?d.data():null}catch(e){if(e.code==='permission-denied')return null;throw e}};
@@ -310,30 +314,35 @@ async function busy(label,fn){
 const makeRoom=()=>busy('部屋を作っています…',async()=>{
   const n=await net(),first=G.server;
   for(let i=0;;i++){
-    const code=String(100000+Math.floor(Math.random()*900000));
+    const code=dayKey(0)+(1000+Math.floor(Math.random()*9000));
     try{
       await n.F.runTransaction(n.db,async t=>{
         if((await t.get(roomRef(n,code))).exists())throw fail('taken');
         t.set(roomRef(n,code),{seats:[n.uid,''],names:[form.name,''],first,game:0,left:'',createdAt:n.F.serverTimestamp()});
       });
       return await enter(code);
-    }catch(e){if(e.say!=='taken'||i>4)throw e}
+    }catch(e){if(e.say!=='taken'||i>8)throw e}
   }
 });
 const joinRoom=()=>busy('参加しています…',async()=>{
   const code=form.code.replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-65248)).replace(/\D/g,'');
-  if(code.length!==6)throw fail('ルームコードは6けたの数字です。');
-  const n=await net();
-  await n.F.runTransaction(n.db,async t=>{
-    const s=await t.get(roomRef(n,code));
-    if(!s.exists())throw fail('この番号の部屋が見つかりません。');
-    const d=s.data();
-    if(d.seats.includes(n.uid))return;
-    if(d.seats[1])throw fail('この部屋は、もう2人そろっています。');
-    if(Date.now()-d.createdAt.toMillis()>864e5)throw fail('この部屋は期限が切れています。新しい部屋を作ってください。');
-    t.update(roomRef(n,code),{seats:[d.seats[0],n.uid],names:[d.names[0],form.name]});
-  });
-  await enter(code);
+  if(code.length!==4)throw fail('ルームコードは4けたの数字です。');
+  const n=await net();let err=fail('この番号の部屋が見つかりません。');
+  for(const id of [dayKey(0)+code,dayKey(1)+code]){ // 今日の部屋、なければ昨日の部屋
+    try{
+      await n.F.runTransaction(n.db,async t=>{
+        const s=await t.get(roomRef(n,id));
+        if(!s.exists())throw fail('none');
+        const d=s.data(),old=Date.now()-d.createdAt.toMillis()>864e5;
+        if(old)throw fail('none');
+        if(d.seats.includes(n.uid))return;
+        if(d.seats[1])throw fail('この部屋は、もう2人そろっています。');
+        t.update(roomRef(n,id),{seats:[d.seats[0],n.uid],names:[d.names[0],form.name]});
+      });
+      return await enter(id);
+    }catch(e){if(!e.say)throw e;if(e.say!=='none')err=e}
+  }
+  throw err;
 });
 // 部屋に入る（最初の入室と、画面を閉じた後の復帰の両方）
 async function enter(code){
@@ -411,13 +420,13 @@ function leave(){
 }
 function notice(){
   if(!O)return;const o=O,nm=o.d.names[1-o.seat],away=o.d.seats[1]&&Date.now()-o.heard>80000;
-  $('rcode').textContent='部屋 '+o.code;
+  $('rcode').textContent='部屋 '+shown(o.code);
   $('note').textContent=!nm?'':o.d.left&&o.d.left!==o.n.uid?`${nm}は退出しました`:o.d.game>o.game&&o.game>=0?`${nm}が再戦待ちです`:away?`${nm}の通信が途切れています`:'';
 }
 function lobby(b){
-  const url=`${location.origin}${location.pathname}?v=9#${O.code}`,msg=`テニス読み合いカードで対戦しよう！\nルームコード：${O.code}\n${url}`;
+  const url=`${location.origin}${location.pathname}?v=10#${shown(O.code)}`,msg=`テニス読み合いカードで対戦しよう！\nルームコード：${shown(O.code)}\n${url}`;
   $('say').className='';say('友人を待っています…','この番号か、招待のリンクを送ってください。');
-  b.innerHTML=`<div class="num">${O.code}</div><a class="go" href="https://line.me/R/msg/text/?${encodeURIComponent(msg)}" target="_blank" rel="noopener">LINEで招待する</a><button class="sub" id="copy">招待のリンクをコピー</button>`;
+  b.innerHTML=`<div class="num">${shown(O.code)}</div><a class="go" href="https://line.me/R/msg/text/?${encodeURIComponent(msg)}" target="_blank" rel="noopener">LINEで招待する</a><button class="sub" id="copy">招待のリンクをコピー</button>`;
   $('copy').onclick=async e=>{try{await navigator.clipboard.writeText(msg);e.target.textContent='コピーしました'}catch{e.target.textContent=url}};
   notice();trend();
 }
@@ -444,8 +453,8 @@ $('body').addEventListener('click',e=>{
 const boot=d=>{if(d&&d.G)G=d.G;G.hitter??=G.server;home();if(G.phase==='fly')finish();else draw()};
 boot();
 if(FB){
-  const code=/^#(\d{6})$/.exec(location.hash)?.[1],old=store.get('tennisRoom');
-  if(old&&Date.now()-old.at<108e5&&(!code||code===old.code)){ // 3時間以内の対戦は、開き直すと続きから
+  const code=/^#(\d{4})$/.exec(location.hash)?.[1],old=store.get('tennisRoom');
+  if(old&&Date.now()-old.at<108e5&&(!code||code===shown(old.code))){ // 3時間以内の対戦は、開き直すと続きから
     form.mode=1;form.busy='前の対戦に戻っています…';draw();
     enter(old.code).catch(e=>{console.warn(e);O?.off.forEach(f=>f());O=null;if(e.say)store.set('tennisRoom',null);form.err=e.say?'':why(e);G.phase='start';draw()}).finally(()=>{form.busy='';if(!O)draw()});
   }else if(code){form.mode=1;form.invited=true;form.code=code;draw()}
