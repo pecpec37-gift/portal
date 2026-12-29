@@ -1,0 +1,255 @@
+rules_version = '2';
+
+// 演技力選手権 セキュリティルール
+//
+// ・秘密カードと回答は、正解発表まで本人以外は読めない
+// ・カードは「サーバーの時刻」だけを保存し、そのミリ秒から絵柄が決まる（本人もホストも選べない）
+// ・カードと回答は一度書いたら変更も削除もできない。得点は保存せず、この2つから毎回計算する
+// ・進行（演技→回答→発表）は、決められた順番と制限時間のとおりにしか進められない
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    match /rooms/{code} {
+      function uid() { return request.auth.uid; }
+      function room() { return get(/databases/$(database)/documents/rooms/$(code)).data; }
+      function isMember() { return request.auth != null && uid() in room().members; }
+
+      // ---- いまの演技者（r はルームのデータ） ----
+      function actorOf(r) { return r.order[r.turn % r.order.size()]; }
+
+      // 発表済みの番かどうか
+      function revealed(r, g, t) {
+        return r.gameNo > int(g)
+          || (r.gameNo == int(g)
+              && (r.status != 'playing' || r.turn > int(t) || (r.turn == int(t) && r.phase == 'result')));
+      }
+      function isNow(r, g, t) {
+        return r.status == 'playing' && string(r.gameNo) == g && string(r.turn) == t;
+      }
+
+      // ---- 入力チェック ----
+      function validName(n) { return n is string && n.size() >= 1 && n.size() <= 10; }
+      function between(v, lo, hi) { return v is int && v >= lo && v <= hi; }
+      function validSettings(s) {
+        return s.keys().hasOnly(['maxPlayers', 'themes', 'actSec', 'voteSec', 'point', 'actorMult', 'sound', 'gesture'])
+          && between(s.maxPlayers, 3, 10) && between(s.themes, 1, 10)
+          && between(s.actSec, 10, 60) && between(s.voteSec, 10, 60)
+          && between(s.point, 1, 3) && between(s.actorMult, 1, 2)
+          && s.sound is bool && s.gesture is bool;
+      }
+
+      // ---- 変更内容のチェック（b: 変更前, a: 変更後） ----
+      function onlyChanged(b, a, keys) { return a.diff(b).affectedKeys().hasOnly(keys); }
+
+      function canCreate(a) {
+        return code.matches('^[0-9]{6}$')
+          && a.keys().hasOnly(['hostId', 'createdAt', 'status', 'members', 'active', 'settings', 'gameNo',
+                               'order', 'themeIds', 'used', 'turn', 'phase', 'phaseAt', 'voted'])
+          && a.hostId == uid() && a.createdAt == request.time && a.phaseAt == request.time
+          && a.status == 'lobby' && a.gameNo == 0 && a.turn == 0 && a.phase == 'ready'
+          && a.order == [] && a.themeIds == [] && a.used == [] && a.voted == []
+          && a.active == [uid()] && a.members.keys().hasOnly([uid()]) && validName(a.members[uid()])
+          && validSettings(a.settings);
+      }
+
+      // 入室（待機中だけ・定員まで・作成から24時間以内）
+      function canJoin(b, a) {
+        return b.status == 'lobby' && !(uid() in b.members)
+          && onlyChanged(b, a, ['members', 'active'])
+          && a.members.diff(b.members).affectedKeys().hasOnly([uid()])
+          && validName(a.members[uid()])
+          && a.active == b.active.concat([uid()])
+          && a.active.size() <= b.settings.maxPlayers
+          && request.time < b.createdAt + duration.value(24, 'h');
+      }
+      // 途中で抜けた人の再参加
+      function canRejoin(b, a) {
+        return b.status != 'lobby' && uid() in b.members && !(uid() in b.active)
+          && onlyChanged(b, a, ['active']) && a.active == b.active.concat([uid()]);
+      }
+      // 退室（本人）または退出扱い（ホスト）。1回に1人だけ
+      function canRemove(b, a) {
+        return onlyChanged(b, a, ['active', 'members', 'hostId'])
+          && a.active.size() == b.active.size() - 1 && b.active.hasAll(a.active)
+          && (!(uid() in a.active) || uid() == b.hostId)
+          && (b.hostId in a.active || a.active.size() == 0 ? a.hostId == b.hostId : a.hostId in a.active)
+          && (b.status == 'lobby'
+              ? a.members == b.members || (a.members.keys().hasOnly(a.active)
+                  && a.members.diff(b.members).affectedKeys() == a.members.diff(b.members).removedKeys())
+              : a.members == b.members);
+      }
+      // ホストの引き継ぎ（ホストの通信が60秒以上とだえたとき）
+      function hostGone(b) {
+        return !(b.hostId in b.active)
+          || !exists(/databases/$(database)/documents/rooms/$(code)/presence/$(b.hostId))
+          || get(/databases/$(database)/documents/rooms/$(code)/presence/$(b.hostId)).data.at
+               < request.time - duration.value(60, 's');
+      }
+      function canTakeOver(b, a) {
+        return onlyChanged(b, a, ['hostId']) && a.hostId == uid() && hostGone(b);
+      }
+
+      function canStart(b, a) {
+        return onlyChanged(b, a, ['status', 'gameNo', 'order', 'themeIds', 'used', 'turn', 'phase', 'phaseAt', 'voted'])
+          && a.status == 'playing' && a.gameNo == b.gameNo + 1
+          && b.active.size() >= 3 && a.order.size() == b.active.size() && a.order.hasAll(b.active)
+          && a.themeIds.size() == b.settings.themes && a.used.size() <= 200
+          && a.turn == 0 && a.phase == 'ready' && a.phaseAt == request.time && a.voted == [];
+      }
+      function hostInLobby(b, a) {
+        return (onlyChanged(b, a, ['settings']) && validSettings(a.settings)) || canStart(b, a);
+      }
+
+      function timeUp(b, sec) { return request.time >= b.phaseAt + duration.value(sec, 's'); }
+
+      function canAct(b, a) {
+        return b.phase == 'ready' && a.phase == 'acting' && uid() == actorOf(b)
+          && exists(/databases/$(database)/documents/rooms/$(code)/games/$(string(b.gameNo))/turns/$(string(b.turn)));
+      }
+      function canOpenVote(b, a) {
+        return b.phase == 'acting' && a.phase == 'voting'
+          && (uid() == actorOf(b) || uid() == b.hostId || timeUp(b, b.settings.actSec));
+      }
+      function canReveal(b, a) {
+        return b.phase == 'voting' && a.phase == 'result'
+          && (b.voted.concat([actorOf(b)]).hasAll(b.active) || timeUp(b, b.settings.voteSec));
+      }
+      function canMarkVoted(b, a) {
+        return b.phase == 'voting' && onlyChanged(b, a, ['voted'])
+          && !(uid() in b.voted) && a.voted == b.voted.concat([uid()])
+          && existsAfter(/databases/$(database)/documents/rooms/$(code)/games/$(string(b.gameNo))/turns/$(string(b.turn))/votes/$(uid()));
+      }
+      function mayMoveOn(b) {
+        return (b.phase in ['ready', 'result'] && uid() == b.hostId)
+          || (b.phase == 'ready' && !(actorOf(b) in b.active));
+      }
+      function canNext(b, a) {
+        return a.phase == 'ready' && a.phaseAt == request.time && a.voted == []
+          && a.turn > b.turn && a.turn < b.order.size() * b.themeIds.size()
+          && onlyChanged(b, a, ['turn', 'phase', 'phaseAt', 'voted']) && mayMoveOn(b);
+      }
+      function canFinish(b, a) {
+        return a.status == 'final' && onlyChanged(b, a, ['status']) && (uid() == b.hostId || mayMoveOn(b));
+      }
+      function canPlay(b, a) {
+        return (a.phase != b.phase && onlyChanged(b, a, ['phase', 'phaseAt']) && a.phaseAt == request.time
+                && (canAct(b, a) || canOpenVote(b, a) || canReveal(b, a)))
+          || canMarkVoted(b, a) || canNext(b, a) || canFinish(b, a);
+      }
+      // もう一度遊ぶ（待機画面へ戻す）
+      function canReplay(b, a) {
+        return uid() == b.hostId && a.status == 'lobby' && onlyChanged(b, a, ['status', 'members'])
+          && a.members.keys().hasOnly(b.active) && a.members.keys().hasAll(b.active)
+          && a.members.diff(b.members).affectedKeys() == a.members.diff(b.members).removedKeys();
+      }
+
+      allow get: if request.auth != null;
+      allow create: if request.auth != null && canCreate(request.resource.data);
+      allow update: if request.auth != null && (
+        (uid() in resource.data.active && (
+          (resource.data.status == 'playing' && canPlay(resource.data, request.resource.data))
+          || (resource.data.status == 'lobby' && uid() == resource.data.hostId && hostInLobby(resource.data, request.resource.data))
+          || (resource.data.status == 'final' && canReplay(resource.data, request.resource.data))
+          || canRemove(resource.data, request.resource.data)
+          || canTakeOver(resource.data, request.resource.data)))
+        || canJoin(resource.data, request.resource.data)
+        || canRejoin(resource.data, request.resource.data));
+
+      // 接続確認（本人だけが、サーバー時刻だけを書ける）
+      match /presence/{who} {
+        allow read: if isMember();
+        allow create, update: if isMember() && who == uid()
+          && request.resource.data.keys().hasOnly(['at']) && request.resource.data.at == request.time;
+      }
+
+      // 秘密カード
+      match /games/{g}/turns/{t} {
+        allow get: if isMember()
+          && (revealed(room(), g, t) || (isNow(room(), g, t) && actorOf(room()) == uid()));
+        allow create: if isMember() && isNow(room(), g, t)
+          && room().phase == 'ready' && actorOf(room()) == uid()
+          && request.resource.data.keys().hasOnly(['uid', 'at'])
+          && request.resource.data.uid == uid() && request.resource.data.at == request.time;
+
+        // 回答（1人1回・変更不可・演技者は不可・時間内だけ）
+        match /votes/{who} {
+          allow get: if isMember() && (who == uid() || revealed(room(), g, t));
+          allow list: if isMember() && revealed(room(), g, t);
+          allow create: if isMember() && who == uid() && isNow(room(), g, t)
+            && room().phase == 'voting' && uid() in room().active && actorOf(room()) != uid()
+            && request.resource.data.keys().hasOnly(['choice', 'at'])
+            && between(request.resource.data.choice, 0, 7) && request.resource.data.at == request.time
+            && request.time <= room().phaseAt + duration.value(room().settings.voteSec + 2, 's')
+            && uid() in getAfter(/databases/$(database)/documents/rooms/$(code)).data.voted;
+        }
+      }
+    }
+
+    // ============================================================
+    // テニス読み合いカード（演技力選手権とは別の置き場所。上のルールには影響しない）
+    //
+    // ・選んだカードは、2人ともが出し終わるまで相手には読めない
+    // ・一度出したカードは変更も削除もできない
+    // ・勝敗は保存せず、2人のカードと、2人が同時に伏せて出す乱数から毎回計算する
+    // ============================================================
+    match /tennis/{code} {
+      function me() { return request.auth.uid; }
+      function court() { return get(/databases/$(database)/documents/tennis/$(code)).data; }
+      function okName(n) { return n is string && n.size() >= 1 && n.size() <= 8; }
+      function only(b, a, keys) { return a.diff(b).affectedKeys().hasOnly(keys); }
+      function other(seat) { return seat == '0' ? '1' : '0'; }
+
+      function canOpen(a) {
+        return code.matches('^[0-9]{6}$')
+          && a.keys().hasOnly(['seats', 'names', 'first', 'game', 'left', 'createdAt'])
+          && a.seats == [me(), ''] && a.names.size() == 2 && okName(a.names[0]) && a.names[1] == ''
+          && a.first in [0, 1] && a.game == 0 && a.left == '' && a.createdAt == request.time;
+      }
+      // 参加（空席があり、作成から24時間以内）
+      function canEnter(b, a) {
+        return b.seats[1] == '' && b.seats[0] != me() && only(b, a, ['seats', 'names'])
+          && a.seats == [b.seats[0], me()]
+          && a.names.size() == 2 && a.names[0] == b.names[0] && okName(a.names[1])
+          && request.time < b.createdAt + duration.value(24, 'h');
+      }
+      // もう一度対戦する
+      function canReplay(b, a) {
+        return me() in b.seats && b.seats[1] != '' && only(b, a, ['game']) && a.game == b.game + 1;
+      }
+      // 退出と、戻ってきたとき
+      function canLeave(b, a) {
+        return me() in b.seats && only(b, a, ['left'])
+          && (a.left == me() || (a.left == '' && b.left == me()));
+      }
+      allow get: if request.auth != null;
+      allow create: if request.auth != null && canOpen(request.resource.data);
+      allow update: if request.auth != null && (
+        canEnter(resource.data, request.resource.data)
+        || canReplay(resource.data, request.resource.data)
+        || canLeave(resource.data, request.resource.data));
+
+      // 接続確認
+      match /seen/{seat} {
+        allow get: if request.auth != null;
+        allow create, update: if request.auth != null && court().seats[int(seat)] == me()
+          && request.resource.data.keys().hasOnly(['at']) && request.resource.data.at == request.time;
+      }
+
+      // 伏せて出すカード
+      match /turns/{turn}/moves/{seat} {
+        allow get: if request.auth != null
+          && (exists(/databases/$(database)/documents/tennis/$(code)/turns/$(turn)/moves/$(other(seat)))
+              || court().seats[int(seat)] == me());
+        allow create: if request.auth != null && turn.matches('^[0-9]{1,3}-[0-9]{1,3}$')
+          && seat in ['0', '1'] && court().seats[int(seat)] == me()
+          && request.resource.data.keys().hasOnly(['sel', 'r', 'at'])
+          && request.resource.data.sel.size() == 3
+          && request.resource.data.sel[0] in [0, 1, 2]
+          && request.resource.data.sel[1] in [0, 1, 2]
+          && request.resource.data.sel[2] in [0, 1, 2]
+          && request.resource.data.r is int && request.resource.data.r >= 0 && request.resource.data.r <= 4294967295
+          && request.resource.data.at == request.time;
+      }
+    }
+  }
+}
