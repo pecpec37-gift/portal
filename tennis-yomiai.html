@@ -101,7 +101,7 @@ table{width:100%;border-collapse:collapse;font-size:14px;margin:4px 0 12px}td,th
 <li>0個か1個一致で返した球は、浮いて「チャンスボール」になることがあります（0個で50%、1個で25%）。同じ人が続けて、決まりやすいスマッシュやボレーを打てます。</li>
 <li>コンピュータは、あなたが今選んだカードを見ていません。友人との対戦でも、2人が選び終わるまで相手のカードは開きません。</li></ul></details>
 <details><summary>確率表</summary><table id="tbl"></table></details>
-</div><p style="text-align:center;font-size:13px;padding:0 16px 20px">2026年12月29日版（8）</p></section>
+</div><p style="text-align:center;font-size:13px;padding:0 16px 20px">2026年12月29日版（9）</p></section>
 <script>
 /*LOGIC*/
 // 場面 0=サーブ 1=ラリー 2=チャンスボール
@@ -135,7 +135,7 @@ const shared=(a,b)=>{let h=(a+b)>>>0;return()=>{h=h+0x6D2B79F5>>>0;let t=Math.im
 const $=i=>document.getElementById(i),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const ctx=()=>G.n===1||G.n===undefined?0:G.chance?2:1,br=x=>x.replace('ドライブ','ドライブ<br>');
 // Firebaseの接続情報（パスワードではなく「宛先」。データは firebase/firestore.rules で守る）
-const FB=null;
+const FB={apiKey:'AIzaSyDjY-g-alhlUJM_-xnHcRvP64vcTkBt3lU',authDomain:'engiryoku.firebaseapp.com',projectId:'engiryoku',storageBucket:'engiryoku.firebasestorage.app',messagingSenderId:'738905758076',appId:'1:738905758076:web:ce3c58114d5ca4bba2ecf9'};
 const SDK='https://www.gstatic.com/firebasejs/13.5.1/firebase-';
 const esc=x=>String(x).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
 let NAME=['あなた','コンピュータ'],BOARD=NAME,O=null,quiet=false; // O=友人との対戦の状態
@@ -415,7 +415,7 @@ function notice(){
   $('note').textContent=!nm?'':o.d.left&&o.d.left!==o.n.uid?`${nm}は退出しました`:o.d.game>o.game&&o.game>=0?`${nm}が再戦待ちです`:away?`${nm}の通信が途切れています`:'';
 }
 function lobby(b){
-  const url=`${location.origin}${location.pathname}?v=8#${O.code}`,msg=`テニス読み合いカードで対戦しよう！\nルームコード：${O.code}\n${url}`;
+  const url=`${location.origin}${location.pathname}?v=9#${O.code}`,msg=`テニス読み合いカードで対戦しよう！\nルームコード：${O.code}\n${url}`;
   $('say').className='';say('友人を待っています…','この番号か、招待のリンクを送ってください。');
   b.innerHTML=`<div class="num">${O.code}</div><a class="go" href="https://line.me/R/msg/text/?${encodeURIComponent(msg)}" target="_blank" rel="noopener">LINEで招待する</a><button class="sub" id="copy">招待のリンクをコピー</button>`;
   $('copy').onclick=async e=>{try{await navigator.clipboard.writeText(msg);e.target.textContent='コピーしました'}catch{e.target.textContent=url}};
