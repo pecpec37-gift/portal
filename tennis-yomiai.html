@@ -46,12 +46,12 @@ main{max-width:1160px;margin:auto}
 <path fill="#234a54" d="M-400 34h1200v18h-1200z"/><path fill="#2a6340" d="M-400 52h1200v240h-1200z"/>
 <path fill="url(#g)" d="M118 72H282L372 272H28z"/><g clip-path="url(#in)" fill="#e9dfb0"><ellipse cx="200" cy="268" rx="118" ry="20" opacity=".3"/><ellipse cx="200" cy="76" rx="58" ry="9" opacity=".3"/><ellipse cx="200" cy="204" rx="70" ry="9" opacity=".16"/></g><path fill="url(#sand)" opacity=".55" d="M118 72H282L372 272H28z"/>
 <g fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"><path d="M118 72H282L372 272H28zM138 72 72 272M262 72 328 272M126 104H274M94 204H306M200 104V204M200 72v5M200 272v-7"/></g>
-<g id="far" class="p"></g>
+<g id="far" class="p" style="transform:translate(200px,76px) scale(.72)"></g>
 <path fill="#143a22" opacity=".35" d="M82 150H318L322 158H78z"/>
 <path fill="#0c2026" opacity=".55" d="M80 128Q200 134 320 128V151H80z"/>
 <path fill="none" stroke="#0c2026" opacity=".5" d="M80 136H320M80 143H320M100 129v22M120 129v22M140 130v21M160 130v21M180 131v20M200 131v20M220 131v20M240 130v21M260 130v21M280 129v22M300 129v22"/>
 <path fill="none" stroke="#fff" stroke-width="4" d="M80 128Q200 134 320 128"/><path stroke="#17323a" stroke-width="5" stroke-linecap="round" d="M80 125V153M320 125V153"/>
-<g id="near" class="p"></g>
+<g id="near" class="p" style="transform:translate(200px,270px) scale(1.12)"></g>
 <ellipse id="shade" rx="5" ry="2.4" fill="#0f2a18" opacity=".5"/><g id="ball"><circle r="6.5" fill="#e2f04a" stroke="#93a01c"/><path d="M-5-3Q0 0-3 5M4-5Q1 0 5 3" fill="none" stroke="#fff" stroke-width="1.3"/></g>
 <g id="talk" aria-hidden="true"></g>
 </svg>
@@ -71,6 +71,8 @@ main{max-width:1160px;margin:auto}
 .cmp div{background:var(--card);color:var(--ink);border-radius:10px;padding:9px 0;text-align:center;font-weight:800;font-size:14px;white-space:nowrap}
 .cmp div{min-height:46px;display:grid;place-content:center;line-height:1.2;padding-block:4px}.cmp small{font-size:13px;font-weight:500;line-height:1.1}
 .cmp .hit{background:var(--ball)}.cmp em{font-style:normal;text-align:center;font-weight:800;font-size:15px}
+.cmp .who{line-height:1.3;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.cmp .back{background:repeating-linear-gradient(45deg,#17323a 0 6px,#234a54 6px 12px);border:3px solid var(--card)}
 .flip div{animation:f .35s both}.flip div:nth-of-type(2){animation-delay:.15s}.flip div:nth-of-type(3){animation-delay:.3s}
 @keyframes f{from{transform:rotateY(90deg)}}
 .go.alt{background:var(--card);color:var(--ink)}.or{margin:14px 0 6px;text-align:center}#tojoin{margin-top:0}
@@ -102,9 +104,10 @@ table{width:100%;border-collapse:collapse;font-size:14px;margin:4px 0 12px}td,th
 <li>0～2個一致なら、下の確率で相手がミスします。ミスしなければ、受けた側が打つ番です。</li>
 <li>次に使える速度は、2個一致なら全部、1個一致なら「普通」「遅い」、0個一致なら「遅い」だけです。</li>
 <li>0個か1個一致で返した球は、浮いて「チャンスボール」になることがあります（0個で50%、1個で25%）。同じ人が続けて、決まりやすいスマッシュやボレーを打てます。</li>
-<li>コンピュータは、あなたが今選んだカードを見ていません。友人との対戦でも、2人が選び終わるまで相手のカードは開きません。</li></ul></details>
+<li>コンピュータは、あなたが今選んだカードを見ていません。友人との対戦でも、2人が選び終わるまで相手のカードは開きません。</li>
+<li>観戦する人は、同じルームコードで何人でも入れます。カードは、2人が選び終わって開いた後に見えます。</li></ul></details>
 <details><summary>確率表</summary><table id="tbl"></table></details>
-</div><p style="text-align:center;font-size:13px;padding:0 16px 20px">2026年12月29日版（10）</p></section>
+</div><p style="text-align:center;font-size:13px;padding:0 16px 20px">2026年12月29日版（11）</p></section>
 <script>
 /*LOGIC*/
 // 場面 0=サーブ 1=ラリー 2=チャンスボール
@@ -195,7 +198,7 @@ function fly(){
   requestAnimationFrame(step);
 }
 // 進行
-function newGame(){G={phase:'pick',lv:G.lv,server:G.server,pts:[0,0],hist:[[[],[],[]],[[],[],[]]],hab:[0,1,2].map(()=>[r3(),r3(),r3()]),reads:[0,0],ace:[0,0],shots:0};nextPoint()}
+function newGame(){G={phase:'pick',lv:G.lv,server:G.server,pts:[0,0],hist:[[[],[],[]],[[],[],[]]],hab:[0,1,2].map(()=>[r3(),r3(),r3()]),reads:[[0,0],[0,0]],ace:[0,0],shots:0};nextPoint()}
 function nextPoint(){Object.assign(G,{phase:'pick',hitter:G.server,n:1,chance:false,serveNo:1,fast:0,sel:[null,null,null],last:null});home();draw()}
 function commit(){
   if(O)return send();
@@ -208,15 +211,16 @@ function play(mine,theirs,rnd){
   const c=ctx(),me=G.hitter===0,shot=[...(me?mine:theirs)],read=me?theirs:mine;
   shot[1]=Math.max(shot[1],G.fast);G.rnd=rnd;
   G.last={shot,read,...resolve(shot,read,c,rnd)};G.hist[G.hitter][c].push(shot);G.shots++;
-  if(!me){G.reads[0]+=G.last.k;G.reads[1]++}
+  const rd=G.reads[1-G.hitter];rd[0]+=G.last.k;rd[1]++;
   G.phase='fly';if(quiet)return;draw();fly();timer=setTimeout(finish,still?300:1250);
 }
 // 打った瞬間のプレー内容
 // ドロップショット＝ラリーの「スライス・遅い」（ロブを除く）
 const isDrop=x=>ctx()===1&&x[0]===2&&x[1]===2&&x[2]!==1;
-const playText=()=>G.chance?(G.hitter?`相手が${TYPE[2][G.last.shot[0]]}！`:`${TYPE[2][G.last.shot[0]]}を打った！`):G.last&&isDrop(G.last.shot)?(G.hitter?'相手がドロップショット！':'ドロップショットを打った！'):G.n===1?(G.hitter?'相手がサーブを打った！':'サーブを打った！'):G.hitter?'相手から返球！':['クロスに打った！','ロブを上げた！','ストレートに打った！'][G.last.shot[2]];
+const watching=()=>!!O?.watch;
+const playText=()=>watching()?`${NAME[G.hitter]}が${G.chance?TYPE[2][G.last.shot[0]]+'を打った':isDrop(G.last.shot)?'ドロップショットを打った':G.n===1?'サーブを打った':['クロスに打った','ロブを上げた','ストレートに打った'][G.last.shot[2]]}！`:G.chance?(G.hitter?`相手が${TYPE[2][G.last.shot[0]]}！`:`${TYPE[2][G.last.shot[0]]}を打った！`):G.last&&isDrop(G.last.shot)?(G.hitter?'相手がドロップショット！':'ドロップショットを打った！'):G.n===1?(G.hitter?'相手がサーブを打った！':'サーブを打った！'):G.hitter?'相手から返球！':['クロスに打った！','ロブを上げた！','ストレートに打った！'][G.last.shot[2]];
 // あなたが打つ番の見出し（直前の一致数で変わる：0個=遅いだけ 1個=普通・遅い 2個=全部）
-const turnText=()=>G.chance?'チャンスボール！どう打つ？':G.n===1?(G.serveNo===1?'あなたのサーブ。どう打つ？':'セカンドサーブ。どう打つ？'):['余裕で追いついた！どう打つ？','追いついた！どう打つ？','なんとか追いついた！どう打つ？'][G.fast];
+const turnText=()=>watching()?NAME[G.hitter]+(G.chance?'のチャンスボール！':G.n===1?(G.serveNo===1?'のサーブ':'のセカンドサーブ'):['が余裕で追いついた！','が追いついた！','がなんとか追いついた！'][G.fast]):G.chance?'チャンスボール！どう打つ？':G.n===1?(G.serveNo===1?'あなたのサーブ。どう打つ？':'セカンドサーブ。どう打つ？'):['余裕で追いついた！どう打つ？','追いついた！どう打つ？','なんとか追いついた！どう打つ？'][G.fast];
 function finish(){
   clearTimeout(timer);
   const L=G.last,H=G.hitter,R=1-H,sv=G.n===1;let w=null,t='',s='';
@@ -225,7 +229,7 @@ function finish(){
     else{w=R;t=sv?'ダブルフォルト！':'アウト！';s=sv?'':`${NAME[H]}のミスショットです。`}
   }else if(L.r==='counter'){w=R;t=sv?'リターンエース！':'カウンターエース！';s="3個とも読み切りました。"}
   else if(L.r==='miss'){w=H;const ace=sv&&L.k===0;t=G.chance?`${TYPE[2][L.shot[0]]}が決まった！`:ace?'サービスエース！':sv?'リターンミス！':G.n===2?'ナイスリターン！':'ナイスラリー！';if(ace)G.ace[H]++;s=`${NAME[R]}は返せませんでした。`}
-  else{t=playText();s=L.float?(H===0?'相手の返球が浮いた！':'あなたの返球が浮いた…'):H===0?(sv?'リターンに準備して':'次の球に準備して'):''}
+  else{t=playText();s=watching()?`${NAME[R]}${L.float?'の返球が浮いた！':'が返球！'}`:L.float?(H===0?'相手の返球が浮いた！':'あなたの返球が浮いた…'):H===0?(sv?'リターンに準備して':'次の球に準備して'):''}
   G.w=w;G.t=t;G.s=s;G.over=false;
   if(w!==null){const a=addPoint(G.pts,w);G.pts=a.p;G.over=a.win;talk(w)}
   G.phase='show';draw();
@@ -242,26 +246,34 @@ function draw(){
   if(quiet)return;
   const sc=scoreText(G.pts),b=$('body');
   $('score').innerHTML=G.phase==='start'||G.phase==='lobby'?'シングルス':BOARD.map((n,i)=>`${G.server===i?'<i role="img" aria-label="サーバ"></i>':''}<span>${n}</span><b>${G.over?(G.w===i?'勝ち':sc[i]):sc[i]}</b>`).join('');
-  $('room').hidden=!O;$('theirs').textContent=O?'相手の傾向':'コンピュータの傾向';
+  $('room').hidden=!O;$('theirs').textContent=watching()&&G.phase!=='lobby'?NAME[G.hitter].replace(/&#(\d+);/g,(_,c)=>String.fromCharCode(c))+'の傾向':O?'相手の傾向':'コンピュータの傾向';$('leave').textContent=watching()?'観戦をやめる':'部屋を出る';
   if(G.phase==='lobby')return lobby(b);
   if(G.phase==='start'||G.phase==='end'){
     $('say').className='';
     const o=(id,v,l)=>l.map((x,i)=>`<button id="${id}${i}" data-${id}="${i}" aria-pressed="${v===i}" ${x[2]?'disabled':''}>${x[0]}<small>${x[1]}</small></button>`).join('');
     if(G.phase==='end'){
-      const a=G.reads[1]?(G.reads[0]/G.reads[1]).toFixed(1):'–';
+      const avg=p=>G.reads[p][1]?(G.reads[p][0]/G.reads[p][1]).toFixed(1):'–',a=avg(0);
       say(`ゲーム！ ${NAME[G.w]}の勝ち`,`全${G.shots}球。あなたの読みは平均${a}個一致、サービスエースは${G.ace[0]}本でした。`);
+      if(watching()){say(`ゲーム！ ${NAME[G.w]}の勝ち`,`全${G.shots}球。`);b.innerHTML=[0,1].map(p=>`<p>${NAME[p]}：平均${avg(p)}個一致、エース${G.ace[p]}本</p>`).join('')+`<p class="or">次のゲームも自動で映ります。</p><button class="sub" id="leave2">観戦をやめる</button>`;notice();return trend()}
       if(O){b.innerHTML=`<button class="go" id="again">もう一度対戦する</button><button class="sub" id="leave2">部屋を出る</button>`;notice();return trend()}
     }else say('1ゲーム勝負',form.mode?'':'4ポイント先取、40-40からはデュースです。');
     const role=l=>`<p>最初の役</p><div class="opt">${o('sv',G.server,[['サーバ','あなたがサーブ'],['レシーバ','あなたがリターン']])}</div>`;
     const nameBox=`<label for="name">あなたの名前（8文字まで）</label><input id="name" maxlength="8" autocomplete="nickname" value="${esc(form.name)}">`;
     const err=form.err?`<p id="err" role="alert">${esc(form.err)}</p>`:'',off=form.busy?'disabled':'';
     b.innerHTML=`<p>対戦相手</p><div class="opt">${o('md',form.mode,[['コンピュータ','ひとりで遊ぶ'],['友人',FB?'2台のスマホで対戦':'準備中',!FB]])}</div>`+(form.mode?
-      form.invited?`${nameBox}<label for="code">ルームコード（4けた）</label><input id="code" inputmode="numeric" maxlength="4" value="${esc(form.code)}">${err}<button class="go" id="join" ${off}>${form.busy||'参加する'}</button><button class="go alt" id="nojoin">自分で部屋を作る</button>`
-      :`<button class="go alt" id="tojoin">ルームコードを入れて参加する</button><p class="or">または、自分で部屋を作る</p>${nameBox}${role()}${err}<button class="go" id="make" ${off}>${form.busy||'部屋を作る'}</button>`
+      form.invited?`${nameBox}<label for="code">ルームコード（4けた）</label><input id="code" inputmode="numeric" maxlength="4" value="${esc(form.code)}">${err}<button class="go" id="join" ${off}>${form.busy||'対戦に参加する'}</button><button class="go alt" id="watch" ${off}>観戦する（名前は不要）</button><button class="sub" id="nojoin">自分で部屋を作る</button>`
+      :`<button class="go alt" id="tojoin">ルームコードを入れて参加・観戦する</button><p class="or">または、自分で部屋を作る</p>${nameBox}${role()}${err}<button class="go" id="make" ${off}>${form.busy||'部屋を作る'}</button>`
       :`<p>コンピュータの強さ</p><div class="opt">${o('lv',G.lv,[['やさしい','癖が強く、読みは勘'],['つよい','あなたの癖を読んでくる']])}</div>${role()}<button class="go" id="start">${G.phase==='end'?'もう一度対戦する':'試合を始める'}</button>`);
     return trend();
   }
   const me=G.hitter===0,sv=G.n===1,c=ctx(),dir=DIR[c],type=TYPE[c];
+  const tag=(p,x)=>`${NAME[p]}<br>${x}`;
+  if(G.phase==='pick'&&watching()){
+    say(turnText());$('say').className=G.chance?'hot':'';
+    const back=x=>`<div class="cmp"><span class="who">${x}</span>${'<div class="back"></div>'.repeat(3)}</div>`;
+    b.innerHTML=back(tag(G.hitter,'意思'))+back(tag(1-G.hitter,'読み'))+`<p class="or">2人がカードを選んでいます…</p>`;
+    notice();return trend();
+  }
   if(G.phase==='pick'||G.phase==='wait'){
     const wait=G.phase==='wait';
     say(wait?'相手が選択中…':me?turnText():G.chance?'相手のチャンス！読んで守れ！':'相手の球を読んでください');$('say').className=G.chance?'hot':'';
@@ -270,9 +282,9 @@ function draw(){
   }else{
     const L=G.last,done=G.phase==='show',nm=x=>[br(type[x[0]]),isDrop(x)?'ドロップ<small>遅い</small>':SPD[x[1]],dir[x[2]]];
     say(done?G.t:playText());$('say').className=G.chance?'hot':'';
-    const cards=(l,x)=>`<div class="cmp ${done?'':'flip'}"><span class="${l.startsWith('あなた')?'you':''}">${l}</span>${nm(x).map((v,i)=>`<div class="${L.shot[i]===L.read[i]?'hit':''}">${v}</div>`).join('')}</div>`;
-    b.innerHTML=cards(`${me?'あなた':'相手　'}の意思`,L.shot)+cards(`${me?'相手　':'あなた'}の読み`,L.read)+`<div class="cmp"><span>一致${L.k}個</span>${[0,1,2].map(i=>`<em>${L.shot[i]===L.read[i]?'○':'×'}</em>`).join('')}</div><p id="res" aria-live="polite">${done?(G.w!==null?`${NAME[G.w]}のポイント。`:'')+G.s:''}</p>`+`<button class="go" id="next" ${done?'':'disabled'}>${!done?'…':G.over?'結果を見る':G.w!==null?'次のポイントへ':'次へ'}</button>`;
-    if(done)$('next').focus({preventScroll:true});
+    const cards=(l,x)=>`<div class="cmp ${done?'':'flip'}"><span class="${watching()?'who':l.startsWith('あなた')?'you':''}">${l}</span>${nm(x).map((v,i)=>`<div class="${L.shot[i]===L.read[i]?'hit':''}">${v}</div>`).join('')}</div>`;
+    b.innerHTML=cards(watching()?tag(G.hitter,'意思'):`${me?'あなた':'相手　'}の意思`,L.shot)+cards(watching()?tag(1-G.hitter,'読み'):`${me?'相手　':'あなた'}の読み`,L.read)+`<div class="cmp"><span>一致${L.k}個</span>${[0,1,2].map(i=>`<em>${L.shot[i]===L.read[i]?'○':'×'}</em>`).join('')}</div><p id="res" aria-live="polite">${done?(G.w!==null?`${NAME[G.w]}のポイント。`:'')+G.s:''}</p>`+(watching()?'':`<button class="go" id="next" ${done?'':'disabled'}>${!done?'…':G.over?'結果を見る':G.w!==null?'次のポイントへ':'次へ'}</button>`);
+    if(done&&!watching())$('next').focus({preventScroll:true});
   }
   trend();
 }
@@ -282,7 +294,7 @@ function pickState(){
   $('go').disabled=G.phase==='wait'||G.sel.includes(null);
 }
 function trend(){
-  const c=G.phase==='start'||G.phase==='lobby'?0:ctx(),nm=['サーブ','ラリー','チャンス'][c],h=G.hist[1][c],n=h.length;
+  const c=G.phase==='start'||G.phase==='lobby'?0:ctx(),nm=['サーブ','ラリー','チャンス'][c],h=G.hist[watching()?G.hitter:1][c],n=h.length;
   $('tnote').textContent=n?`${nm} ${n}球`:'まだ記録がありません';
   $('trend').innerHTML=n?[TYPE[c],SPD,DIR[c]].map((a,ax)=>a.map((x,i)=>{const k=h.filter(s=>s[ax]===i).length;return`<div class="bar"><span>${br(x)}</span><u><i style="width:${k/n*100}%"></i></u><span>${k}球</span></div>`}).join('')).join('<div style="height:8px"></div>'):'';
 }
@@ -304,9 +316,9 @@ const roomRef=(n,code)=>n.F.doc(n.db,'tennis',code);
 const moveRef=(n,o,q,seat)=>n.F.doc(n.db,'tennis',o.code,'turns',`${o.game}-${q}`,'moves',String(seat));
 const peek=async ref=>{const n=await net();try{const d=await n.F.getDocFromServer(ref);return d.exists()?d.data():null}catch(e){if(e.code==='permission-denied')return null;throw e}};
 
-async function busy(label,fn){
+async function busy(label,fn,anon){
   form.name=form.name.trim();form.err='';
-  if(!form.name){form.err='名前を入れてください。';draw();return $('name').focus()}
+  if(!form.name&&!anon){form.err='名前を入れてください。';draw();return $('name').focus()}
   store.set('tennisName',form.name);form.busy=label;draw();
   try{await fn()}catch(e){console.warn(e);form.err=why(e)}
   form.busy='';if(!O)draw();
@@ -324,9 +336,20 @@ const makeRoom=()=>busy('部屋を作っています…',async()=>{
     }catch(e){if(e.say!=='taken'||i>8)throw e}
   }
 });
-const joinRoom=()=>busy('参加しています…',async()=>{
+const typedCode=()=>{
   const code=form.code.replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-65248)).replace(/\D/g,'');
-  if(code.length!==4)throw fail('ルームコードは4けたの数字です。');
+  if(code.length!==4)throw fail('ルームコードは4けたの数字です。');return code;
+};
+const watchRoom=()=>busy('部屋を探しています…',async()=>{
+  const code=typedCode(),n=await net();
+  for(const id of [dayKey(0)+code,dayKey(1)+code]){
+    const d=await peek(roomRef(n,id));
+    if(d&&Date.now()-d.createdAt.toMillis()<864e5)return d.seats.includes(n.uid)?enter(id):enter(id,true);
+  }
+  throw fail('この番号の部屋が見つかりません。');
+},true);
+const joinRoom=()=>busy('参加しています…',async()=>{
+  const code=typedCode();
   const n=await net();let err=fail('この番号の部屋が見つかりません。');
   for(const id of [dayKey(0)+code,dayKey(1)+code]){ // 今日の部屋、なければ昨日の部屋
     try{
@@ -336,7 +359,7 @@ const joinRoom=()=>busy('参加しています…',async()=>{
         const d=s.data(),old=Date.now()-d.createdAt.toMillis()>864e5;
         if(old)throw fail('none');
         if(d.seats.includes(n.uid))return;
-        if(d.seats[1])throw fail('この部屋は、もう2人そろっています。');
+        if(d.seats[1])throw fail('この部屋は、もう2人そろっています。「観戦する」を押すと試合を見られます。');
         t.update(roomRef(n,id),{seats:[d.seats[0],n.uid],names:[d.names[0],form.name]});
       });
       return await enter(id);
@@ -345,15 +368,17 @@ const joinRoom=()=>busy('参加しています…',async()=>{
   throw err;
 });
 // 部屋に入る（最初の入室と、画面を閉じた後の復帰の両方）
-async function enter(code){
-  const n=await net(),d=await peek(roomRef(n,code)),seat=d?d.seats.indexOf(n.uid):-1;
-  if(seat<0)throw fail('この部屋には入れません。');
+async function enter(code,watch=false){
+  const n=await net(),d=await peek(roomRef(n,code)),seat=watch?0:d?d.seats.indexOf(n.uid):-1;
+  if(!d||seat<0)throw fail('この部屋には入れません。');
   if(d.left===n.uid)await n.F.updateDoc(roomRef(n,code),{left:''});
-  const o=O={n,code,seat,game:-1,q:0,d,off:[],heard:Date.now()};
-  store.set('tennisRoom',{code,at:Date.now()});
-  o.off.push(n.F.onSnapshot(roomRef(n,code),s=>{if(O!==o||!s.exists())return;const full=!o.d.seats[1]&&s.data().seats[1];o.d=s.data();if(full)startGame(o.d.game).catch(broke);else notice()},broke));
-  const beat=()=>{if(O===o&&!document.hidden)n.F.setDoc(n.F.doc(n.db,'tennis',code,'seen',String(seat)),{at:n.F.serverTimestamp()}).catch(()=>{});notice()};
-  o.off.push(n.F.onSnapshot(n.F.doc(n.db,'tennis',code,'seen',String(1-seat)),()=>{o.heard=Date.now();notice()},()=>{}));
+  const o=O={n,code,seat,watch,game:-1,q:0,d,off:[],heard:Date.now()};
+  store.set('tennisRoom',{code,watch,at:Date.now()});
+  o.off.push(n.F.onSnapshot(roomRef(n,code),s=>{if(O!==o||!s.exists())return;const full=!o.d.seats[1]&&s.data().seats[1];o.d=s.data();if(full)startGame(o.d.game).catch(broke);else{notice();pump()}},broke));
+  const beat=()=>{if(O===o&&!watch&&!document.hidden)n.F.setDoc(n.F.doc(n.db,'tennis',code,'seen',String(seat)),{at:n.F.serverTimestamp()}).catch(()=>{});notice()};
+  o.beat=beat;o.hs=[Date.now(),Date.now()];
+  // 観戦者は2人の「合図」を見て、開いたカードを読みに行く（開く前のカードはルールで読めない）
+  for(const p of watch?[0,1]:[1-seat])o.off.push(n.F.onSnapshot(n.F.doc(n.db,'tennis',code,'seen',String(p)),()=>{o.heard=o.hs[p]=Date.now();notice();pump()},()=>{}));
   const iv=setInterval(beat,30000);document.addEventListener('visibilitychange',beat);
   o.off.push(()=>{clearInterval(iv);document.removeEventListener('visibilitychange',beat)});beat();
   if(d.seats[1])await startGame(d.game);
@@ -364,7 +389,7 @@ const broke=e=>{console.warn(e);if(O)$('note').textContent='通信が切れま�
 async function startGame(game){
   const o=O,{n,seat}=o;if(!o||o.game===game)return;
   clearTimeout(timer);o.stop?.();o.game=game;o.q=0;said=[];
-  const names=[o.d.names[seat],o.d.names[1-seat]].map(esc);NAME=['あなた',names[1]];BOARD=names;
+  const names=[o.d.names[seat],o.d.names[1-seat]].map(esc);NAME=o.watch?names:['あなた',names[1]];BOARD=names;
   G.server=(o.d.first+game)%2===seat?0:1;
   quiet=true;let mine=null;
   try{
@@ -373,14 +398,15 @@ async function startGame(game){
       const qs=Array.from({length:8},(_,i)=>o.q+i),got=await Promise.all(qs.map(q=>Promise.all([peek(moveRef(n,o,q,seat)),peek(moveRef(n,o,q,1-seat))])));
       if(O!==o||o.game!==game)return;
       for(const [a,b] of got){
-        if(!a||!b){mine=a;end=true;break}
+        if(!a||!b){mine=o.watch?null:a;end=true;break}
         open2(a,b);finish();if(G.over)break;next();
       }
     }
   }finally{quiet=false}
-  if(G.over){G.phase='end';home();return draw()}
+  if(G.over){G.phase='end';home();draw();return pump()}
   home();
   if(mine){G.sel=[...mine.sel];G.phase='wait';draw();listen(mine)}else draw();
+  pump();
 }
 const open2=(a,b)=>{const r=O.seat?[b.r,a.r]:[a.r,b.r];O.q++;play(a.sel,b.sel,shared(...r))};
 async function send(){
@@ -401,8 +427,32 @@ function listen(mine,tries=0){
   const o=O,q=o.q,g=o.game;o.stop?.();
   o.stop=o.n.F.onSnapshot(moveRef(o.n,o,q,1-o.seat),s=>{
     if(O!==o||o.q!==q||o.game!==g||!s.exists())return;
-    o.stop?.();o.stop=null;o.heard=Date.now();open2(mine,s.data());notice();
+    o.stop?.();o.stop=null;o.heard=Date.now();open2(mine,s.data());o.beat();
   },e=>{if(O===o&&o.q===q&&o.game===g){if(tries<8)setTimeout(()=>O===o&&o.q===q&&o.game===g&&listen(mine,tries+1),800);else broke(e)}});
+}
+// 観戦：開いたカードを1球ずつ自動で再生する
+async function pump(){
+  const o=O;if(!o?.watch||o.game<0||quiet)return;
+  o.dirty=true;if(o.pumping)return;o.pumping=true;
+  const live=()=>O===o;
+  try{
+    while(live()){
+      if(G.phase==='end'){
+        if(o.d.game<=o.game)break;
+        await sleep(1500);if(!live())return;await startGame(o.d.game);continue;
+      }
+      if(G.phase!=='pick')break;
+      o.dirty=false;
+      const g=o.game,[a,b]=await Promise.all([0,1].map(p=>peek(moveRef(o.n,o,o.q,p))));
+      if(!live()||o.game!==g)return;
+      if(a&&b){
+        open2(a,b);while(live()&&G.phase==='fly')await sleep(100);
+        await sleep(G.w!==null?3600:2200);if(!live())return;next();
+      }else if(o.d.game>g){await startGame(o.d.game)} // 途中で次のゲームに進んだ
+      else if(!o.dirty)break;
+      else await sleep(600);
+    }
+  }catch(e){console.warn(e)}finally{o.pumping=false}
 }
 async function again(){
   const o=O,g=o.game,b=$('again');b.disabled=true;b.textContent='準備しています…';
@@ -414,18 +464,26 @@ async function again(){
 function leave(){
   const o=O;if(!o)return;
   O=null;clearTimeout(timer);o.stop?.();o.off.forEach(f=>f());store.set('tennisRoom',null);
-  o.n.F.updateDoc(roomRef(o.n,o.code),{left:o.n.uid}).catch(()=>{});
+  if(!o.watch)o.n.F.updateDoc(roomRef(o.n,o.code),{left:o.n.uid}).catch(()=>{});
   NAME=BOARD=['あなた','コンピュータ'];quiet=false;form.invited=false;form.err='';if(location.hash)history.replaceState(null,'',location.pathname+location.search);
   G={phase:'start',lv:G.lv||0,server:0,hitter:0,n:1,pts:[0,0],hist:[[[],[],[]],[[],[],[]]]};home();draw();
 }
 function notice(){
-  if(!O)return;const o=O,nm=o.d.names[1-o.seat],away=o.d.seats[1]&&Date.now()-o.heard>80000;
+  if(!O)return;
+  if(O.watch){
+    const o=O,gone=o.d.left?o.d.names[o.d.seats.indexOf(o.d.left)]:'',lost=[0,1].find(p=>o.d.seats[p]&&Date.now()-o.hs[p]>80000);
+    $('rcode').textContent=`部屋 ${shown(o.code)}・観戦中`;
+    $('note').textContent=gone?`${gone}は退出しました`:lost>=0?`${o.d.names[lost]}の通信が途切れています`:'';return;
+  }
+  const o=O,nm=o.d.names[1-o.seat],away=o.d.seats[1]&&Date.now()-o.heard>80000;
   $('rcode').textContent='部屋 '+shown(o.code);
   $('note').textContent=!nm?'':o.d.left&&o.d.left!==o.n.uid?`${nm}は退出しました`:o.d.game>o.game&&o.game>=0?`${nm}が再戦待ちです`:away?`${nm}の通信が途切れています`:'';
 }
 function lobby(b){
-  const url=`${location.origin}${location.pathname}?v=10#${shown(O.code)}`,msg=`テニス読み合いカードで対戦しよう！\nルームコード：${shown(O.code)}\n${url}`;
-  $('say').className='';say('友人を待っています…','この番号か、招待のリンクを送ってください。');
+  const url=`${location.origin}${location.pathname}?v=11#${shown(O.code)}`,msg=`テニス読み合いカードで対戦しよう！\nルームコード：${shown(O.code)}\n${url}`;
+  $('say').className='';
+  if(watching()){say('対戦する2人を待っています…','そろうと、自動で試合が映ります。');b.innerHTML=`<div class="num">${shown(O.code)}</div>`;notice();return trend()}
+  say('友人を待っています…','この番号か、招待のリンクを送ってください。観戦する人も同じ番号で入れます。');
   b.innerHTML=`<div class="num">${shown(O.code)}</div><a class="go" href="https://line.me/R/msg/text/?${encodeURIComponent(msg)}" target="_blank" rel="noopener">LINEで招待する</a><button class="sub" id="copy">招待のリンクをコピー</button>`;
   $('copy').onclick=async e=>{try{await navigator.clipboard.writeText(msg);e.target.textContent='コピーしました'}catch{e.target.textContent=url}};
   notice();trend();
@@ -441,6 +499,7 @@ $('body').addEventListener('click',e=>{
   else if(d.md){form.mode=+d.md;form.err='';draw();$(b.id).focus()}
   else if(b.id==='make')makeRoom();
   else if(b.id==='join')joinRoom();
+  else if(b.id==='watch')watchRoom();
   else if(b.id==='tojoin'||b.id==='nojoin'){form.invited=b.id==='tojoin';form.err='';draw()}
   else if(b.id==='again')again();
   else if(b.id==='leave2')leave();
@@ -455,8 +514,8 @@ boot();
 if(FB){
   const code=/^#(\d{4})$/.exec(location.hash)?.[1],old=store.get('tennisRoom');
   if(old&&Date.now()-old.at<108e5&&(!code||code===shown(old.code))){ // 3時間以内の対戦は、開き直すと続きから
-    form.mode=1;form.busy='前の対戦に戻っています…';draw();
-    enter(old.code).catch(e=>{console.warn(e);O?.off.forEach(f=>f());O=null;if(e.say)store.set('tennisRoom',null);form.err=e.say?'':why(e);G.phase='start';draw()}).finally(()=>{form.busy='';if(!O)draw()});
+    form.mode=1;form.busy='前の部屋に戻っています…';draw();
+    enter(old.code,!!old.watch).catch(e=>{console.warn(e);O?.off.forEach(f=>f());O=null;if(e.say)store.set('tennisRoom',null);form.err=e.say?'':why(e);G.phase='start';draw()}).finally(()=>{form.busy='';if(!O)draw()});
   }else if(code){form.mode=1;form.invited=true;form.code=code;draw()}
 }
 }
