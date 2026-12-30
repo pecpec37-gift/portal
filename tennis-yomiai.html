@@ -22,10 +22,15 @@ button:focus-visible,summary:focus-visible{outline:3px solid #fff;outline-offset
 header{background:var(--night);padding:8px 16px;display:flex;gap:6px 16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .portal{display:block;background:var(--night);color:#cfe3e8;font-size:14px;line-height:44px;height:40px;padding:0 16px;text-decoration:none}
 h1{font-size:19px;line-height:1.2}
-#score{display:flex;gap:8px;align-items:center;font-size:15px}
-#score b{background:#0c2026;border-radius:8px;padding:1px 10px;font-size:22px;min-width:48px;text-align:center}
-#score i{width:10px;height:10px;border-radius:50%;background:var(--ball);display:inline-block}
-#score span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#score b,#score i{flex:none}
+#score{font-size:15px}
+/* 試合中のスコアボード：点が入った側が黄色く光り、次のポイントまで残る */
+#score.board{width:100%;max-width:760px;margin:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.side{display:flex;align-items:center;gap:7px;background:#0c2026;border:2px solid #35545e;border-radius:12px;padding:2px 4px 2px 10px;font-size:17px;font-weight:800}
+.side span{flex:1;overflow:hidden;line-height:1.2;max-height:2.4em}@media(max-width:600px){.side{font-size:14px;gap:5px;padding-left:8px}}
+.side i{flex:none;width:12px;height:12px;border-radius:50%;background:var(--ball)}
+.side b{flex:none;min-width:58px;text-align:center;font-size:36px;line-height:1.25;color:#fff;font-variant-numeric:tabular-nums}
+.side.up{background:var(--ball);border-color:#fff;color:var(--ink);animation:lit .5s steps(1) 4}.side.up b{color:var(--ink);animation:bump .5s ease-out 2}.side.up i{background:var(--night)}
+@keyframes lit{50%{background:#0c2026;color:#fff}}@keyframes bump{40%{transform:scale(1.25)}}
 #room{background:#0c2026;display:flex;gap:4px 12px;align-items:center;padding:0 16px;font-size:14px;min-height:44px}#note{flex:1;color:var(--ball)}#room button{background:none;color:#cfe3e8;font-size:14px;font-weight:500;text-decoration:underline;padding:0}
 main{max-width:1160px;margin:auto}
 #court{display:block;width:100%;max-height:44vh}@media(max-width:859px){.setup #court{max-height:25vh}}
@@ -35,7 +40,7 @@ main{max-width:1160px;margin:auto}
 @media(min-width:860px){main{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:center}#court{max-height:78vh}}
 </style>
 <a class="portal" href="https://pecpec37-gift.github.io/portal/">← TomTom TOWNS</a>
-<header><h1>テニス読み合いカード</h1><div id="score" aria-live="polite"></div></header>
+<header><h1 id="title">テニス読み合いカード</h1><div id="score" aria-live="polite"></div></header>
 <div id="room" hidden><span id="rcode"></span><span id="note" role="status"></span><button id="leave">コートを出る</button></div>
 <main>
 <svg id="court" viewBox="0 0 400 297" role="img" aria-label="テニスコート。手前があなた、奥がコンピュータ">
@@ -121,7 +126,7 @@ table{width:100%;border-collapse:collapse;font-size:14px;margin:4px 0 12px}td,th
 <li>チャンスボールは前衛が打ちます。</li>
 <li>次のゲームでは、相手・味方・相手・あなたの順にサーブが回ります。</li></ul></details>
 <details><summary>確率表</summary><table id="tbl"></table></details>
-</div><p style="text-align:center;font-size:13px;padding:0 16px 20px">2026年12月30日版（17）</p></section>
+</div><p style="text-align:center;font-size:13px;padding:0 16px 20px">2026年12月30日版（18）</p></section>
 <script>
 /*LOGIC*/
 // 場面 0=サーブ 1=ラリー 2=チャンスボール
@@ -169,7 +174,7 @@ const LIMIT=8; // 作戦タイム（秒）
 const MEMBERS={
   '今':['よし！','ごめん！','お～、プロみたい','今のは仕方ない'],
   'Kimi':['いぇ～い！','いや～ん','ありがとう！','ドンマ～イ！'],
-  'シャア':['スミマセン…','狙い過ぎた！','お～ナイス！','次、次～'],
+  'シャア':['よし！','狙い過ぎた！','お～ナイス！','次、次～'],
   '竹重':['良かった','あ～(@_@)','調子良いですね','今のは仕方ない'],
   'とみー':['よっしゃ～！','やってもうた！','ナイス！　ありがとう！','ＯＫです！'],
   '西':['今のは良かった！','あ～、そうか…','ありがとう！','次に集中しましょう'],
@@ -354,7 +359,7 @@ function draw(){
   const setup=G.phase==='start'||G.phase==='lobby',was=document.body.classList.contains('setup');
   document.body.classList.toggle('setup',setup);if(setup){dress('near',0);dress('far',1)}if(was&&!setup)scrollTo(0,0); // 試合が始まったら画面の一番上へ
   const sc=scoreText(G.pts),b=$('body');
-  $('score').innerHTML=G.phase==='start'||G.phase==='lobby'?((O?O.dbl:form.mode===2)?'ダブルス':'シングルス'):BOARD.map((n,i)=>`${G.server===i?'<i role="img" aria-label="サーバ"></i>':''}<span>${n}</span><b>${G.over?(G.w===i?'勝ち':sc[i]):sc[i]}</b>`).join('');
+  $('score').innerHTML=G.phase==='start'||G.phase==='lobby'?((O?O.dbl:form.mode===2)?'ダブルス':'シングルス'):BOARD.map((n,i)=>`<div class="side ${G.phase==='show'&&G.w===i||G.phase==='end'&&G.w===i?'up':''}">${G.server===i?'<i role="img" aria-label="サーバ"></i>':''}<span>${n}</span><b>${G.over?(G.w===i?'勝ち':sc[i]):sc[i]}</b></div>`).join('');$('score').className=setup?'':'board';$('title').hidden=!setup;
   $('room').hidden=!O;$('theirs').textContent=G.dbl&&!watching()&&G.phase!=='start'?'相手ペアの傾向':watching()&&G.phase!=='lobby'?NAME[G.hitter].replace(/&#(\d+);/g,(_,c)=>String.fromCharCode(c))+'の傾向':O?'相手の傾向':'コンピュータの傾向';$('leave').textContent=watching()?'観戦をやめる':'コートを出る';
   if(G.phase==='lobby')return O.dbl?dLobby(b):lobby(b);
   if(G.dbl&&G.phase!=='start')return dDraw(b);
@@ -712,7 +717,7 @@ function notice(){
   $('note').textContent=!nm?'':o.d.left&&o.d.left!==o.n.uid?`${nm}は退出しました`:o.d.game>o.game&&o.game>=0?`${nm}が再戦待ちです`:away?`${nm}の通信が途切れています`:'';
 }
 function lobby(b){
-  const url=`${location.origin}${location.pathname}?v=17#${shown(O.code)}`,msg=`テニス読み合いカードで対戦しよう！\nコート番号：${shown(O.code)}\n${url}`;
+  const url=`${location.origin}${location.pathname}?v=18#${shown(O.code)}`,msg=`テニス読み合いカードで対戦しよう！\nコート番号：${shown(O.code)}\n${url}`;
   $('say').className='';
   if(watching()){say('対戦する2人を待っています…','そろうと、自動で試合が映ります。');b.innerHTML=`<div class="num">${shown(O.code)}</div>`;notice();return trend()}
   say('友人を待っています…','この番号か、招待のリンクを送ってください。観戦する人も同じ番号で入れます。');
@@ -879,7 +884,7 @@ async function dSit(i){
 }
 const dAway=(o,p)=>o.d.seats[p]&&p!==(o.watch?-1:o.seat)&&(o.seen[p].turn.endsWith('x')||Date.now()-o.seen[p].at>80000);
 function dLobby(b){
-  const o=O,d=o.d,host=d.host===o.n.uid,url=`${location.origin}${location.pathname}?v=17#${shown(o.code)}`,msg=`テニス読み合いカードでダブルスをしよう！\nコート番号：${shown(o.code)}\n${url}`,n=dHumans(o).length;
+  const o=O,d=o.d,host=d.host===o.n.uid,url=`${location.origin}${location.pathname}?v=18#${shown(o.code)}`,msg=`テニス読み合いカードでダブルスをしよう！\nコート番号：${shown(o.code)}\n${url}`,n=dHumans(o).length;
   $('say').className='';say(n<4?`あと${4-n}人入れます`:'4人そろいました！',o.watch?'始まると、自動で試合が映ります。':n<4?'空いている席を押すと、席を移れます。':'');
   const seat=p=>{const me=d.seats[p]===o.n.uid,away=dAway(o,p);return`<button data-seat="${p}" class="${d.seats[p]?'on':''} ${me?'me':''}" ${o.watch||me||d.seats[p]&&!(host&&away)?'disabled':''}>${d.seats[p]?esc(d.names[p])+(away?'<br><small>通信切れ'+(host?'・押すと空席に':'')+'</small>':''):'空席'}</button>`};
   b.innerHTML=`<div class="num s">${shown(o.code)}</div><div class="seats"><div class="pair"><p>ペア1</p>${seat(0)}${seat(2)}</div><div class="pair"><p>ペア2</p>${seat(1)}${seat(3)}</div></div>`
