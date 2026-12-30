@@ -87,6 +87,7 @@ main{max-width:1160px;margin:auto}
 .opt.three{grid-template-columns:repeat(3,minmax(0,1fr))}.opt.three button{padding:8px 1px;font-size:15px}
 .seats{display:grid;gap:8px;margin:4px 0}.pair{background:#0c2026;border-radius:14px;padding:10px 12px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.pair p{grid-column:1/-1;font-size:14px}.pair button{background:none;border:2px dashed #7fa58b;color:#fff;min-height:48px;padding:4px;overflow:hidden;text-overflow:ellipsis}.pair button.on{background:var(--card);border:2px solid var(--card);color:var(--ink)}.pair button.me{background:var(--ball);border-color:var(--ball)}.pair button:disabled{cursor:default}.num.s{font-size:38px;padding:4px 0 4px .12em}
 .mv{text-align:center;font-size:15px;margin-top:10px}.mv b{color:var(--ball)}.moves{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}.moves button{background:var(--card);min-height:64px;box-shadow:0 3px 0 var(--deep);line-height:1.3}.moves button[aria-pressed=true]{background:var(--ball)}.moves small{display:block;font-weight:500;font-size:13px}
+#top{display:block;width:100%;margin-top:12px;background:none;border:2px solid #8fb79c;color:#fff;font-weight:800;min-height:46px}#top.sure{background:#b3341f;border-color:#fff}
 .sub{width:100%;background:none;color:#fff;text-decoration:underline;font-weight:500;margin-top:6px}
 #body label{display:block;margin-top:4px}.casts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 8px}#body input,#body select{width:100%;font-family:inherit;font-weight:800;font-size:18px;color:var(--ink);background:var(--card);border:0;border-radius:12px;min-height:50px;padding:8px 14px;margin:4px 0 12px}#body input:focus-visible,#body select:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:2px}
 #code{letter-spacing:.25em}#err{background:var(--night);border-radius:10px;padding:8px 12px;font-size:15px}
@@ -97,7 +98,7 @@ a.go{display:grid;place-items:center;border-radius:12px;font-weight:800;text-dec
 .opt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:4px 0 12px}
 .opt button{background:var(--card);padding:8px 6px;line-height:1.35}.opt button[aria-pressed=true]{background:var(--ball)}.opt small{display:block;font-weight:500;font-size:13px}
 </style>
-<section id="panel"><div id="say" aria-live="polite"></div><div id="clock" role="timer" aria-label="作戦タイム" hidden><u><i></i></u><b></b></div><div id="body"></div></section>
+<section id="panel"><div id="say" aria-live="polite"></div><div id="clock" role="timer" aria-label="作戦タイム" hidden><u><i></i></u><b></b></div><div id="body"></div><button id="top" hidden>TOP画面に戻る</button></section>
 </main>
 <style>
 #info{background:var(--night)}#info>div{max-width:1160px;margin:auto;padding:18px 16px 32px;display:grid;gap:22px 40px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
@@ -126,7 +127,7 @@ table{width:100%;border-collapse:collapse;font-size:14px;margin:4px 0 12px}td,th
 <li>チャンスボールは前衛が打ちます。</li>
 <li>次のゲームでは、相手・味方・相手・あなたの順にサーブが回ります。</li></ul></details>
 <details><summary>確率表</summary><table id="tbl"></table></details>
-</div><p style="text-align:center;font-size:13px;padding:0 16px 20px">2026年12月30日版（18）</p></section>
+</div><p style="text-align:center;font-size:13px;padding:0 16px 20px">2026年12月30日版（19）</p></section>
 <script>
 /*LOGIC*/
 // 場面 0=サーブ 1=ラリー 2=チャンスボール
@@ -208,22 +209,31 @@ const WEAR={
   '西':['男','帽子','グレー','黒','黒','青'],
   'ふじ':['男','バンダナ','白','緑','グレー','白'],
   '野林':['男','帽子','黒','白','白','黒'],
-  '竹重':['男','帽子','白','グレー','黒','白'],
-  'Kimi':['女','帽子','白','黒','黒','白','黒'],
+  '竹重':['男','帽子','白','グレー','白','白'],
+  'Kimi':['女','帽子','白','グレー','グレー','白','黒'],
   'Yoko':['女','帽子','白','桃','白','白','黒'],
   'シャア':['男','帽子','赤','赤','赤','赤'],
   'とみー':['男','バンダナ','青','白','青','白'],
-  'まさひこ':['男','バンダナ','白','橙','黒','青','メタル'],
+  'まさひこ':['男','バンダナ','橙','紫','青','青','メタル'],
   'ゲスト1':['男','帽子','紺','橙','紺','白'],
   'ゲスト2':['女','バンダナ','黄','水色','白','桃'],
 };
 // 名前がないとき（おまかせを選んでいる間・空席のコンピュータ）
 const PLAIN=[['男','バンダナ','黄','水色','白','白'],['男','バンダナ','白','ベージュ','白','白'],['男','バンダナ','黄','橙','白','白'],['男','バンダナ','白','紫','白','白']];
 const BUILD={太い:1.3,普通:1,細い:.8}; // 体形（横幅の倍率）
+// 追加の特徴：髪（色・ショート）、腕カバー、足タイツ
+const EXTRA={
+  'Yoko':{髪:'#efc84e',ショート:true,腕:'白',足:'黒'},
+  'Kimi':{腕:'黒',足:'黒'},
+  'とみー':{足:'黒'},
+  '西':{足:'グレー'},
+  '野林':{腕:'黒',足:'黒'},
+  'まさひこ':{足:'黒'},
+};
 const BODY={'今':'太い','Kimi':'細い','シャア':'太い','野林':'細い','ふじ':'細い'}; // 書いていない人は普通
-const man=([sex,hat,hc,top,bot,shoe,sun],back,build='普通')=>{
+const man=([sex,hat,hc,top,bot,shoe,sun],back,build='普通',ex={})=>{
   const k=BUILD[build],fat=k>1;
-  const w=sex==='女',H=HUE[hc],edge='stroke="#17323a" stroke-opacity=".45" stroke-width="1"',dim='fill="#000" opacity=".16"',skin='#f0b98f',hair='#2b1a12';
+  const w=sex==='女',H=HUE[hc],edge='stroke="#17323a" stroke-opacity=".45" stroke-width="1"',dim='fill="#000" opacity=".16"',skin='#f0b98f',hair=ex.髪||'#2b1a12',arm=ex.腕?HUE[ex.腕]:skin,leg=ex.足?HUE[ex.足]:skin,bob=ex.ショート;
   const head=back
     ?(w?`<circle cy="-63" r="9.500" fill="${hair}"/>`:`<path fill="${hair}" d="M-9-63a9 9 0 0 1 18 0q-1 6-9 6t-9-6z"/>`)
     :`<path fill="${hair}" d="M-9.500-61v-3a9.500 9.500 0 0 1 19 0v3l-2-3H-7.500z"/>`+(sun?`<path fill="${HUE[sun]}" stroke="${sun==='メタル'?'#4a565e':'#0c0e10'}" stroke-width="1" d="M-7.800-62.500h6.600v3q-3.300 3-6.600 0zM1.200-62.500h6.600v3q-3.300 3-6.600 0zM-1.500-61.800h3"/><path stroke="#fff" stroke-width="1.200" stroke-linecap="round" opacity=".85" d="M-6-61.200l1.500 1.800M3-61.200l1.500 1.800"/>`:'<path stroke="#1d2a2e" stroke-width="1.800" stroke-linecap="round" d="M-3.200-61v1M3.200-61v1"/>')+`<path stroke="${w?'#c2453f':'#1d2a2e'}" stroke-width="1.600" stroke-linecap="round" fill="none" d="M-2.200-56.800q2.200 1.700 4.400 0"/>`;
@@ -231,18 +241,18 @@ const man=([sex,hat,hc,top,bot,shoe,sun],back,build='普通')=>{
     ?`<path fill="${H}" ${edge} d="M-10-65a10 10.500 0 0 1 20 0z"/>`+(back?`<path fill="${hair}" d="M-3.500-65a3.500 3.500 0 0 1 7 0z"/>`:`<path fill="${H}" ${edge} d="M-11.500-65q11.500-4 23 0q-3 3.200-11.500 2.600t-11.500-2.600z"/><path ${dim} d="M-11.500-65q11.500-4 23 0q-3 3.200-11.500 2.600t-11.500-2.600z"/>`)
     :`<path fill="${H}" ${edge} d="M-9.600-67.500Q0-71 9.600-67.500V-63.800Q0-67-9.600-63.800z"/>`+(back?`<path fill="${H}" ${edge} d="M7-66.500l4 8.500-3 1-3.500-8zM7-67l8 4.500-1.500 2.500-8-4z"/>`:`<path fill="${H}" ${edge} d="M9-66l5 3-1.500 2.500-4-2.500z"/>`);
   return`<ellipse cy="2" rx="17" ry="4.500" fill="#0f2a18" opacity=".4" transform="scale(${k} 1)"/><g transform="scale(${k} 1)">
-<path stroke="${skin}" stroke-width="${w?5:6}" stroke-linecap="round" d="M-6-18-8-3M6-18 9-3"/>
+<path stroke="${leg}" stroke-width="${w?5:6}" stroke-linecap="round" d="M-6-18-8-3M6-18 9-3"/>
 <path stroke="#17323a" stroke-width="8" stroke-linecap="round" d="M-12-.5h4M9-.5h4"/><path stroke="${HUE[shoe]}" stroke-width="6.400" stroke-linecap="round" d="M-12-.5h4M9-.5h4"/>
 ${w?`<path fill="${HUE[bot]}" ${edge} d="M-9.500-29H9.500L15-14Q0-11-15-14z"/><path ${bot==='黒'?'stroke="#fff" stroke-opacity=".4" stroke-width="1"':edge} fill="none" d="M-4-27-6-13.500M4-27 6-13.500"/>`:`<path fill="${HUE[bot]}" ${edge} d="M-11-28H11L12-13H2L0-20-2-13H-12z"/>`}
 <path fill="${HUE[top]}" ${edge} d="${fat?'M-10-52Q0-57 10-52Q15.500-37 12-26H-12Q-15.500-37-10-52z':w?'M-10-52Q0-56 10-52L8.500-39 10.500-26H-10.500L-8.500-39z':'M-11-52Q0-57 11-52L12-26H-12z'}"/><path ${dim} d="${fat?'M4-54.500 10-52Q15.500-37 12-26H5Q8-40 4-54.500z':w?'M4-54 10-52 8.500-39 10.500-26H5z':'M4-54.500 11-52 12-26H5z'}"/>
-<path stroke="${skin}" stroke-width="${w?4.4:5}" stroke-linecap="round" fill="none" d="M-11-47-18-36-12-30M11-47 20-40 26-47"/><path stroke="${HUE[top]}" stroke-width="7" stroke-linecap="round" d="M-10.500-49l-3 4.500M10.500-49l3.500 3.500"/>${top===bot?`<path stroke="${top==='白'?'#17323a':'#fff'}" stroke-opacity=".45" stroke-width="1.200" d="M-10.500-27H10.500"/>`:''}</g>
+<path stroke="${arm}" stroke-width="${w?4.4:5}" stroke-linecap="round" fill="none" d="M-11-47-18-36-12-30M11-47 20-40 26-47"/>${ex.腕?`<path stroke="${skin}" stroke-width="5" stroke-linecap="round" d="M-12.500-30.500l.5.5M25.500-46.500l.5-.5"/>`:''}<path stroke="${HUE[top]}" stroke-width="7" stroke-linecap="round" d="M-10.500-49l-3 4.500M10.500-49l3.500 3.500"/>${top===bot?`<path stroke="${top==='白'?'#17323a':'#fff'}" stroke-opacity=".45" stroke-width="1.200" d="M-10.500-27H10.500"/>`:''}</g>
 <g transform="translate(${(k-1)*26} 0)"><path stroke="#17323a" stroke-width="3" stroke-linecap="round" d="M26-47 31-56"/><ellipse cx="36" cy="-66" rx="8" ry="11" transform="rotate(28 36 -66)" fill="#fff" fill-opacity=".35" stroke="#17323a" stroke-width="2.600"/></g>
-${w&&!back?`<path fill="${hair}" d="M-10-64q-3 9-2 14 4 1 6-1v-12zM10-64q3 9 2 14-4 1-6-1v-12z"/>`:''}<circle cy="-63" r="9" fill="${skin}"/>${head}${cap}${w&&back?`<path fill="${hair}" d="M-3-62q-3 9 0 17 3-1 3-4 0 3 3 4 3-8 0-17z"/>`:''}${back&&sun?`<path stroke="${HUE[sun]}" stroke-width="2" stroke-linecap="round" d="M-10-61.500h3.500M6.500-61.500H10"/>`:''}`};
+${w&&!back?bob?`<path fill="${hair}" d="M-10-66q-3 6-1.500 11.500 3 1.500 5.500-.5v-11zM10-66q3 6 1.500 11.500-3 1.500-5.500-.5v-11z"/>`:`<path fill="${hair}" d="M-10-64q-3 9-2 14 4 1 6-1v-12zM10-64q3 9 2 14-4 1-6-1v-12z"/>`:''}<circle cy="-63" r="9" fill="${skin}"/>${head}${cap}${w&&back?bob?`<path fill="${hair}" d="M-10-64.500H10q2.500 5 1 9.500-3.500 2.500-11 2.500t-11-2.500q-1.500-4.500 1-9.500z"/><path stroke="#a9822a" stroke-opacity=".6" stroke-width="1" fill="none" d="M-4-63-4.500-54M4-63 4.500-54"/>`:`<path fill="${hair}" d="M-3-62q-3 9 0 17 3-1 3-4 0 3 3 4 3-8 0-17z"/>`:''}${back&&sun&&!bob?`<path stroke="${HUE[sun]}" stroke-width="2" stroke-linecap="round" d="M-10-61.500h3.500M6.500-61.500H10"/>`:''}`};
 // 設定・待機の画面では正面、試合中は手前の人が後ろ向き
 const setting=()=>G.phase==='start'||G.phase==='lobby';
 const dress=(id,p,pre=setting())=>{
   const nm=O?nameOf(p):pre?(p?(form.mode===1||form.mode===2&&form.dm===1?'':form.cast[0]):form.name):nameOf(p);
-  $(id).innerHTML=man(WEAR[nm]||PLAIN[p],id[0]==='n'&&!pre,BODY[nm])};
+  $(id).innerHTML=man(WEAR[nm]||PLAIN[p],id[0]==='n'&&!pre,BODY[nm],EXTRA[nm])};
 const preview=()=>{for(const i of ['near2','far2','you'])$(i).setAttribute('hidden','');$('talk').innerHTML='';pos(0,200);pos(1,200);dress('near',0,true);dress('far',1,true)};
 $('crowd').innerHTML=Array.from({length:90},(_,i)=>{const x=-380+i*13+(i%3)*2,y=10+(i%2)*13,c=['#e8b08a','#c98a62','#f0c9a8'][i%3],s=['#d9733f','#8fb3bb','#e6dfc8','#4b7d8a'][i%4];return`<path fill="${s}" d="M${x-5} ${y+14}q0-10 5-10t5 10z"/><circle cx="${x}" cy="${y}" r="3.6" fill="${c}"/>`}).join('');
 const at=[200,200],up=[0,0];
@@ -283,7 +293,7 @@ function fly(){
   const rec=G.hitter?0:1,mis=L.r==='miss';pos(rec,L.r==='out'?200:mis?200-(tx-200||30)*.5:tx-(rec?14:18),drop&&L.r==='back'?1:0);
   if(still){setBall(tx,ty,6,me?.75:1);return}
   const D=(ch?[380,520,700]:[620,800,1000])[L.shot[1]],t0=performance.now();
-  const step=t=>{if(G.phase!=='fly')return setBall(tx,ty,6,me?.75:1);const u=Math.min(1,Math.max(0,(t-t0)/D)),e=u;
+  const step=t=>{if(G.phase!=='fly'){if(G.phase==='show')setBall(tx,ty,6,me?.75:1);return}const u=Math.min(1,Math.max(0,(t-t0)/D)),e=u;
    setBall(x0+(tx-x0)*e,y0+(ty-y0)*e,(1-u)*h0+6*u+4*h*u*(1-u),me?1-.25*u:.75+.25*u);if(u<1)requestAnimationFrame(step)};
   requestAnimationFrame(step);
 }
@@ -354,12 +364,22 @@ function timeUp(){
   else for(const i of role==='sign'||role==='rsign'?[2]:[0,1,2])if(G.sel[i]===null){G.sel[i]=any(i===1?G.fast:0);G.late=true}
   G.dbl?dPick():pickState();commit();
 }
+// 試合の途中は押し間違いに備えて2回押しで戻る
+let sure=0;
+const calm=()=>{clearTimeout(sure);sure=0;$('top').textContent='TOP画面に戻る';$('top').classList.remove('sure')};
+function goTop(){
+  if(G.phase!=='end'&&!sure){sure=setTimeout(calm,4000);$('top').textContent='中止しますか？もう一度押すとTOPへ';$('top').classList.add('sure');return}
+  calm();clearTimeout(timer);clearInterval(tick);
+  if(O)leave();else{G={phase:'start',lv:G.lv,server:0,hitter:0,n:1,pts:[0,0],hist:[[[],[],[]],[[],[],[]]]};NAME=BOARD=['あなた','コンピュータ'];form.err='';home();draw()}
+  scrollTo(0,0);
+}
 function draw(){
   if(quiet)return;queueMicrotask(clock);
   const setup=G.phase==='start'||G.phase==='lobby',was=document.body.classList.contains('setup');
   document.body.classList.toggle('setup',setup);if(setup){dress('near',0);dress('far',1)}if(was&&!setup)scrollTo(0,0); // 試合が始まったら画面の一番上へ
   const sc=scoreText(G.pts),b=$('body');
   $('score').innerHTML=G.phase==='start'||G.phase==='lobby'?((O?O.dbl:form.mode===2)?'ダブルス':'シングルス'):BOARD.map((n,i)=>`<div class="side ${G.phase==='show'&&G.w===i||G.phase==='end'&&G.w===i?'up':''}">${G.server===i?'<i role="img" aria-label="サーバ"></i>':''}<span>${n}</span><b>${G.over?(G.w===i?'勝ち':sc[i]):sc[i]}</b></div>`).join('');$('score').className=setup?'':'board';$('title').hidden=!setup;
+  const T=$('top');T.hidden=setup||G.phase==='end'&&!G.dbl&&!O;if(T.hidden||G.phase==='end')calm();
   $('room').hidden=!O;$('theirs').textContent=G.dbl&&!watching()&&G.phase!=='start'?'相手ペアの傾向':watching()&&G.phase!=='lobby'?NAME[G.hitter].replace(/&#(\d+);/g,(_,c)=>String.fromCharCode(c))+'の傾向':O?'相手の傾向':'コンピュータの傾向';$('leave').textContent=watching()?'観戦をやめる':'コートを出る';
   if(G.phase==='lobby')return O.dbl?dLobby(b):lobby(b);
   if(G.dbl&&G.phase!=='start')return dDraw(b);
@@ -369,8 +389,8 @@ function draw(){
     if(G.phase==='end'){
       const avg=p=>G.reads[p][1]?(G.reads[p][0]/G.reads[p][1]).toFixed(1):'–',a=avg(0);
       say(`ゲーム！ ${NAME[G.w]}の勝ち`,`全${G.shots}球。あなたの読みは平均${a}個一致、サービスエースは${G.ace[0]}本でした。`);
-      if(watching()){say(`ゲーム！ ${NAME[G.w]}の勝ち`,`全${G.shots}球。`);b.innerHTML=[0,1].map(p=>`<p>${NAME[p]}：平均${avg(p)}個一致、エース${G.ace[p]}本</p>`).join('')+`<p class="or">次のゲームも自動で映ります。</p><button class="sub" id="leave2">観戦をやめる</button>`;notice();return trend()}
-      if(O){b.innerHTML=`<button class="go" id="again">もう一度対戦する</button><button class="sub" id="leave2">コートを出る</button>`;notice();return trend()}
+      if(watching()){say(`ゲーム！ ${NAME[G.w]}の勝ち`,`全${G.shots}球。`);b.innerHTML=[0,1].map(p=>`<p>${NAME[p]}：平均${avg(p)}個一致、エース${G.ace[p]}本</p>`).join('')+`<p class="or">次のゲームも自動で映ります。</p>`;notice();return trend()}
+      if(O){b.innerHTML=`<button class="go" id="again">もう一度対戦する</button>`;notice();return trend()}
     }else say('1ゲーム勝負',form.mode===1?'':'4ポイント先取、40-40からはデュースです。');
     const role=l=>`<p>最初の役</p><div class="opt">${o('sv',G.server,[['サーバ','あなたがサーブ'],['レシーバ','あなたがリターン']])}</div>`;
     const menu=(id,l,v,none)=>`<label>${l}<select id="${id}"><option value="">${none}</option>${Object.keys(MEMBERS).map(m=>`<option ${m===v?'selected':''}>${m}</option>`).join('')}</select></label>`;
@@ -492,7 +512,7 @@ function dDraw(b){
     if(!G.done){G.done=true;G.games[G.w]++}
     $('say').className='';if(O)return dEnd(b);say(`ゲーム！ ${NAME[G.w]}の勝ち`,`ゲームカウント ${G.games[0]}-${G.games[1]}`);
     const n=(G.srv+1)%4;
-    b.innerHTML=`<p>全${G.shots}球。ポーチ成功：あなたのペア${G.poach[0]}回、${NAME[1]}${G.poach[1]}回</p><button class="go" id="dnext">次のゲームへ（${P(n)}のサーブ）</button><button class="sub" id="dquit">設定に戻る</button>`;
+    b.innerHTML=`<p>全${G.shots}球。ポーチ成功：あなたのペア${G.poach[0]}回、${NAME[1]}${G.poach[1]}回</p><button class="go" id="dnext">次のゲームへ（${P(n)}のサーブ）</button>`;
     return trend();
   }
   if(G.phase==='pick'&&watching()){
@@ -717,7 +737,7 @@ function notice(){
   $('note').textContent=!nm?'':o.d.left&&o.d.left!==o.n.uid?`${nm}は退出しました`:o.d.game>o.game&&o.game>=0?`${nm}が再戦待ちです`:away?`${nm}の通信が途切れています`:'';
 }
 function lobby(b){
-  const url=`${location.origin}${location.pathname}?v=18#${shown(O.code)}`,msg=`テニス読み合いカードで対戦しよう！\nコート番号：${shown(O.code)}\n${url}`;
+  const url=`${location.origin}${location.pathname}?v=19#${shown(O.code)}`,msg=`テニス読み合いカードで対戦しよう！\nコート番号：${shown(O.code)}\n${url}`;
   $('say').className='';
   if(watching()){say('対戦する2人を待っています…','そろうと、自動で試合が映ります。');b.innerHTML=`<div class="num">${shown(O.code)}</div>`;notice();return trend()}
   say('友人を待っています…','この番号か、招待のリンクを送ってください。観戦する人も同じ番号で入れます。');
@@ -884,7 +904,7 @@ async function dSit(i){
 }
 const dAway=(o,p)=>o.d.seats[p]&&p!==(o.watch?-1:o.seat)&&(o.seen[p].turn.endsWith('x')||Date.now()-o.seen[p].at>80000);
 function dLobby(b){
-  const o=O,d=o.d,host=d.host===o.n.uid,url=`${location.origin}${location.pathname}?v=18#${shown(o.code)}`,msg=`テニス読み合いカードでダブルスをしよう！\nコート番号：${shown(o.code)}\n${url}`,n=dHumans(o).length;
+  const o=O,d=o.d,host=d.host===o.n.uid,url=`${location.origin}${location.pathname}?v=19#${shown(o.code)}`,msg=`テニス読み合いカードでダブルスをしよう！\nコート番号：${shown(o.code)}\n${url}`,n=dHumans(o).length;
   $('say').className='';say(n<4?`あと${4-n}人入れます`:'4人そろいました！',o.watch?'始まると、自動で試合が映ります。':n<4?'空いている席を押すと、席を移れます。':'');
   const seat=p=>{const me=d.seats[p]===o.n.uid,away=dAway(o,p);return`<button data-seat="${p}" class="${d.seats[p]?'on':''} ${me?'me':''}" ${o.watch||me||d.seats[p]&&!(host&&away)?'disabled':''}>${d.seats[p]?esc(d.names[p])+(away?'<br><small>通信切れ'+(host?'・押すと空席に':'')+'</small>':''):'空席'}</button>`};
   b.innerHTML=`<div class="num s">${shown(o.code)}</div><div class="seats"><div class="pair"><p>ペア1</p>${seat(0)}${seat(2)}</div><div class="pair"><p>ペア2</p>${seat(1)}${seat(3)}</div></div>`
@@ -919,7 +939,7 @@ function dBye(o){
   if(o.d.status==='lobby')n.F.runTransaction(n.db,async t=>{const d=(await t.get(dRef(n,o.code))).data();if(d.seats[o.seat]===n.uid)t.update(dRef(n,o.code),{seats:swap(d.seats,o.seat,''),names:swap(d.names,o.seat,'')})}).catch(()=>{});
   else n.F.setDoc(dSeen(n,o.code,o.seat),{at:n.F.serverTimestamp(),turn:o.turn+'x'}).catch(()=>{});
 }
-$('leave').addEventListener('click',leave);
+$('leave').addEventListener('click',leave);$('top').addEventListener('click',goTop);
 $('body').addEventListener('input',e=>{const c=/^cast(\d)$/.exec(e.target.id);if(c)form.cast[c[1]]=e.target.value;if(e.target.id==='name')form.name=e.target.value;if(!O&&(c||e.target.id==='name'))preview();if(e.target.id==='code')form.code=e.target.value});
 $('body').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('input')&&!e.isComposing)($('join')||$('make'))?.click()});
 const rows=(a,m)=>SPD.map((x,i)=>`<tr><th>${x}</th>${[...a.map(o=>o[i]),...m[i]].map(v=>`<td>${v}%</td>`).join('')}</tr>`).join('');
@@ -935,14 +955,12 @@ $('body').addEventListener('click',e=>{
   else if(d.mv){G.mv=+d.mv;dPick()}
   else if(b.id==='dnext'&&O)dRoom({},1);
   else if(b.id==='dnext')dGame((G.srv+1)%4,G.games,G.who);
-  else if(b.id==='dquit'){G={phase:'start',lv:G.lv,server:0,hitter:0,n:1,pts:[0,0],hist:[[[],[],[]],[[],[],[]]]};home();draw()}
   else if(d.md){form.mode=+d.md;form.err='';draw();$(b.id).focus()}
   else if(b.id==='make')form.mode===2?dMake():makeRoom();
   else if(b.id==='join')joinRoom();
   else if(b.id==='watch')watchRoom();
   else if(b.id==='tojoin'||b.id==='nojoin'){form.invited=b.id==='tojoin';form.err='';draw()}
   else if(b.id==='again')again();
-  else if(b.id==='leave2')leave();
   else if(d.lv){G.lv=+d.lv;draw();$(b.id).focus()}
   else if(d.sv){G.server=+d.sv;draw();$(b.id).focus()}
   else if(b.id==='start'){
