@@ -80,6 +80,8 @@
 
   /* ---- genre landing (2-step navigation) ---- */
   .is-hidden { display: none !important; }
+  /* ジャンル選択後は From Tommy・Your Name・人気メニュー・花丸スタンプを隠す */
+  body.in-genre .message-section, body.in-genre .player-section, body.in-genre .ranking-section { display: none; }
   .genre-section { max-width: 1100px; margin: 0 auto; padding: 48px 24px 80px; }
   .genre-heading { font-family: 'Zen Kaku Gothic New', sans-serif; font-weight: 900; font-size: 28px; color: var(--ink); margin-bottom: 6px; }
   .genre-subheading { font-size: 13px; color: var(--ink3); margin-bottom: 28px; }
@@ -2610,12 +2612,14 @@ GENRES.forEach(g => {
 function showGenre(cat){
   filterBtns.forEach(b => b.classList.toggle('active', b.dataset.filter === cat));
   updateFilter(cat);
+  document.body.classList.add('in-genre');
   genreSection.classList.add('is-hidden');
   gamesSection.classList.remove('is-hidden');
   filterSection.classList.remove('is-hidden');
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 function showGenreLanding(){
+  document.body.classList.remove('in-genre');
   genreSection.classList.remove('is-hidden');
   gamesSection.classList.add('is-hidden');
   filterSection.classList.add('is-hidden');
