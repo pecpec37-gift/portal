@@ -121,7 +121,7 @@ table{width:100%;border-collapse:collapse;font-size:14px;margin:4px 0 12px}td,th
 <li>チャンスボールは前衛が打ちます。</li>
 <li>次のゲームでは、相手・味方・相手・あなたの順にサーブが回ります。</li></ul></details>
 <details><summary>確率表</summary><table id="tbl"></table></details>
-</div><p style="text-align:center;font-size:13px;padding:0 16px 20px">2026年12月30日版（16）</p></section>
+</div><p style="text-align:center;font-size:13px;padding:0 16px 20px">2026年12月30日版（17）</p></section>
 <script>
 /*LOGIC*/
 // 場面 0=サーブ 1=ラリー 2=チャンスボール
@@ -204,17 +204,20 @@ const WEAR={
   'ふじ':['男','バンダナ','白','緑','グレー','白'],
   '野林':['男','帽子','黒','白','白','黒'],
   '竹重':['男','帽子','白','グレー','黒','白'],
-  'Kimi':['女','帽子','白','グレー','グレー','白','黒'],
+  'Kimi':['女','帽子','白','黒','黒','白','黒'],
   'Yoko':['女','帽子','白','桃','白','白','黒'],
   'シャア':['男','帽子','赤','赤','赤','赤'],
   'とみー':['男','バンダナ','青','白','青','白'],
-  'まさひこ':['男','バンダナ','橙','紫','青','青','メタル'],
+  'まさひこ':['男','バンダナ','白','橙','黒','青','メタル'],
   'ゲスト1':['男','帽子','紺','橙','紺','白'],
   'ゲスト2':['女','バンダナ','黄','水色','白','桃'],
 };
 // 名前がないとき（おまかせを選んでいる間・空席のコンピュータ）
 const PLAIN=[['男','バンダナ','黄','水色','白','白'],['男','バンダナ','白','ベージュ','白','白'],['男','バンダナ','黄','橙','白','白'],['男','バンダナ','白','紫','白','白']];
-const man=([sex,hat,hc,top,bot,shoe,sun],back)=>{
+const BUILD={太い:1.3,普通:1,細い:.8}; // 体形（横幅の倍率）
+const BODY={'今':'太い','Kimi':'細い','シャア':'太い','野林':'細い','ふじ':'細い'}; // 書いていない人は普通
+const man=([sex,hat,hc,top,bot,shoe,sun],back,build='普通')=>{
+  const k=BUILD[build],fat=k>1;
   const w=sex==='女',H=HUE[hc],edge='stroke="#17323a" stroke-opacity=".45" stroke-width="1"',dim='fill="#000" opacity=".16"',skin='#f0b98f',hair='#2b1a12';
   const head=back
     ?(w?`<circle cy="-63" r="9.500" fill="${hair}"/>`:`<path fill="${hair}" d="M-9-63a9 9 0 0 1 18 0q-1 6-9 6t-9-6z"/>`)
@@ -222,19 +225,19 @@ const man=([sex,hat,hc,top,bot,shoe,sun],back)=>{
   const cap=hat==='帽子'
     ?`<path fill="${H}" ${edge} d="M-10-65a10 10.500 0 0 1 20 0z"/>`+(back?`<path fill="${hair}" d="M-3.500-65a3.500 3.500 0 0 1 7 0z"/>`:`<path fill="${H}" ${edge} d="M-11.500-65q11.500-4 23 0q-3 3.200-11.500 2.600t-11.500-2.600z"/><path ${dim} d="M-11.500-65q11.500-4 23 0q-3 3.200-11.500 2.600t-11.500-2.600z"/>`)
     :`<path fill="${H}" ${edge} d="M-9.600-67.500Q0-71 9.600-67.500V-63.800Q0-67-9.600-63.800z"/>`+(back?`<path fill="${H}" ${edge} d="M7-66.500l4 8.500-3 1-3.500-8zM7-67l8 4.500-1.500 2.500-8-4z"/>`:`<path fill="${H}" ${edge} d="M9-66l5 3-1.500 2.500-4-2.500z"/>`);
-  return`<ellipse cy="2" rx="17" ry="4.500" fill="#0f2a18" opacity=".4"/>
+  return`<ellipse cy="2" rx="17" ry="4.500" fill="#0f2a18" opacity=".4" transform="scale(${k} 1)"/><g transform="scale(${k} 1)">
 <path stroke="${skin}" stroke-width="${w?5:6}" stroke-linecap="round" d="M-6-18-8-3M6-18 9-3"/>
 <path stroke="#17323a" stroke-width="8" stroke-linecap="round" d="M-12-.5h4M9-.5h4"/><path stroke="${HUE[shoe]}" stroke-width="6.400" stroke-linecap="round" d="M-12-.5h4M9-.5h4"/>
-${w?`<path fill="${HUE[bot]}" ${edge} d="M-9.500-29H9.500L15-14Q0-11-15-14z"/><path ${edge} fill="none" d="M-4-27-6-13.500M4-27 6-13.500"/>`:`<path fill="${HUE[bot]}" ${edge} d="M-11-28H11L12-13H2L0-20-2-13H-12z"/>`}
-<path fill="${HUE[top]}" ${edge} d="${w?'M-10-52Q0-56 10-52L8.500-39 10.500-26H-10.500L-8.500-39z':'M-11-52Q0-57 11-52L12-26H-12z'}"/><path ${dim} d="${w?'M4-54 10-52 8.500-39 10.500-26H5z':'M4-54.500 11-52 12-26H5z'}"/>
-<path stroke="${skin}" stroke-width="${w?4.4:5}" stroke-linecap="round" fill="none" d="M-11-47-18-36-12-30M11-47 20-40 26-47"/><path stroke="${HUE[top]}" stroke-width="7" stroke-linecap="round" d="M-10.500-49l-3 4.500M10.500-49l3.500 3.500"/>
-<path stroke="#17323a" stroke-width="3" stroke-linecap="round" d="M26-47 31-56"/><ellipse cx="36" cy="-66" rx="8" ry="11" transform="rotate(28 36 -66)" fill="#fff" fill-opacity=".35" stroke="#17323a" stroke-width="2.600"/>
+${w?`<path fill="${HUE[bot]}" ${edge} d="M-9.500-29H9.500L15-14Q0-11-15-14z"/><path ${bot==='黒'?'stroke="#fff" stroke-opacity=".4" stroke-width="1"':edge} fill="none" d="M-4-27-6-13.500M4-27 6-13.500"/>`:`<path fill="${HUE[bot]}" ${edge} d="M-11-28H11L12-13H2L0-20-2-13H-12z"/>`}
+<path fill="${HUE[top]}" ${edge} d="${fat?'M-10-52Q0-57 10-52Q15.500-37 12-26H-12Q-15.500-37-10-52z':w?'M-10-52Q0-56 10-52L8.500-39 10.500-26H-10.500L-8.500-39z':'M-11-52Q0-57 11-52L12-26H-12z'}"/><path ${dim} d="${fat?'M4-54.500 10-52Q15.500-37 12-26H5Q8-40 4-54.500z':w?'M4-54 10-52 8.500-39 10.500-26H5z':'M4-54.500 11-52 12-26H5z'}"/>
+<path stroke="${skin}" stroke-width="${w?4.4:5}" stroke-linecap="round" fill="none" d="M-11-47-18-36-12-30M11-47 20-40 26-47"/><path stroke="${HUE[top]}" stroke-width="7" stroke-linecap="round" d="M-10.500-49l-3 4.500M10.500-49l3.500 3.500"/>${top===bot?`<path stroke="${top==='白'?'#17323a':'#fff'}" stroke-opacity=".45" stroke-width="1.200" d="M-10.500-27H10.500"/>`:''}</g>
+<g transform="translate(${(k-1)*26} 0)"><path stroke="#17323a" stroke-width="3" stroke-linecap="round" d="M26-47 31-56"/><ellipse cx="36" cy="-66" rx="8" ry="11" transform="rotate(28 36 -66)" fill="#fff" fill-opacity=".35" stroke="#17323a" stroke-width="2.600"/></g>
 ${w&&!back?`<path fill="${hair}" d="M-10-64q-3 9-2 14 4 1 6-1v-12zM10-64q3 9 2 14-4 1-6-1v-12z"/>`:''}<circle cy="-63" r="9" fill="${skin}"/>${head}${cap}${w&&back?`<path fill="${hair}" d="M-3-62q-3 9 0 17 3-1 3-4 0 3 3 4 3-8 0-17z"/>`:''}${back&&sun?`<path stroke="${HUE[sun]}" stroke-width="2" stroke-linecap="round" d="M-10-61.500h3.500M6.500-61.500H10"/>`:''}`};
 // 設定・待機の画面では正面、試合中は手前の人が後ろ向き
 const setting=()=>G.phase==='start'||G.phase==='lobby';
 const dress=(id,p,pre=setting())=>{
   const nm=O?nameOf(p):pre?(p?(form.mode===1||form.mode===2&&form.dm===1?'':form.cast[0]):form.name):nameOf(p);
-  $(id).innerHTML=man(WEAR[nm]||PLAIN[p],id[0]==='n'&&!pre)};
+  $(id).innerHTML=man(WEAR[nm]||PLAIN[p],id[0]==='n'&&!pre,BODY[nm])};
 const preview=()=>{for(const i of ['near2','far2','you'])$(i).setAttribute('hidden','');$('talk').innerHTML='';pos(0,200);pos(1,200);dress('near',0,true);dress('far',1,true)};
 $('crowd').innerHTML=Array.from({length:90},(_,i)=>{const x=-380+i*13+(i%3)*2,y=10+(i%2)*13,c=['#e8b08a','#c98a62','#f0c9a8'][i%3],s=['#d9733f','#8fb3bb','#e6dfc8','#4b7d8a'][i%4];return`<path fill="${s}" d="M${x-5} ${y+14}q0-10 5-10t5 10z"/><circle cx="${x}" cy="${y}" r="3.6" fill="${c}"/>`}).join('');
 const at=[200,200],up=[0,0];
@@ -709,7 +712,7 @@ function notice(){
   $('note').textContent=!nm?'':o.d.left&&o.d.left!==o.n.uid?`${nm}は退出しました`:o.d.game>o.game&&o.game>=0?`${nm}が再戦待ちです`:away?`${nm}の通信が途切れています`:'';
 }
 function lobby(b){
-  const url=`${location.origin}${location.pathname}?v=16#${shown(O.code)}`,msg=`テニス読み合いカードで対戦しよう！\nコート番号：${shown(O.code)}\n${url}`;
+  const url=`${location.origin}${location.pathname}?v=17#${shown(O.code)}`,msg=`テニス読み合いカードで対戦しよう！\nコート番号：${shown(O.code)}\n${url}`;
   $('say').className='';
   if(watching()){say('対戦する2人を待っています…','そろうと、自動で試合が映ります。');b.innerHTML=`<div class="num">${shown(O.code)}</div>`;notice();return trend()}
   say('友人を待っています…','この番号か、招待のリンクを送ってください。観戦する人も同じ番号で入れます。');
@@ -876,7 +879,7 @@ async function dSit(i){
 }
 const dAway=(o,p)=>o.d.seats[p]&&p!==(o.watch?-1:o.seat)&&(o.seen[p].turn.endsWith('x')||Date.now()-o.seen[p].at>80000);
 function dLobby(b){
-  const o=O,d=o.d,host=d.host===o.n.uid,url=`${location.origin}${location.pathname}?v=16#${shown(o.code)}`,msg=`テニス読み合いカードでダブルスをしよう！\nコート番号：${shown(o.code)}\n${url}`,n=dHumans(o).length;
+  const o=O,d=o.d,host=d.host===o.n.uid,url=`${location.origin}${location.pathname}?v=17#${shown(o.code)}`,msg=`テニス読み合いカードでダブルスをしよう！\nコート番号：${shown(o.code)}\n${url}`,n=dHumans(o).length;
   $('say').className='';say(n<4?`あと${4-n}人入れます`:'4人そろいました！',o.watch?'始まると、自動で試合が映ります。':n<4?'空いている席を押すと、席を移れます。':'');
   const seat=p=>{const me=d.seats[p]===o.n.uid,away=dAway(o,p);return`<button data-seat="${p}" class="${d.seats[p]?'on':''} ${me?'me':''}" ${o.watch||me||d.seats[p]&&!(host&&away)?'disabled':''}>${d.seats[p]?esc(d.names[p])+(away?'<br><small>通信切れ'+(host?'・押すと空席に':'')+'</small>':''):'空席'}</button>`};
   b.innerHTML=`<div class="num s">${shown(o.code)}</div><div class="seats"><div class="pair"><p>ペア1</p>${seat(0)}${seat(2)}</div><div class="pair"><p>ペア2</p>${seat(1)}${seat(3)}</div></div>`
