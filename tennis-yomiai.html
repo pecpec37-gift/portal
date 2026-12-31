@@ -143,7 +143,7 @@ table{width:100%;border-collapse:collapse;font-size:14px;margin:4px 0 12px}td,th
 <li>チャンスボールは前衛が打ちます。</li>
 <li>次のゲームでは、相手・味方・相手・あなたの順にサーブが回ります。</li></ul></details>
 <details><summary>確率表</summary><table id="tbl"></table></details>
-</div><p style="text-align:center;font-size:13px;padding:0 16px 20px">2026年12月31日版（21）</p></section>
+</div><p style="text-align:center;font-size:13px;padding:0 16px 20px">2026年12月31日版（22）</p></section>
 <script>
 /*LOGIC*/
 // 場面 0=サーブ 1=ラリー 2=チャンスボール
@@ -763,7 +763,7 @@ function notice(){
   $('note').textContent=!nm?'':o.d.left&&o.d.left!==o.n.uid?`${nm}は退出しました`:o.d.game>o.game&&o.game>=0?`${nm}が再戦待ちです`:away?`${nm}の通信が途切れています`:'';
 }
 function lobby(b){
-  const url=`${location.origin}${location.pathname}?v=21#${shown(O.code)}`,msg=`テニス読み合いゲームで対戦しよう！\nコート番号：${shown(O.code)}\n${url}`;
+  const url=`${location.origin}${location.pathname}?v=22#${shown(O.code)}`,msg=`テニス読み合いゲームで対戦しよう！\nコート番号：${shown(O.code)}\n${url}`;
   $('say').className='';
   if(watching()){say('対戦する2人を待っています…','そろうと、自動で試合が映ります。');b.innerHTML=`<div class="num">${shown(O.code)}</div>`;notice();return trend()}
   say('友人を待っています…','この番号か、招待のリンクを送ってください。観戦する人も同じ番号で入れます。');
@@ -821,8 +821,8 @@ async function dEnter(id,watch=false){
   const beat=o.beat=()=>{if(O===o&&!watch&&!document.hidden&&o.d.seats[o.seat]===n.uid)n.F.setDoc(dSeen(n,id,o.seat),{at:n.F.serverTimestamp(),turn:o.turn}).catch(()=>{});notice()};
   o.off.push(n.F.onSnapshot(dRef(n,id),x=>{if(O!==o||!x.exists())return;o.d=x.data();dFollow().catch(broke)},broke));
   for(const p of [0,1,2,3])o.off.push(n.F.onSnapshot(dSeen(n,id,p),x=>{if(O!==o)return;if(x.exists())o.seen[p]={turn:x.data().turn,at:Date.now()};notice();dSignal()},()=>{}));
-  const iv=setInterval(beat,30000);document.addEventListener('visibilitychange',beat);
-  o.off.push(()=>{clearInterval(iv);document.removeEventListener('visibilitychange',beat)});
+  const iv=setInterval(beat,30000),chk=setInterval(()=>{if(O===o&&!document.hidden&&(G.phase==='wait'||watch&&G.phase==='pick')){o.force=true;dSignal()}},5000);document.addEventListener('visibilitychange',beat);
+  o.off.push(()=>{clearInterval(iv);clearInterval(chk);document.removeEventListener('visibilitychange',beat)});
   await dFollow();beat();
 }
 // コートの状態（待機・ゲーム番号）に画面を合わせる
@@ -863,12 +863,13 @@ async function dStart(game){
     }
   }finally{quiet=false}
   if(G.over){G.phase='end';home();return draw()}
+  if(!o.watch&&o.q)o.turn=`${game}-${o.q-1}`;
   if(own){o.turn=`${game}-${o.q}`;const r=dRole();if(r==='move')G.mv=own.sel[0];else if(r==='shot'||r==='read')G.sel=[...own.sel];else G.sel[2]=own.sel[2];G.phase='wait'}
   home();draw();dSignal();
 }
 async function dSend(){
   const o=O,q=o.q,g=o.game,turn=`${g}-${q}`,mv={sel:dCard(),r:crypto.getRandomValues(new Uint32Array(1))[0]},live=()=>O===o&&o.q===q&&o.game===g;
-  G.phase='wait';draw();
+  o.turn=turn;G.phase='wait';draw();
   for(let i=0;live();i++){
     try{
       const w=o.n.F.writeBatch(o.n.db),at=o.n.F.serverTimestamp();
@@ -892,7 +893,8 @@ async function dSignal(){
       if(G.phase==='end'){if(o.watch&&o.d.status==='play'&&o.d.game>o.game){await sleep(1500);if(live()&&o.d.status==='play')await dStart(o.d.game);o.dirty=true}continue}
       if(G.phase!=='pick'&&G.phase!=='wait')break;
       if(o.watch&&o.d.game>o.game){await dStart(o.d.game);o.dirty=true;continue}
-      const cur=`${o.game}-${o.q}`,g=o.game,q=o.q,out=p=>dDone(o,p);
+      const cur=`${o.game}-${o.q}`,g=o.game,q=o.q,force=o.force,out=p=>force||dDone(o,p);
+      o.force=false;
       dNotice();
       const mate=(o.seat+2)%4;
       if(!o.watch&&G.phase==='pick'&&out(mate)&&o.tip!==cur){const m=await peek(dMove(o,q,mate));if(!live()||o.q!==q||o.game!==g)continue;if(m){o.tip=cur;o.tipSel=m.sel;dNotice()}}
@@ -930,7 +932,7 @@ async function dSit(i){
 }
 const dAway=(o,p)=>o.d.seats[p]&&p!==(o.watch?-1:o.seat)&&(o.seen[p].turn.endsWith('x')||Date.now()-o.seen[p].at>80000);
 function dLobby(b){
-  const o=O,d=o.d,host=d.host===o.n.uid,url=`${location.origin}${location.pathname}?v=21#${shown(o.code)}`,msg=`テニス読み合いゲームでダブルスをしよう！\nコート番号：${shown(o.code)}\n${url}`,n=dHumans(o).length;
+  const o=O,d=o.d,host=d.host===o.n.uid,url=`${location.origin}${location.pathname}?v=22#${shown(o.code)}`,msg=`テニス読み合いゲームでダブルスをしよう！\nコート番号：${shown(o.code)}\n${url}`,n=dHumans(o).length;
   $('say').className='';say(n<4?`あと${4-n}人入れます`:'4人そろいました！',o.watch?'始まると、自動で試合が映ります。':n<4?'空いている席を押すと、席を移れます。':'');
   const seat=p=>{const me=d.seats[p]===o.n.uid,away=dAway(o,p);return`<button data-seat="${p}" class="${d.seats[p]?'on':''} ${me?'me':''}" ${o.watch||me||d.seats[p]&&!(host&&away)?'disabled':''}>${d.seats[p]?esc(d.names[p])+(away?'<br><small>通信切れ'+(host?'・押すと空席に':'')+'</small>':''):'空席'}</button>`};
   b.innerHTML=`<div class="num s">${shown(o.code)}</div><div class="seats"><div class="pair"><p>ペア1</p>${seat(0)}${seat(2)}</div><div class="pair"><p>ペア2</p>${seat(1)}${seat(3)}</div></div>`
