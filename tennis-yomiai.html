@@ -149,11 +149,11 @@ table{width:100%;border-collapse:collapse;font-size:14px;margin:4px 0 12px}td,th
 <li>チャンスボールは前衛が打ちます。</li>
 <li>次のゲームでは、相手・味方・相手・あなたの順にサーブが回ります。</li></ul></details>
 <details><summary>戦績の数え方</summary><ul>
-<li>1ゲームが終わるたびに、選んだプレーヤーの勝ち負けを自動で記録します。ゲスト1・ゲスト2も数えます。</li>
+<li>1ゲームが終わるたびに、選んだプレーヤーの勝ち負けを自動で記録します。ゲスト1～4も数えます。</li>
 <li>数えるのは、本人がスマホで遊んだ結果だけです。コンピュータが身代わりで出たメンバーは数えません。</li>
 <li>コンピュータとの対戦も、自分の結果は数えます。途中でやめた試合と観戦は数えません。</li></ul></details>
 <details><summary>確率表</summary><table id="tbl"></table></details>
-</div><p style="text-align:center;font-size:13px;padding:0 16px 20px">2026年12月31日版（24）</p></section>
+</div><p style="text-align:center;font-size:13px;padding:0 16px 20px">2026年12月31日版（25）</p></section>
 <script>
 /*LOGIC*/
 // 場面 0=サーブ 1=ラリー 2=チャンスボール
@@ -212,6 +212,8 @@ const MEMBERS={
   'Yoko':['よし！','クソッ！','ありがとう！','いやらしい～'],
   'ゲスト1':['','','',''],
   'ゲスト2':['','','',''],
+  'ゲスト3':['','','',''],
+  'ゲスト4':['','','',''],
 };
 const OWN=.4; // その人の口癖が出る割合（残りは共通のせりふ）
 let NAME=['あなた','コンピュータ'],BOARD=NAME,O=null,quiet=false; // O=友人との対戦の状態
@@ -245,6 +247,8 @@ const WEAR={
   'まさひこ':['男','バンダナ','橙','紫','青','青','メタル'],
   'ゲスト1':['男','帽子','紺','橙','紺','白'],
   'ゲスト2':['女','バンダナ','黄','水色','白','桃'],
+  'ゲスト3':['男','帽子','緑','黄','緑','白'],
+  'ゲスト4':['女','帽子','紫','白','紫','桃'],
 };
 // 名前がないとき（おまかせを選んでいる間・空席のコンピュータ）
 const PLAIN=[['男','バンダナ','黄','水色','白','白'],['男','バンダナ','白','ベージュ','白','白'],['男','バンダナ','黄','橙','白','白'],['男','バンダナ','白','紫','白','白']];
@@ -778,7 +782,7 @@ function notice(){
   $('note').textContent=!nm?'':o.d.left&&o.d.left!==o.n.uid?`${nm}は退出しました`:o.d.game>o.game&&o.game>=0?`${nm}が再戦待ちです`:away?`${nm}の通信が途切れています`:'';
 }
 function lobby(b){
-  const url=`${location.origin}${location.pathname}?v=24#${shown(O.code)}`,msg=`テニス読み合いゲームで対戦しよう！\nコート番号：${shown(O.code)}\n${url}`;
+  const url=`${location.origin}${location.pathname}?v=25#${shown(O.code)}`,msg=`テニス読み合いゲームで対戦しよう！\nコート番号：${shown(O.code)}\n${url}`;
   $('say').className='';
   if(watching()){say('対戦する2人を待っています…','そろうと、自動で試合が映ります。');b.innerHTML=`<div class="num">${shown(O.code)}</div>`;notice();return trend()}
   say('友人を待っています…','この番号か、招待のリンクを送ってください。観戦する人も同じ番号で入れます。');
@@ -1004,7 +1008,7 @@ async function dSit(i){
 }
 const dAway=(o,p)=>o.d.seats[p]&&p!==(o.watch?-1:o.seat)&&(o.seen[p].turn.endsWith('x')||Date.now()-o.seen[p].at>80000);
 function dLobby(b){
-  const o=O,d=o.d,host=d.host===o.n.uid,url=`${location.origin}${location.pathname}?v=24#${shown(o.code)}`,msg=`テニス読み合いゲームでダブルスをしよう！\nコート番号：${shown(o.code)}\n${url}`,n=dHumans(o).length;
+  const o=O,d=o.d,host=d.host===o.n.uid,url=`${location.origin}${location.pathname}?v=25#${shown(o.code)}`,msg=`テニス読み合いゲームでダブルスをしよう！\nコート番号：${shown(o.code)}\n${url}`,n=dHumans(o).length;
   $('say').className='';say(n<4?`あと${4-n}人入れます`:'4人そろいました！',o.watch?'始まると、自動で試合が映ります。':n<4?'空いている席を押すと、席を移れます。':'');
   const seat=p=>{const me=d.seats[p]===o.n.uid,away=dAway(o,p);return`<button data-seat="${p}" class="${d.seats[p]?'on':''} ${me?'me':''}" ${o.watch||me||d.seats[p]&&!(host&&away)?'disabled':''}>${d.seats[p]?esc(d.names[p])+(away?'<br><small>通信切れ'+(host?'・押すと空席に':'')+'</small>':''):'空席'}</button>`};
   b.innerHTML=`<div class="num s">${shown(o.code)}</div><div class="seats"><div class="pair"><p>ペア1</p>${seat(0)}${seat(2)}</div><div class="pair"><p>ペア2</p>${seat(1)}${seat(3)}</div></div>`
