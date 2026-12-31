@@ -53,6 +53,7 @@ main{max-width:1160px;margin:auto}
 <g fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"><path d="M118 72H282L372 272H28zM138 72 72 272M262 72 328 272M126 104H274M94 204H306M200 104V204M200 72v5M200 272v-7"/></g>
 <path class="halo" d="M118 72H282L372 272H28z"/>
 <g id="far" class="p" style="transform:translate(200px,76px) scale(.72)"></g>
+<g id="sign" aria-hidden="true"></g>
 <g id="far2" class="p" style="transform:translate(246px,112px) scale(.8)" hidden></g>
 <path fill="#143a22" opacity=".35" d="M82 150H318L322 158H78z"/>
 <path fill="#0c2026" opacity=".55" d="M80 128Q200 134 320 128V151H80z"/>
@@ -72,6 +73,8 @@ body,.ground{transition:background-color .3s,fill .3s}.ground{fill:var(--court)}
 .chance{--court:#8f6a00;--deep:#5a4200}.pinch{--court:#8c1d18;--deep:#551009}
 .chance .halo{stroke:#ffd21f;stroke-width:7;animation:halo .5s ease-in-out 6 alternate}.pinch .halo{stroke:#ff3b2f;stroke-width:7;animation:halo .5s ease-in-out 6 alternate}@keyframes halo{to{stroke-opacity:.25}}
 .chance #say b,.pinch #say b{padding:7px 12px;border-radius:12px;text-align:center;font-size:20px;animation:pill .5s ease-out 2}@keyframes pill{40%{transform:scale(1.04)}}
+#sign text{font-weight:800;font-size:14.500px;text-anchor:middle}
+.df #say b{background:#ff8a2a;color:var(--ink);border:2px solid #fff;border-radius:12px;padding:7px 12px;text-align:center;font-size:24px;animation:shake .45s ease-in-out 2}@keyframes shake{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
 body.chance #say b{background:#ffd21f;color:var(--ink)}body.pinch #say b{background:#e5281d;color:#fff;border:2px solid #fff}
 .chance #say span,.pinch #say span{display:block;margin-top:4px}
 .chance .go:not(:disabled):not(.alt){background:#ffd21f;color:var(--ink)}.pinch .go:not(:disabled):not(.alt){background:#fff;color:#a3160e}
@@ -140,7 +143,7 @@ table{width:100%;border-collapse:collapse;font-size:14px;margin:4px 0 12px}td,th
 <li>チャンスボールは前衛が打ちます。</li>
 <li>次のゲームでは、相手・味方・相手・あなたの順にサーブが回ります。</li></ul></details>
 <details><summary>確率表</summary><table id="tbl"></table></details>
-</div><p style="text-align:center;font-size:13px;padding:0 16px 20px">2026年12月31日版（20）</p></section>
+</div><p style="text-align:center;font-size:13px;padding:0 16px 20px">2026年12月31日版（21）</p></section>
 <script>
 /*LOGIC*/
 // 場面 0=サーブ 1=ラリー 2=チャンスボール
@@ -170,8 +173,8 @@ const weighted=(w,rnd=Math.random)=>{let x=rnd()*w.reduce((a,b)=>a+b,0);for(let 
 const comShot=(hab,lv,fast,rnd)=>hab.map((f,ax)=>weighted([0,1,2].map(i=>ax===1&&i<fast?0:i===f?(lv?1.7:3):1),rnd));
 // コンピュータの読み：「つよい」は、公開済みのあなたの過去の球だけを参考にする
 const comRead=(hist,lv,fast,rnd)=>[0,1,2].map(ax=>weighted([0,1,2].map(i=>ax===1&&i<fast?0:lv?(1+hist.filter(h=>h[ax]===i).length)**2:1),rnd));
-function addPoint(p,w){p=[...p];p[w]++;return{p,win:p[w]>=4&&p[w]-p[1-w]>=2}}
-function scoreText(p){const N=['0','15','30','40'];if(p[0]>=3&&p[1]>=3)return p[0]===p[1]?['40','40']:p[0]>p[1]?['Ad','40']:['40','Ad'];return p.map(x=>N[Math.min(x,3)])}
+function addPoint(p,w){p=[...p];p[w]++;return{p,win:p[w]>=4}} // 40-40の次の1本で決着
+function scoreText(p){const N=['0','15','30','40'];return p.map(x=>N[Math.min(x,3)])}
 // 2人が伏せて出した乱数を合わせて、両方のスマホで同じ結果になる乱数を作る
 const shared=(a,b)=>{let h=(a+b)>>>0;return()=>{h=h+0x6D2B79F5>>>0;let t=Math.imul(h^h>>>15,1|h);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}};
 /*END*/
@@ -389,14 +392,19 @@ function goTop(){
 function draw(){
   if(quiet)return;queueMicrotask(clock);
   const setup=G.phase==='start'||G.phase==='lobby',was=document.body.classList.contains('setup');
-  document.body.classList.toggle('setup',setup);if(setup){dress('near',0);dress('far',1)}if(was&&!setup)scrollTo(0,0); // 試合が始まったら画面の一番上へ
+  document.body.classList.toggle('setup',setup);if(setup){dress('near',0);dress('far',1)}if(was&&!setup||G.phase==='pick'&&!G.shots)scrollTo(0,0); // 試合が始まったら画面の一番上へ
   const sc=scoreText(G.pts),b=$('body');
   $('score').innerHTML=G.phase==='start'||G.phase==='lobby'?((O?O.dbl:form.mode===2)?'ダブルス':'シングルス'):BOARD.map((n,i)=>`<div class="side ${G.phase==='show'&&G.w===i||G.phase==='end'&&G.w===i?'up':''}">${G.server===i?'<i role="img" aria-label="サーバ"></i>':''}<span>${n}</span><b>${G.over?(G.w===i?'勝ち':sc[i]):sc[i]}</b></div>`).join('');$('score').className=setup?'':'board';$('title').hidden=!setup;
   // チャンスボールを、こちらが打つときはチャンス、相手が打つときはピンチ（観戦中はいつもチャンス）
-  const hot=G.chance&&!setup&&G.phase!=='end'&&!(G.phase==='show'&&G.w!==null&&G.w!==G.hitter),pinch=hot&&!watching()&&G.hitter===1,cl=document.body.classList;
+  const hot=!!G.chance&&!setup&&G.phase!=='end'&&!(G.phase==='show'&&G.w!==null&&G.w!==G.hitter),pinch=hot&&!watching()&&G.hitter===1,cl=document.body.classList;
   cl.toggle('chance',hot&&!pinch);cl.toggle('pinch',pinch);
-  if(!hot||G.phase!=='pick'&&G.phase!=='wait')$('flash').innerHTML='';
-  else if(G.phase==='pick')$('flash').innerHTML=`<g class="ribbon"><path d="M-10 118H410V178H-10z" fill="${pinch?'#e5281d':'#ffd21f'}"/><path d="M-10 122H410M-10 174H410" stroke="#fff" stroke-width="2.500"/><text x="200" y="165" fill="${pinch?'#fff':'#1d2a2e'}">${pinch?'ピンチ！':'チャンス！'}</text></g>`;
+  // あと1本で決まる場面：マッチポイント、40-40なら1本勝負
+  const play=!setup&&G.phase!=='end'&&!G.over,[p0,p1]=G.pts,last=play&&p0===3&&p1===3,mp=play&&!last?(p0===3?0:p1===3?1:-1):-1,asking=G.phase==='pick'||G.phase==='wait';
+  cl.toggle('df',G.phase==='show'&&G.t==='ダブルフォルト！');
+  const band=(bg,ink,t,sub='')=>`<g class="ribbon"><path d="M-10 ${sub?104:118}H410V178H-10z" fill="${bg}"/><path d="M-10 ${sub?108:122}H410M-10 174H410" stroke="#fff" stroke-width="2.500"/>${sub?`<text x="200" y="127" fill="${ink}" style="font-size:17px;letter-spacing:0">${sub}</text>`:''}<text x="200" y="165" fill="${ink}" style="font-size:${t.length>6?38:46}px">${t}</text></g>`;
+  if(!asking||!hot&&(G.n>1||G.serveNo>1||mp<0&&!last))$('flash').innerHTML='';
+  else if(G.phase==='pick')$('flash').innerHTML=hot?band(pinch?'#e5281d':'#ffd21f',pinch?'#fff':'#1d2a2e',pinch?'ピンチ！':'チャンス！'):last?band('#17323a','#fff','1本勝負！','40-40'):band('#17323a','#e2f04a','マッチポイント！',BOARD[mp]);
+  $('sign').innerHTML=last||mp>=0?`<rect x="6" y="32" width="${last?88:128}" height="22" rx="5" fill="#0c2026" stroke="${last?'#fff':'#e2f04a'}" stroke-width="1.500"/><text x="${last?50:70}" y="48" fill="${last?'#fff':'#e2f04a'}">${last?'1本勝負！':'マッチポイント！'}</text>`:'';
   const T=$('top');T.hidden=setup||G.phase==='end'&&!G.dbl&&!O;if(T.hidden||G.phase==='end')calm();
   $('room').hidden=!O;$('theirs').textContent=G.dbl&&!watching()&&G.phase!=='start'?'相手ペアの傾向':watching()&&G.phase!=='lobby'?NAME[G.hitter].replace(/&#(\d+);/g,(_,c)=>String.fromCharCode(c))+'の傾向':O?'相手の傾向':'コンピュータの傾向';$('leave').textContent=watching()?'観戦をやめる':'コートを出る';
   if(G.phase==='lobby')return O.dbl?dLobby(b):lobby(b);
@@ -409,7 +417,7 @@ function draw(){
       say(`ゲーム！ ${NAME[G.w]}の勝ち`,`全${G.shots}球。あなたの読みは平均${a}個一致、サービスエースは${G.ace[0]}本でした。`);
       if(watching()){say(`ゲーム！ ${NAME[G.w]}の勝ち`,`全${G.shots}球。`);b.innerHTML=[0,1].map(p=>`<p>${NAME[p]}：平均${avg(p)}個一致、エース${G.ace[p]}本</p>`).join('')+`<p class="or">次のゲームも自動で映ります。</p>`;notice();return trend()}
       if(O){b.innerHTML=`<button class="go" id="again">もう一度対戦する</button>`;notice();return trend()}
-    }else say('1ゲーム勝負',form.mode===1?'':'4ポイント先取、40-40からはデュースです。');
+    }else say('1ゲーム勝負',form.mode===1?'':'4ポイント先取、40-40になると1本勝負です。');
     const role=l=>`<p>最初の役</p><div class="opt">${o('sv',G.server,[['サーバ','あなたがサーブ'],['レシーバ','あなたがリターン']])}</div>`;
     const menu=(id,l,v,none)=>`<label>${l}<select id="${id}"><option value="">${none}</option>${Object.keys(MEMBERS).map(m=>`<option ${m===v?'selected':''}>${m}</option>`).join('')}</select></label>`;
     const nameBox=menu('name','プレーヤー（あなた）',form.name,'選んで！');
@@ -755,7 +763,7 @@ function notice(){
   $('note').textContent=!nm?'':o.d.left&&o.d.left!==o.n.uid?`${nm}は退出しました`:o.d.game>o.game&&o.game>=0?`${nm}が再戦待ちです`:away?`${nm}の通信が途切れています`:'';
 }
 function lobby(b){
-  const url=`${location.origin}${location.pathname}?v=20#${shown(O.code)}`,msg=`テニス読み合いゲームで対戦しよう！\nコート番号：${shown(O.code)}\n${url}`;
+  const url=`${location.origin}${location.pathname}?v=21#${shown(O.code)}`,msg=`テニス読み合いゲームで対戦しよう！\nコート番号：${shown(O.code)}\n${url}`;
   $('say').className='';
   if(watching()){say('対戦する2人を待っています…','そろうと、自動で試合が映ります。');b.innerHTML=`<div class="num">${shown(O.code)}</div>`;notice();return trend()}
   say('友人を待っています…','この番号か、招待のリンクを送ってください。観戦する人も同じ番号で入れます。');
@@ -922,7 +930,7 @@ async function dSit(i){
 }
 const dAway=(o,p)=>o.d.seats[p]&&p!==(o.watch?-1:o.seat)&&(o.seen[p].turn.endsWith('x')||Date.now()-o.seen[p].at>80000);
 function dLobby(b){
-  const o=O,d=o.d,host=d.host===o.n.uid,url=`${location.origin}${location.pathname}?v=20#${shown(o.code)}`,msg=`テニス読み合いゲームでダブルスをしよう！\nコート番号：${shown(o.code)}\n${url}`,n=dHumans(o).length;
+  const o=O,d=o.d,host=d.host===o.n.uid,url=`${location.origin}${location.pathname}?v=21#${shown(o.code)}`,msg=`テニス読み合いゲームでダブルスをしよう！\nコート番号：${shown(o.code)}\n${url}`,n=dHumans(o).length;
   $('say').className='';say(n<4?`あと${4-n}人入れます`:'4人そろいました！',o.watch?'始まると、自動で試合が映ります。':n<4?'空いている席を押すと、席を移れます。':'');
   const seat=p=>{const me=d.seats[p]===o.n.uid,away=dAway(o,p);return`<button data-seat="${p}" class="${d.seats[p]?'on':''} ${me?'me':''}" ${o.watch||me||d.seats[p]&&!(host&&away)?'disabled':''}>${d.seats[p]?esc(d.names[p])+(away?'<br><small>通信切れ'+(host?'・押すと空席に':'')+'</small>':''):'空席'}</button>`};
   b.innerHTML=`<div class="num s">${shown(o.code)}</div><div class="seats"><div class="pair"><p>ペア1</p>${seat(0)}${seat(2)}</div><div class="pair"><p>ペア2</p>${seat(1)}${seat(3)}</div></div>`
