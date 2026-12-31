@@ -20,7 +20,7 @@ button:focus-visible,summary:focus-visible{outline:3px solid #fff;outline-offset
 </style></head><body>
 <style>
 header{background:var(--night);padding:8px 16px;display:flex;gap:6px 16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
-.portal{display:block;background:var(--night);color:#cfe3e8;font-size:14px;line-height:44px;height:40px;padding:0 16px;text-decoration:none}
+.portal{display:block;width:100%;text-align:left;border:0;border-radius:0;min-height:0;font-family:inherit;font-weight:700;background:var(--night);color:#cfe3e8;font-size:14px;line-height:44px;height:40px;padding:0 16px;text-decoration:none}
 h1{font-size:19px;line-height:1.2}
 #score{font-size:15px}
 /* 試合中のスコアボード：点が入った側が黄色く光り、次のポイントまで残る */
@@ -39,7 +39,7 @@ main{max-width:1160px;margin:auto}
 #talk text{font-weight:800;font-size:16px;text-anchor:middle;fill:#1d2a2e}
 @media(min-width:860px){main{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:center}#court{max-height:78vh}}
 </style>
-<a class="portal" href="https://pecpec37-gift.github.io/portal/">← TomTom TOWNS</a>
+<button class="portal" id="back" hidden>← TOP画面へ戻る</button>
 <header><h1 id="title">テニス読み合いゲーム</h1><div id="score" aria-live="polite"></div></header>
 <div id="room" hidden><span id="rcode"></span><span id="note" role="status"></span><button id="leave">コートを出る</button></div>
 <main>
@@ -104,7 +104,7 @@ body.chance #say b{background:#ffd21f;color:var(--ink)}body.pinch #say b{backgro
 .opt.three{grid-template-columns:repeat(3,minmax(0,1fr))}.opt.three button{padding:8px 1px;font-size:15px}
 .seats{display:grid;gap:8px;margin:4px 0}.pair{background:#0c2026;border-radius:14px;padding:10px 12px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.pair p{grid-column:1/-1;font-size:14px}.pair button{background:none;border:2px dashed #7fa58b;color:#fff;min-height:48px;padding:4px;overflow:hidden;text-overflow:ellipsis}.pair button.on{background:var(--card);border:2px solid var(--card);color:var(--ink)}.pair button.me{background:var(--ball);border-color:var(--ball)}.pair button:disabled{cursor:default}.num.s{font-size:38px;padding:4px 0 4px .12em}
 .mv{text-align:center;font-size:15px;margin-top:10px}.mv b{color:var(--ball)}.moves{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}.moves button{background:var(--card);min-height:64px;box-shadow:0 3px 0 var(--deep);line-height:1.3}.moves button[aria-pressed=true]{background:var(--ball)}.moves small{display:block;font-weight:500;font-size:13px}
-#top{display:block;width:100%;margin-top:12px;background:none;border:2px solid #8fb79c;color:#fff;font-weight:800;min-height:46px}#top.sure{background:#b3341f;border-color:#fff}
+#top,#recs{display:block;width:100%;margin-top:12px;background:none;border:2px solid #8fb79c;color:#fff;font-weight:800;min-height:46px}#top.sure,.portal.sure{background:#b3341f;border-color:#fff;color:#fff}
 .sub{width:100%;background:none;color:#fff;text-decoration:underline;font-weight:500;margin-top:6px}
 #body label{display:block;margin-top:4px}.casts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 8px}#body input,#body select{width:100%;font-family:inherit;font-weight:800;font-size:18px;color:var(--ink);background:var(--card);border:0;border-radius:12px;min-height:50px;padding:8px 14px;margin:4px 0 12px}#body input:focus-visible,#body select:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:2px}
 #code{letter-spacing:.25em}#err{background:var(--night);border-radius:10px;padding:8px 12px;font-size:15px}
@@ -115,7 +115,7 @@ a.go{display:grid;place-items:center;border-radius:12px;font-weight:800;text-dec
 .opt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:4px 0 12px}
 .opt button{background:var(--card);padding:8px 6px;line-height:1.35}.opt button[aria-pressed=true]{background:var(--ball)}.opt small{display:block;font-weight:500;font-size:13px}
 </style>
-<section id="panel"><div id="say" aria-live="polite"></div><div id="clock" role="timer" aria-label="作戦タイム" hidden><u><i></i></u><b></b></div><div id="body"></div><button id="top" hidden>TOP画面に戻る</button></section>
+<section id="panel"><div id="say" aria-live="polite"></div><div id="clock" role="timer" aria-label="作戦タイム" hidden><u><i></i></u><b></b></div><div id="body"></div><button id="top" hidden>TOP画面に戻る</button><button id="recs">戦績一覧を見る</button></section>
 </main>
 <style>
 #info{background:var(--night)}#info>div{max-width:1160px;margin:auto;padding:18px 16px 32px;display:grid;gap:22px 40px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
@@ -124,6 +124,11 @@ a.go{display:grid;place-items:center;border-radius:12px;font-weight:800;text-dec
 summary{cursor:pointer;font-weight:800;font-size:18px;min-height:44px}
 table{width:100%;border-collapse:collapse;font-size:14px;margin:4px 0 12px}td,th{padding:6px 3px;border-bottom:1px solid #3a5a63;text-align:center}
 #info ul{padding-left:1.2em;margin:0;font-size:15px}
+</style>
+<dialog id="rec" aria-labelledby="rect"><h2 id="rect">戦績一覧</h2><div class="opt three" id="rectab"></div><p id="recnote" role="status"></p><div id="rectbl"></div><p class="fine">勝率の高い順です。コンピュータが身代わりで出たメンバーの結果は数えません。</p><button class="go" id="recx">閉じる</button></dialog>
+<style>
+#rec{width:min(94vw,460px);max-height:92dvh;overflow:auto;border:2px solid #8fb79c;border-radius:16px;background:var(--night);color:#fff;padding:16px}#rec::backdrop{background:rgba(0,0,0,.6)}
+#rec h2{font-size:20px;margin:0 0 8px}#rec table{font-size:16px;font-variant-numeric:tabular-nums;margin:0 0 10px}#rec th,#rec td{padding:8px 4px;text-align:right}#rec th:first-child{text-align:left;font-weight:800}#rec thead th{font-size:14px;color:#cfe3e8}#rec td:last-child{font-weight:800;color:var(--ball)}#rec tr.none td{color:#8fa9b0;font-weight:400}#rec .you th{color:#9dff8f}#rec p{font-size:14px;margin:0 0 8px}#recnote:empty{display:none}
 </style>
 <section id="info"><div>
 <div><h2 id="theirs">コンピュータの傾向</h2><p id="tnote" style="font-size:14px"></p><div id="trend"></div></div>
@@ -143,8 +148,12 @@ table{width:100%;border-collapse:collapse;font-size:14px;margin:4px 0 12px}td,th
 <li>空いている席にはコンピュータが入ります。</li>
 <li>チャンスボールは前衛が打ちます。</li>
 <li>次のゲームでは、相手・味方・相手・あなたの順にサーブが回ります。</li></ul></details>
+<details><summary>戦績の数え方</summary><ul>
+<li>1ゲームが終わるたびに、選んだプレーヤーの勝ち負けを自動で記録します。ゲスト1・ゲスト2も数えます。</li>
+<li>数えるのは、本人がスマホで遊んだ結果だけです。コンピュータが身代わりで出たメンバーは数えません。</li>
+<li>コンピュータとの対戦も、自分の結果は数えます。途中でやめた試合と観戦は数えません。</li></ul></details>
 <details><summary>確率表</summary><table id="tbl"></table></details>
-</div><p style="text-align:center;font-size:13px;padding:0 16px 20px">2026年12月31日版（23）</p></section>
+</div><p style="text-align:center;font-size:13px;padding:0 16px 20px">2026年12月31日版（24）</p></section>
 <script>
 /*LOGIC*/
 // 場面 0=サーブ 1=ラリー 2=チャンスボール
@@ -192,6 +201,7 @@ const LIMIT=8; // 作戦タイム（秒）
 const MEMBERS={
   '今':['よし！','ごめん！','お～、プロみたい','今のは仕方ない'],
   'Kimi':['いぇ～い！','いや～ん','ありがとう！','ドンマ～イ！'],
+  'ゴマ':['','','',''],
   'シャア':['よし！','狙い過ぎた！','お～ナイス！','次、次～'],
   '竹重':['良かった','あ～(@_@)','調子良いですね','今のは仕方ない'],
   'とみー':['よっしゃ～！','やってもうた！','ナイス！　ありがとう！','ＯＫです！'],
@@ -229,6 +239,7 @@ const WEAR={
   '竹重':['男','帽子','白','グレー','白','白'],
   'Kimi':['女','帽子','白','グレー','グレー','白','黒'],
   'Yoko':['女','帽子','白','桃','白','白','黒'],
+  'ゴマ':['男','帽子','白','赤','黒','赤'],
   'シャア':['男','帽子','赤','赤','赤','赤'],
   'とみー':['男','バンダナ','青','白','青','白'],
   'まさひこ':['男','バンダナ','橙','紫','青','青','メタル'],
@@ -352,7 +363,7 @@ function finish(){
   else if(L.r==='poach'){t=G.net[R]===0&&!watching()?'ポーチ成功！':`${P(G.net[R])}のポーチ！`;s=watching()?`${NAME[R]}のチャンスボールです。`:R?'相手のチャンスボールです。':'こちらのチャンスボールです！';G.poach[R]++}
   else{t=playText();s=watching()?`${NAME[R]}${L.float?'の返球が浮いた！':'が返球！'}`:L.float?(H===0?'相手の返球が浮いた！':G.dbl?'こちらの返球が浮いた…':'あなたの返球が浮いた…'):H===0?(sv?'リターンに準備して':'次の球に準備して'):''}
   G.w=w;G.t=t;G.s=s;G.over=false;
-  if(w!==null){const a=addPoint(G.pts,w);G.pts=a.p;G.over=a.win;talk(w);if(G.dbl)G.pno++}
+  if(w!==null){const a=addPoint(G.pts,w);G.pts=a.p;G.over=a.win;talk(w);if(G.dbl)G.pno++;if(G.over&&!watching())record(w===0)}
   G.phase='show';draw();
 }
 function next(){
@@ -385,9 +396,10 @@ function timeUp(){
 }
 // 試合の途中は押し間違いに備えて2回押しで戻る
 let sure=0;
-const calm=()=>{clearTimeout(sure);sure=0;$('top').textContent='TOP画面に戻る';$('top').classList.remove('sure')};
+const ask=on=>{for(const [i,t] of [['top','TOP画面に戻る'],['back','← TOP画面へ戻る']]){$(i).textContent=on?'中止しますか？もう一度押すとTOPへ':t;$(i).classList.toggle('sure',on)}};
+const calm=()=>{clearTimeout(sure);sure=0;ask(false)};
 function goTop(){
-  if(G.phase!=='end'&&!sure){sure=setTimeout(calm,4000);$('top').textContent='中止しますか？もう一度押すとTOPへ';$('top').classList.add('sure');return}
+  if(G.phase!=='end'&&G.phase!=='lobby'&&!sure){sure=setTimeout(calm,4000);ask(true);return}
   calm();clearTimeout(timer);clearInterval(tick);
   if(O)leave();else{G={phase:'start',lv:G.lv,server:0,hitter:0,n:1,pts:[0,0],hist:[[[],[],[]],[[],[],[]]]};NAME=BOARD=['あなた','コンピュータ'];form.err='';home();draw()}
   scrollTo(0,0);
@@ -408,7 +420,7 @@ function draw(){
   if(!asking||!hot&&(G.n>1||G.serveNo>1||mp<0&&!last))$('flash').innerHTML='';
   else if(G.phase==='pick')$('flash').innerHTML=hot?band(pinch?'#e5281d':'#ffd21f',pinch?'#fff':'#1d2a2e',pinch?'ピンチ！':'チャンス！'):last?band('#17323a','#fff','1本勝負！','40-40'):band('#17323a','#e2f04a','マッチポイント！',BOARD[mp]);
   $('sign').innerHTML=last||mp>=0?`<rect x="6" y="32" width="${last?88:128}" height="22" rx="5" fill="#0c2026" stroke="${last?'#fff':'#e2f04a'}" stroke-width="1.500"/><text x="${last?50:70}" y="48" fill="${last?'#fff':'#e2f04a'}">${last?'1本勝負！':'マッチポイント！'}</text>`:'';
-  const T=$('top');T.hidden=setup||G.phase==='end'&&!G.dbl&&!O;if(T.hidden||G.phase==='end')calm();
+  const T=$('top');T.hidden=setup||G.phase==='end'&&!G.dbl&&!O;if(setup||G.phase==='end')calm();$('back').hidden=G.phase==='start';$('recs').hidden=G.phase!=='start'&&G.phase!=='end';
   $('room').hidden=!O;$('theirs').textContent=G.dbl&&!watching()&&G.phase!=='start'?'相手ペアの傾向':watching()&&G.phase!=='lobby'?NAME[G.hitter].replace(/&#(\d+);/g,(_,c)=>String.fromCharCode(c))+'の傾向':O?'相手の傾向':'コンピュータの傾向';$('leave').textContent=watching()?'観戦をやめる':'コートを出る';
   if(G.phase==='lobby')return O.dbl?dLobby(b):lobby(b);
   if(G.dbl&&G.phase!=='start')return dDraw(b);
@@ -766,7 +778,7 @@ function notice(){
   $('note').textContent=!nm?'':o.d.left&&o.d.left!==o.n.uid?`${nm}は退出しました`:o.d.game>o.game&&o.game>=0?`${nm}が再戦待ちです`:away?`${nm}の通信が途切れています`:'';
 }
 function lobby(b){
-  const url=`${location.origin}${location.pathname}?v=23#${shown(O.code)}`,msg=`テニス読み合いゲームで対戦しよう！\nコート番号：${shown(O.code)}\n${url}`;
+  const url=`${location.origin}${location.pathname}?v=24#${shown(O.code)}`,msg=`テニス読み合いゲームで対戦しよう！\nコート番号：${shown(O.code)}\n${url}`;
   $('say').className='';
   if(watching()){say('対戦する2人を待っています…','そろうと、自動で試合が映ります。');b.innerHTML=`<div class="num">${shown(O.code)}</div>`;notice();return trend()}
   say('友人を待っています…','この番号か、招待のリンクを送ってください。観戦する人も同じ番号で入れます。');
@@ -774,12 +786,69 @@ function lobby(b){
   $('copy').onclick=async e=>{try{await navigator.clipboard.writeText(msg);e.target.textContent='コピーしました'}catch{e.target.textContent=url}};
   notice();trend();
 }
+// ===== 戦績（Firebase） =====
+// 自分のスマホが、自分の1試合だけを記録する（コンピュータの分は数えない）。tennisLog/{試合} … 二重に数えないための控え ／ tennisStats/{名前} … 勝敗数
+// 種類：s=シングルス d=ダブルス（c つきは相手がコンピュータだけの試合）。後ろに w=勝ち l=負け
+const KINDS=['s','d','cs','cd'],TALLY=KINDS.flatMap(k=>[k+'w',k+'l']);
+const unsent=()=>store.get('tennisLog')||[];
+function record(win){
+  if(!FB)return;
+  const o=O,rival=o&&(!o.dbl||o.d.seats[(o.seat+1)%4]||o.d.seats[(o.seat+3)%4]),name=o?o.d.names[o.seat]:G.who?.[0];if(!name)return;
+  const id=o?`${o.code}-${o.game}-${o.seat}`:'c'+Date.now().toString(36)+Math.random().toString(36).slice(2,10),list=unsent();
+  if(!list.some(r=>r.id===id))store.set('tennisLog',[...list,{id,name,win,kind:(rival?'':'c')+(G.dbl?'d':'s')}].slice(-300));
+  flush().catch(e=>console.warn(e));
+}
+// たまっている結果を送る。送れなかった分はスマホに残し、次の機会に送る
+let sending=null;
+const flush=()=>sending??=(async()=>{
+  let bad=null;const tried=new Set();
+  try{
+    for(let r;r=unsent().find(x=>!tried.has(x.id));){
+      tried.add(r.id);
+      const n=await net(),log=n.F.doc(n.db,'tennisLog',r.id),st=n.F.doc(n.db,'tennisStats',r.name),key=r.kind+(r.win?'w':'l');
+      try{
+        await n.F.runTransaction(n.db,async t=>{
+          const done=await t.get(log),old=await t.get(st);if(done.exists())return;
+          const at=n.F.serverTimestamp(),d=old.exists()?old.data():Object.fromEntries(TALLY.map(k=>[k,0]));
+          t.set(log,{name:r.name,win:r.win,kind:r.kind,uid:n.uid,at});t.set(st,{...d,[key]:d[key]+1,last:r.id,at});
+        });
+      }catch(e){if(e.code!=='permission-denied')throw e;bad=e;continue}
+      store.set('tennisLog',unsent().filter(x=>x.id!==r.id));
+    }
+  }finally{sending=null}
+  if(bad)throw bad;
+})();
+let recMode=0,recData={};
+function recDraw(){
+  $('rectab').innerHTML=['すべて','シングルス','ダブルス'].map((x,i)=>`<button data-rm="${i}" aria-pressed="${i===recMode}">${x}</button>`).join('');
+  const mine=unsent(),ks=[KINDS,['s','cs'],['d','cd']][recMode];
+  const list=Object.keys(MEMBERS).map(m=>{
+    const sum=x=>ks.reduce((a,k)=>a+(recData[m]?.[k+x]||0),0)+mine.filter(r=>r.name===m&&ks.includes(r.kind)&&r.win===(x==='w')).length,w=sum('w'),l=sum('l');
+    return{m,w,l,n:w+l,p:w+l?w/(w+l):-1}}).sort((a,b)=>b.p-a.p||b.n-a.n);
+  $('rectbl').innerHTML=`<table><thead><tr><th>名前</th><th>試合</th><th>勝ち</th><th>負け</th><th>勝率</th></tr></thead><tbody>${list.map(r=>`<tr class="${r.n?'':'none'} ${r.m===form.name?'you':''}"><th scope="row">${r.m}</th><td>${r.n}</td><td>${r.w}</td><td>${r.l}</td><td>${r.n?(r.p*100).toFixed(1)+'%':'–'}</td></tr>`).join('')}</tbody></table>`;
+}
+async function recOpen(){
+  $('rec').showModal();recDraw();
+  if(!FB){$('recnote').textContent='戦績は、公開版で記録・表示されます。';return}
+  $('recnote').textContent='読み込んでいます…';
+  let bad=null;await flush().catch(e=>{bad=e});
+  try{
+    const n=await net(),ms=Object.keys(MEMBERS),got=await Promise.all(ms.map(m=>n.F.getDocFromServer(n.F.doc(n.db,'tennisStats',m))));
+    recData=Object.fromEntries(ms.map((m,i)=>[m,got[i].exists()?got[i].data():{}]));
+  }catch(e){bad=e}
+  if(bad)console.warn(bad);
+  const k=unsent().length;
+  $('recnote').textContent=!bad?'':(bad.code==='permission-denied'?'戦績の準備がまだできていません。Firebaseのルールの貼り替えが必要です。':'通信できませんでした。')+(k?`このスマホの${k}試合は、あとで自動で送ります。`:'');
+  recDraw();
+}
+$('recs').addEventListener('click',recOpen);$('recx').addEventListener('click',()=>$('rec').close());
+$('rec').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(b){recMode=+b.dataset.rm;recDraw();$('rectab').children[recMode].focus()}else if(e.target===$('rec'))$('rec').close()});
 // ===== ダブルスをみんなで（Firebase） =====
 // doubles/{番号} … 席0と2、1と3がペア ／ seen/{席} … どの球まで出したかの合図 ／ turns/…/moves/{席}
 // コンピュータが演じる人。おまかせ・重複は、ほかのメンバーから選ぶ
 function cast(n){
   const used=[form.name],out=form.cast.slice(0,n).map(x=>x&&!used.includes(x)?(used.push(x),x):'');
-  return out.map(x=>{if(x)return x;const c=Object.keys(MEMBERS).filter(m=>!used.includes(m)&&MEMBERS[m][0]);x=c[Math.floor(Math.random()*c.length)];used.push(x);return x});
+  return out.map(x=>{if(x)return x;const c=Object.keys(MEMBERS).filter(m=>!used.includes(m)&&!m.startsWith('ゲスト'));x=c[Math.floor(Math.random()*c.length)];used.push(x);return x});
 }
 const swap=(a,i,v)=>a.map((x,k)=>k===i?v:x);
 const dRef=(n,id)=>n.F.doc(n.db,'doubles',id),dSeen=(n,id,p)=>n.F.doc(n.db,'doubles',id,'seen',String(p));
@@ -935,7 +1004,7 @@ async function dSit(i){
 }
 const dAway=(o,p)=>o.d.seats[p]&&p!==(o.watch?-1:o.seat)&&(o.seen[p].turn.endsWith('x')||Date.now()-o.seen[p].at>80000);
 function dLobby(b){
-  const o=O,d=o.d,host=d.host===o.n.uid,url=`${location.origin}${location.pathname}?v=23#${shown(o.code)}`,msg=`テニス読み合いゲームでダブルスをしよう！\nコート番号：${shown(o.code)}\n${url}`,n=dHumans(o).length;
+  const o=O,d=o.d,host=d.host===o.n.uid,url=`${location.origin}${location.pathname}?v=24#${shown(o.code)}`,msg=`テニス読み合いゲームでダブルスをしよう！\nコート番号：${shown(o.code)}\n${url}`,n=dHumans(o).length;
   $('say').className='';say(n<4?`あと${4-n}人入れます`:'4人そろいました！',o.watch?'始まると、自動で試合が映ります。':n<4?'空いている席を押すと、席を移れます。':'');
   const seat=p=>{const me=d.seats[p]===o.n.uid,away=dAway(o,p);return`<button data-seat="${p}" class="${d.seats[p]?'on':''} ${me?'me':''}" ${o.watch||me||d.seats[p]&&!(host&&away)?'disabled':''}>${d.seats[p]?esc(d.names[p])+(away?'<br><small>通信切れ'+(host?'・押すと空席に':'')+'</small>':''):'空席'}</button>`};
   b.innerHTML=`<div class="num s">${shown(o.code)}</div><div class="seats"><div class="pair"><p>ペア1</p>${seat(0)}${seat(2)}</div><div class="pair"><p>ペア2</p>${seat(1)}${seat(3)}</div></div>`
@@ -970,7 +1039,7 @@ function dBye(o){
   if(o.d.status==='lobby')n.F.runTransaction(n.db,async t=>{const d=(await t.get(dRef(n,o.code))).data();if(d.seats[o.seat]===n.uid)t.update(dRef(n,o.code),{seats:swap(d.seats,o.seat,''),names:swap(d.names,o.seat,'')})}).catch(()=>{});
   else n.F.setDoc(dSeen(n,o.code,o.seat),{at:n.F.serverTimestamp(),turn:o.turn+'x'}).catch(()=>{});
 }
-$('leave').addEventListener('click',leave);$('top').addEventListener('click',goTop);
+$('leave').addEventListener('click',leave);$('top').addEventListener('click',goTop);$('back').addEventListener('click',goTop);
 $('body').addEventListener('input',e=>{const c=/^cast(\d)$/.exec(e.target.id);if(c)form.cast[c[1]]=e.target.value;if(e.target.id==='name')form.name=e.target.value;if(!O&&(c||e.target.id==='name'))preview();if(e.target.id==='code')form.code=e.target.value});
 $('body').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('input')&&!e.isComposing)($('join')||$('make'))?.click()});
 const rows=(a,m)=>SPD.map((x,i)=>`<tr><th>${x}</th>${[...a.map(o=>o[i]),...m[i]].map(v=>`<td>${v}%</td>`).join('')}</tr>`).join('');
@@ -1007,6 +1076,7 @@ $('body').addEventListener('click',e=>{
 const boot=d=>{if(d&&d.G)G=d.G;G.due=0;G.hitter??=G.server;home();if(G.phase==='fly')finish();else draw()};
 boot();
 if(FB){
+  if(unsent().length)flush().catch(e=>console.warn(e));
   const code=/^#(\d{4})$/.exec(location.hash)?.[1],old=store.get('tennisRoom');
   if(old&&Date.now()-old.at<108e5&&(!code||code===shown(old.code))){ // 3時間以内の対戦は、開き直すと続きから
     form.mode=1;form.busy='前のコートに戻っています…';draw();

@@ -333,5 +333,43 @@ service cloud.firestore {
           && request.resource.data.at == request.time;
       }
     }
+
+    // ============================================================
+    // テニス読み合いゲーム：戦績
+    //
+    // ・tennisLog は1試合1人分の控え。同じ試合を二重に数えない
+    // ・tennisStats は名前ごとの勝敗数。控えと同時に、1つだけ、1ずつしか増やせない
+    // ============================================================
+    match /tennisLog/{id} {
+      allow get: if request.auth != null;
+      allow create: if request.auth != null && id.matches('^[0-9a-z-]{8,40}$')
+        && request.resource.data.keys().hasOnly(['name', 'win', 'kind', 'uid', 'at'])
+        && request.resource.data.uid == request.auth.uid && request.resource.data.at == request.time
+        && request.resource.data.win is bool && request.resource.data.kind in ['s', 'd', 'cs', 'cd']
+        && request.resource.data.name is string && request.resource.data.name.size() >= 1 && request.resource.data.name.size() <= 8
+        && getAfter(/databases/$(database)/documents/tennisStats/$(request.resource.data.name)).data.last == id;
+    }
+    match /tennisStats/{member} {
+      function logOf(id) { return getAfter(/databases/$(database)/documents/tennisLog/$(id)).data; }
+      function keyOf(log) { return log.kind + (log.win ? 'w' : 'l'); }
+      function fresh(a) {
+        return a.at == request.time
+          && !exists(/databases/$(database)/documents/tennisLog/$(a.last))
+          && logOf(a.last).name == member && logOf(a.last).uid == request.auth.uid;
+      }
+      function first(a, key) {
+        return a.keys().hasOnly(['sw', 'sl', 'dw', 'dl', 'csw', 'csl', 'cdw', 'cdl', 'last', 'at'])
+          && a[key] == 1 && a.sw + a.sl + a.dw + a.dl + a.csw + a.csl + a.cdw + a.cdl == 1
+          && a.sw >= 0 && a.sl >= 0 && a.dw >= 0 && a.dl >= 0 && a.csw >= 0 && a.csl >= 0 && a.cdw >= 0 && a.cdl >= 0;
+      }
+      function plusOne(b, a, key) {
+        return a.diff(b).affectedKeys().hasOnly([key, 'last', 'at']) && a[key] == b[key] + 1;
+      }
+      allow read: if request.auth != null;
+      allow create: if request.auth != null && fresh(request.resource.data)
+        && first(request.resource.data, keyOf(logOf(request.resource.data.last)));
+      allow update: if request.auth != null && fresh(request.resource.data)
+        && plusOne(resource.data, request.resource.data, keyOf(logOf(request.resource.data.last)));
+    }
   }
 }
