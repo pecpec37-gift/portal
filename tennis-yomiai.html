@@ -36,6 +36,8 @@ main{max-width:1160px;margin:auto}
 #court{display:block;width:100%;max-height:44vh}@media(max-width:859px){.setup #court{max-height:25vh}}
 .p{transition:transform .5s ease-out}
 .pop{animation:pop .28s ease-out both;transform-box:fill-box;transform-origin:50% 100%}@keyframes pop{from{transform:scale(.3);opacity:0}70%{transform:scale(1.12);opacity:1}}
+/* 落ち込み・ムチのまね（動きを減らす設定では、打った姿だけを見せる） */
+.sob{animation:sob .8s ease-in-out infinite alternate}@keyframes sob{to{transform:translateY(1.6px)}}.wa{opacity:0;animation:wa .95s steps(1) 3}.wb{animation:wb .95s steps(1) 3}@keyframes wa{0%{opacity:1}45%,to{opacity:0}}@keyframes wb{0%{opacity:0}45%,to{opacity:1}}
 #talk text{font-weight:800;font-size:16px;text-anchor:middle;fill:#1d2a2e}
 @media(min-width:860px){main{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:center}#court{max-height:78vh}}
 </style>
@@ -153,7 +155,7 @@ table{width:100%;border-collapse:collapse;font-size:14px;margin:4px 0 12px}td,th
 <li>数えるのは、本人がスマホで遊んだ結果だけです。コンピュータが身代わりで出たメンバーは数えません。</li>
 <li>コンピュータとの対戦も、自分の結果は数えます。途中でやめた試合と観戦は数えません。</li></ul></details>
 <details><summary>確率表</summary><table id="tbl"></table></details>
-</div><p style="text-align:center;font-size:13px;padding:0 16px 20px">2026年12月31日版（25）</p></section>
+</div><p style="text-align:center;font-size:13px;padding:0 16px 20px">2026年12月31日版（26）</p></section>
 <script>
 /*LOGIC*/
 // 場面 0=サーブ 1=ラリー 2=チャンスボール
@@ -277,9 +279,53 @@ const man=([sex,hat,hc,top,bot,shoe,sun],back,build='普通',ex={})=>{
 <path stroke="#17323a" stroke-width="8" stroke-linecap="round" d="M-12-.5h4M9-.5h4"/><path stroke="${HUE[shoe]}" stroke-width="6.400" stroke-linecap="round" d="M-12-.5h4M9-.5h4"/>
 ${w?`<path fill="${HUE[bot]}" ${edge} d="M-9.500-29H9.500L15-14Q0-11-15-14z"/><path ${bot==='黒'?'stroke="#fff" stroke-opacity=".4" stroke-width="1"':edge} fill="none" d="M-4-27-6-13.500M4-27 6-13.500"/>`:`<path fill="${HUE[bot]}" ${edge} d="M-11-28H11L12-13H2L0-20-2-13H-12z"/>`}
 <path fill="${HUE[top]}" ${edge} d="${fat?'M-10-52Q0-57 10-52Q15.500-37 12-26H-12Q-15.500-37-10-52z':w?'M-10-52Q0-56 10-52L8.500-39 10.500-26H-10.500L-8.500-39z':'M-11-52Q0-57 11-52L12-26H-12z'}"/><path ${dim} d="${fat?'M4-54.500 10-52Q15.500-37 12-26H5Q8-40 4-54.500z':w?'M4-54 10-52 8.500-39 10.500-26H5z':'M4-54.500 11-52 12-26H5z'}"/>
-<path stroke="${arm}" stroke-width="${w?4.4:5}" stroke-linecap="round" fill="none" d="M-11-47-18-36-12-30M11-47 20-40 26-47"/>${ex.腕?`<path stroke="${skin}" stroke-width="5" stroke-linecap="round" d="M-12.500-30.500l.5.5M25.500-46.500l.5-.5"/>`:''}<path stroke="${HUE[top]}" stroke-width="7" stroke-linecap="round" d="M-10.500-49l-3 4.500M10.500-49l3.500 3.500"/>${top===bot?`<path stroke="${top==='白'?'#17323a':'#fff'}" stroke-opacity=".45" stroke-width="1.200" d="M-10.500-27H10.500"/>`:''}</g>
-<g transform="translate(${(k-1)*26} 0)"><path stroke="#17323a" stroke-width="3" stroke-linecap="round" d="M26-47 31-56"/><ellipse cx="36" cy="-66" rx="8" ry="11" transform="rotate(28 36 -66)" fill="#fff" fill-opacity=".35" stroke="#17323a" stroke-width="2.600"/></g>
+<path stroke="${arm}" stroke-width="${w?4.4:5}" stroke-linecap="round" fill="none" d="M-11-47-18-36-12-30${ex.振?'':'M11-47 20-40 26-47'}"/>${ex.腕?`<path stroke="${skin}" stroke-width="5" stroke-linecap="round" d="M-12.500-30.500l.5.5${ex.振?'':'M25.500-46.500l.5-.5'}"/>`:''}<path stroke="${HUE[top]}" stroke-width="7" stroke-linecap="round" d="M-10.500-49l-3 4.500M10.500-49l3.500 3.500"/>${top===bot?`<path stroke="${top==='白'?'#17323a':'#fff'}" stroke-opacity=".45" stroke-width="1.200" d="M-10.500-27H10.500"/>`:''}</g>
+<g ${ex.振?'display="none"':''} transform="translate(${(k-1)*26} 0)"><path stroke="#17323a" stroke-width="3" stroke-linecap="round" d="M26-47 31-56"/><ellipse cx="36" cy="-66" rx="8" ry="11" transform="rotate(28 36 -66)" fill="#fff" fill-opacity=".35" stroke="#17323a" stroke-width="2.600"/></g>
 ${w&&!back?bob?`<path fill="${hair}" d="M-10-66q-3 6-1.500 11.500 3 1.500 5.500-.5v-11zM10-66q3 6 1.500 11.500-3 1.500-5.500-.5v-11z"/>`:`<path fill="${hair}" d="M-10-64q-3 9-2 14 4 1 6-1v-12zM10-64q3 9 2 14-4 1-6-1v-12z"/>`:''}<circle cy="-63" r="9" fill="${skin}"/>${head}${cap}${w&&back?bob?`<path fill="${hair}" d="M-10-64.500H10q2.500 5 1 9.500-3.500 2.500-11 2.500t-11-2.500q-1.500-4.500 1-9.500z"/><path stroke="#a9822a" stroke-opacity=".6" stroke-width="1" fill="none" d="M-4-63-4.500-54M4-63 4.500-54"/>`:`<path fill="${hair}" d="M-3-62q-3 9 0 17 3-1 3-4 0 3 3 4 3-8 0-17z"/>`:''}${back&&sun&&!bob?`<path stroke="${HUE[sun]}" stroke-width="2" stroke-linecap="round" d="M-10-61.500h3.500M6.500-61.500H10"/>`:''}`};
+// ===== たまに出る演出：シャアがミスを続けると四つん這いで落ち込む。Yoko がペアなら、ムチを打つまねをして笑わせる =====
+// 1日1回まで（コートで対戦中は、同じコートで1回まで。全員の画面で同じ時に出る）。URL に ?gag を付けると、シャアのミスのたびに毎回出る
+const GAG=new URLSearchParams(location.search).has('gag'),GAG_MS=3600;
+const down=([,,hc,top,bot,shoe],build)=>{
+  const t=build==='太い'?20:16,o='stroke-linecap="round" stroke-linejoin="round" fill="none"',e='#17323a';
+  return`<ellipse cy="2" rx="38" ry="5" fill="#0f2a18" opacity=".4"/><g transform="translate(-30 -1) rotate(-8)"><path stroke="${e}" stroke-width="3" stroke-linecap="round" d="M-6 0h-9"/><ellipse cx="-25" rx="11" ry="4" fill="#fff" fill-opacity=".35" stroke="${e}" stroke-width="2.400"/></g>
+<path ${o} stroke="#f0b98f" stroke-width="6.500" d="M-10-17-7-4-23-3"/><path ${o} stroke="${e}" stroke-width="8" d="M-27-5v3"/><path ${o} stroke="${HUE[shoe]}" stroke-width="6.400" d="M-27-5v3"/>
+<g class="sob"><path ${o} stroke="${e}" stroke-opacity=".45" stroke-width="${t+2}" d="M-9-23Q3-30 13-25"/><path ${o} stroke="${HUE[top]}" stroke-width="${t}" d="M-8-23Q3-30 13-25"/>
+<path ${o} stroke="#f0b98f" stroke-width="5" d="M14-22 17-3"/><path ${o} stroke="${HUE[top]}" stroke-width="8" d="M14-23l1 6"/></g>
+<path ${o} stroke="${HUE[bot]}" stroke-width="12" d="M-10-21-8.500-13"/><path ${o} stroke="#fff" stroke-opacity=".4" stroke-width="1.200" d="M-3-30Q-1-22-3-14"/>
+<g class="sob"><g transform="translate(26 -16) rotate(105)"><circle r="9" fill="#f0b98f"/><path fill="#2b1a12" d="M-9 1a9 9 0 0 1 9-10v5q-5 1-5 6z"/><path fill="${HUE[hc]}" stroke="${e}" stroke-opacity=".5" d="M-10-2a10 10.500 0 0 1 20 0zM8-4q9 0 10 3-5 2-10 1z"/></g></g>
+<path stroke="#a9c8ff" stroke-width="1.800" stroke-linecap="round" d="M20-42v8M26-44v9M32-42v8"/>`};
+const whip=(wear,build,ex)=>{
+  const arm=ex?.腕?HUE[ex.腕]:'#f0b98f',a=(d,x,y)=>`<path stroke="${arm}" stroke-width="4.400" stroke-linecap="round" fill="none" d="${d}"/><circle cx="${x}" cy="${y}" r="2.500" fill="#f0b98f"/>`,line=d=>`<path stroke="#17323a" stroke-width="3.600" stroke-linecap="round" fill="none" d="${d}"/><path stroke="#ffe9b8" stroke-width="1.800" stroke-linecap="round" fill="none" d="${d}"/>`;
+  return man(wear,false,build,{...ex,振:true})+`<g class="wa">${a('M11-47 17-58 13-69',13,-69)}${line('M13-69Q2-88-14-80T-34-66')}</g><g class="wb">${a('M11-47 20-46 28-50',28,-50)}${line('M28-50Q42-72 54-60T72-56')}<path fill="#ffd21f" stroke="#17323a" stroke-width="1" d="M74-68l2 7 7-3-4 6 7 3-7 2 3 7-6-4-3 7-2-7-7 2 5-5-6-4 7-1z"/></g>`};
+const spotOf=p=>{const k=G.dbl?['b0','n0','b1','n1'].find(k=>(k[0]==='b'?G.back:G.net)[+k[1]]===p):p?'b1':'b0',id={b0:'near',n0:'near2',b1:'far',n1:'far2'}[k];
+  return{k,id,z:{near:1.12,near2:.98,far:.72,far2:.8}[id],...(G.dbl?spot[k]:{x:at[p],y:p?76+up[1]*20:270-up[0]*42})}};
+function slump(w){
+  const L=G.last,H=G.hitter,R=1-H,s=(G.dbl?[0,1,2,3]:[0,1]).find(p=>nameOf(p)==='シャア');if(s===undefined)return;
+  if(s%2===w){G.slump=0;return}
+  const bad=L.r==='out'?(G.dbl?dHitter():H):L.r==='miss'?(G.dbl?(L.wrong?G.net:G.back)[R]:R):-1;
+  if(bad!==s)return;
+  G.slump=(G.slump||0)+1;if(quiet||G.slump<2&&!GAG)return;
+  const pair=G.dbl&&nameOf((s+2)%4)==='Yoko',d=new Date(),key=(pair?'pair':'solo')+(O?'Court':''),tag=O?O.code:`${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`,seen=store.get('tennisGag')||{};
+  if(!GAG&&seen[key]===tag)return;
+  store.set('tennisGag',{...seen,[key]:tag});
+  const g=G,live=()=>G===g&&G.phase==='show'&&G.last===L;
+  G.gag=L; // 見終わるまで「次へ」を待ってもらう
+  setTimeout(()=>{if(live())act(s,pair)},700);
+  setTimeout(()=>{if(G.gag===L)G.gag=null;if(live()&&$('next'))$('next').disabled=false},GAG_MS);
+}
+function act(s,pair){
+  const a=spotOf(s),dir=a.x<200?1:-1,flip=x=>`<g transform="scale(${x} 1)">`,t=(x,y,z,c,txt,cls='pop')=>`<g class="${cls}"><text x="${x}" y="${y}" style="font-size:${z}px;fill:${c};stroke:#17323a;stroke-width:4px;paint-order:stroke;stroke-linejoin:round">${txt}</text></g>`;
+  $(a.id).innerHTML=flip(-dir)+down(WEAR['シャア'],BODY['シャア'])+'</g>';
+  let h=t(Math.min(350,Math.max(50,a.x-dir*30*a.z)),a.y-52*a.z,a.z>.9?18:15,'#a9c8ff','ガーン…');
+  if(pair){
+    const y=spotOf((s+2)%4),x=a.x+dir*(a.z>.9?80:62);
+    spot[y.k]={x,y:a.y};put(y.id,x,a.y,a.z);dYou();
+    $(y.id).innerHTML=flip(-dir)+whip(WEAR.Yoko,BODY.Yoko,EXTRA.Yoko)+'</g>';
+    h=t(Math.min(345,Math.max(55,a.x-dir*2)),Math.max(22,a.y-84*a.z),a.z>.9?24:18,'#ffd21f','ピシッ！','wb')+[50,125,200,275,350].filter(v=>['b1','n1'].every(k=>spot[k].y>100||Math.abs(v-spot[k].x)>58)).filter((v,i,l)=>!i||i===l.length-1).map(v=>t(v,32,20,'#ffe04a','ワハハ！')).join('');
+    if(!still)$('crowd').animate([{transform:'none'},{transform:'translateY(-5px)'},{transform:'none'}],{duration:320,iterations:9});
+  }
+  $('talk').innerHTML=h;
+}
 // 設定・待機の画面では正面、試合中は手前の人が後ろ向き
 const setting=()=>G.phase==='start'||G.phase==='lobby';
 const dress=(id,p,pre=setting())=>{
@@ -367,7 +413,7 @@ function finish(){
   else if(L.r==='poach'){t=G.net[R]===0&&!watching()?'ポーチ成功！':`${P(G.net[R])}のポーチ！`;s=watching()?`${NAME[R]}のチャンスボールです。`:R?'相手のチャンスボールです。':'こちらのチャンスボールです！';G.poach[R]++}
   else{t=playText();s=watching()?`${NAME[R]}${L.float?'の返球が浮いた！':'が返球！'}`:L.float?(H===0?'相手の返球が浮いた！':G.dbl?'こちらの返球が浮いた…':'あなたの返球が浮いた…'):H===0?(sv?'リターンに準備して':'次の球に準備して'):''}
   G.w=w;G.t=t;G.s=s;G.over=false;
-  if(w!==null){const a=addPoint(G.pts,w);G.pts=a.p;G.over=a.win;talk(w);if(G.dbl)G.pno++;if(G.over&&!watching())record(w===0)}
+  if(w!==null){const a=addPoint(G.pts,w);G.pts=a.p;G.over=a.win;talk(w);slump(w);if(G.dbl)G.pno++;if(G.over&&!watching())record(w===0)}
   G.phase='show';draw();
 }
 function next(){
@@ -465,7 +511,7 @@ function draw(){
     const L=G.last,done=G.phase==='show',nm=x=>[br(type[x[0]]),isDrop(x)?'ドロップ<small>遅い</small>':SPD[x[1]],dir[x[2]]];
     say(done?G.t:playText());$('say').className=G.chance?'hot':'';
     const cards=(l,x)=>`<div class="cmp ${done?'':'flip'}"><span class="${watching()?'who':l.startsWith('あなた')?'you':''}">${l}</span>${nm(x).map((v,i)=>`<div class="${L.shot[i]===L.read[i]?'hit':''}">${v}</div>`).join('')}</div>`;
-    b.innerHTML=cards(watching()?tag(G.hitter,'意思'):`${me?'あなた':'相手　'}の意思`,L.shot)+cards(watching()?tag(1-G.hitter,'読み'):`${me?'相手　':'あなた'}の読み`,L.read)+`<div class="cmp"><span>一致${L.k}個</span>${[0,1,2].map(i=>`<em>${L.shot[i]===L.read[i]?'○':'×'}</em>`).join('')}</div><p id="res" aria-live="polite" class="${done&&G.w===null&&(L.float||L.r==='poach')?((L.r==='poach'?1-G.hitter:G.hitter)&&!watching()?'bad':'good'):''}">${done?(G.w!==null?`${NAME[G.w]}のポイント。`:'')+G.s:G.late?'時間切れ！':''}</p>`+(watching()?'':`<button class="go" id="next" ${done?'':'disabled'}>${!done?'…':G.over?'結果を見る':G.w!==null?'次のポイントへ':'次へ'}</button>`);
+    b.innerHTML=cards(watching()?tag(G.hitter,'意思'):`${me?'あなた':'相手　'}の意思`,L.shot)+cards(watching()?tag(1-G.hitter,'読み'):`${me?'相手　':'あなた'}の読み`,L.read)+`<div class="cmp"><span>一致${L.k}個</span>${[0,1,2].map(i=>`<em>${L.shot[i]===L.read[i]?'○':'×'}</em>`).join('')}</div><p id="res" aria-live="polite" class="${done&&G.w===null&&(L.float||L.r==='poach')?((L.r==='poach'?1-G.hitter:G.hitter)&&!watching()?'bad':'good'):''}">${done?(G.w!==null?`${NAME[G.w]}のポイント。`:'')+G.s:G.late?'時間切れ！':''}</p>`+(watching()?'':`<button class="go" id="next" ${done&&!G.gag?'':'disabled'}>${!done?'…':G.over?'結果を見る':G.w!==null?'次のポイントへ':'次へ'}</button>`);
     if(done&&!watching())$('next').focus({preventScroll:true});
   }
   trend();
@@ -584,7 +630,7 @@ function dDraw(b){
     b.innerHTML=cards(dHitter(),'意思',L.shot)+cards(G.back[us?1:0],'読み',L.read)+`<div class="cmp"><span>一致${L.k}個</span>${[0,1,2].map(i=>`<em>${L.shot[i]===L.read[i]?'○':'×'}</em>`).join('')}</div>`
       +(c===1?`<p class="mv">${P(G.net[us?1:0])}（前衛）：<b>${MOVE[L.mv]}</b></p>`:G.sync?`<p class="mv" ${hid}><b>${[...G.sync].map(t=>watching()?NAME[t]:+t?'相手':'あなたのペア').join('と')}、息ぴったり！</b></p>`:'')
       +(c===1&&G.sync?`<p class="mv" ${hid}><b>${watching()?NAME[G.sync]:+G.sync?'相手':'あなたのペア'}、息ぴったり！</b></p>`:'')
-      +`<p id="res" aria-live="polite" class="${done&&G.w===null&&(L.float||L.r==='poach')?((L.r==='poach'?1-G.hitter:G.hitter)&&!watching()?'bad':'good'):''}">${done?(G.w!==null?`${NAME[G.w]}のポイント。`:'')+G.s:G.late?'時間切れ！':''}</p>`+(watching()?'':`<button class="go" id="next" ${done?'':'disabled'}>${!done?'…':G.over?'結果を見る':G.w!==null?'次のポイントへ':'次へ'}</button>`);
+      +`<p id="res" aria-live="polite" class="${done&&G.w===null&&(L.float||L.r==='poach')?((L.r==='poach'?1-G.hitter:G.hitter)&&!watching()?'bad':'good'):''}">${done?(G.w!==null?`${NAME[G.w]}のポイント。`:'')+G.s:G.late?'時間切れ！':''}</p>`+(watching()?'':`<button class="go" id="next" ${done&&!G.gag?'':'disabled'}>${!done?'…':G.over?'結果を見る':G.w!==null?'次のポイントへ':'次へ'}</button>`);
     if(done&&!watching())$('next').focus({preventScroll:true});
   }
   trend();
@@ -782,7 +828,7 @@ function notice(){
   $('note').textContent=!nm?'':o.d.left&&o.d.left!==o.n.uid?`${nm}は退出しました`:o.d.game>o.game&&o.game>=0?`${nm}が再戦待ちです`:away?`${nm}の通信が途切れています`:'';
 }
 function lobby(b){
-  const url=`${location.origin}${location.pathname}?v=25#${shown(O.code)}`,msg=`テニス読み合いゲームで対戦しよう！\nコート番号：${shown(O.code)}\n${url}`;
+  const url=`${location.origin}${location.pathname}?v=26#${shown(O.code)}`,msg=`テニス読み合いゲームで対戦しよう！\nコート番号：${shown(O.code)}\n${url}`;
   $('say').className='';
   if(watching()){say('対戦する2人を待っています…','そろうと、自動で試合が映ります。');b.innerHTML=`<div class="num">${shown(O.code)}</div>`;notice();return trend()}
   say('友人を待っています…','この番号か、招待のリンクを送ってください。観戦する人も同じ番号で入れます。');
@@ -1008,7 +1054,7 @@ async function dSit(i){
 }
 const dAway=(o,p)=>o.d.seats[p]&&p!==(o.watch?-1:o.seat)&&(o.seen[p].turn.endsWith('x')||Date.now()-o.seen[p].at>80000);
 function dLobby(b){
-  const o=O,d=o.d,host=d.host===o.n.uid,url=`${location.origin}${location.pathname}?v=25#${shown(o.code)}`,msg=`テニス読み合いゲームでダブルスをしよう！\nコート番号：${shown(o.code)}\n${url}`,n=dHumans(o).length;
+  const o=O,d=o.d,host=d.host===o.n.uid,url=`${location.origin}${location.pathname}?v=26#${shown(o.code)}`,msg=`テニス読み合いゲームでダブルスをしよう！\nコート番号：${shown(o.code)}\n${url}`,n=dHumans(o).length;
   $('say').className='';say(n<4?`あと${4-n}人入れます`:'4人そろいました！',o.watch?'始まると、自動で試合が映ります。':n<4?'空いている席を押すと、席を移れます。':'');
   const seat=p=>{const me=d.seats[p]===o.n.uid,away=dAway(o,p);return`<button data-seat="${p}" class="${d.seats[p]?'on':''} ${me?'me':''}" ${o.watch||me||d.seats[p]&&!(host&&away)?'disabled':''}>${d.seats[p]?esc(d.names[p])+(away?'<br><small>通信切れ'+(host?'・押すと空席に':'')+'</small>':''):'空席'}</button>`};
   b.innerHTML=`<div class="num s">${shown(o.code)}</div><div class="seats"><div class="pair"><p>ペア1</p>${seat(0)}${seat(2)}</div><div class="pair"><p>ペア2</p>${seat(1)}${seat(3)}</div></div>`
