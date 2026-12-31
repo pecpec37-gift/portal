@@ -74,6 +74,7 @@ body,.ground{transition:background-color .3s,fill .3s}.ground{fill:var(--court)}
 .chance .halo{stroke:#ffd21f;stroke-width:7;animation:halo .5s ease-in-out 6 alternate}.pinch .halo{stroke:#ff3b2f;stroke-width:7;animation:halo .5s ease-in-out 6 alternate}@keyframes halo{to{stroke-opacity:.25}}
 .chance #say b,.pinch #say b{padding:7px 12px;border-radius:12px;text-align:center;font-size:20px;animation:pill .5s ease-out 2}@keyframes pill{40%{transform:scale(1.04)}}
 #sign text{font-weight:800;font-size:14.500px;text-anchor:middle}
+.fa #say b,.rm #say b,.ace #say b{border:2px solid #fff;border-radius:12px;padding:5px 12px;text-align:center;color:var(--ink);animation:pill .5s ease-out 2}.fa #say b{background:#ffc48a}.rm #say b{background:#8fd6f5}.ace #say b{background:#e2f04a}
 .df #say b{background:#ff8a2a;color:var(--ink);border:2px solid #fff;border-radius:12px;padding:7px 12px;text-align:center;font-size:24px;animation:shake .45s ease-in-out 2}@keyframes shake{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
 body.chance #say b{background:#ffd21f;color:var(--ink)}body.pinch #say b{background:#e5281d;color:#fff;border:2px solid #fff}
 .chance #say span,.pinch #say span{display:block;margin-top:4px}
@@ -143,7 +144,7 @@ table{width:100%;border-collapse:collapse;font-size:14px;margin:4px 0 12px}td,th
 <li>チャンスボールは前衛が打ちます。</li>
 <li>次のゲームでは、相手・味方・相手・あなたの順にサーブが回ります。</li></ul></details>
 <details><summary>確率表</summary><table id="tbl"></table></details>
-</div><p style="text-align:center;font-size:13px;padding:0 16px 20px">2026年12月31日版（22）</p></section>
+</div><p style="text-align:center;font-size:13px;padding:0 16px 20px">2026年12月31日版（23）</p></section>
 <script>
 /*LOGIC*/
 // 場面 0=サーブ 1=ラリー 2=チャンスボール
@@ -335,6 +336,8 @@ function play(mine,theirs,rnd,mv=0,adj=0){
 // ドロップショット＝ラリーの「スライス・遅い」（ロブを除く）
 const isDrop=x=>ctx()===1&&x[0]===2&&x[1]===2&&x[2]!==1;
 const watching=()=>!!O?.watch;
+// 勝った人の呼び方（人の名前には「さん」、「あなた」はそのまま）
+const winner=()=>{const n=NAME[G.w];return /^(あなた|COM組)/.test(n)?n:n.endsWith('組')&&G.dbl?n.slice(0,-1)+'さん組':n+'さん'};
 const playText=()=>G.dbl?dPlayText():watching()?`${NAME[G.hitter]}が${G.chance?TYPE[2][G.last.shot[0]]+'を打った':isDrop(G.last.shot)?'ドロップショットを打った':G.n===1?'サーブを打った':['クロスに打った','ロブを上げた','ストレートに打った'][G.last.shot[2]]}！`:G.chance?(G.hitter?`相手が${TYPE[2][G.last.shot[0]]}！`:`${TYPE[2][G.last.shot[0]]}を打った！`):G.last&&isDrop(G.last.shot)?(G.hitter?'相手がドロップショット！':'ドロップショットを打った！'):G.n===1?(G.hitter?'相手がサーブを打った！':'サーブを打った！'):G.hitter?'相手から返球！':['クロスに打った！','ロブを上げた！','ストレートに打った！'][G.last.shot[2]];
 // あなたが打つ番の見出し（直前の一致数で変わる：0個=遅いだけ 1個=普通・遅い 2個=全部）
 const turnText=()=>watching()?NAME[G.hitter]+(G.chance?'のチャンスボール！':G.n===1?(G.serveNo===1?'のサーブ':'のセカンドサーブ'):['が余裕で追いついた！','が追いついた！','がなんとか追いついた！'][G.fast]):G.chance?'チャンスボール！どう打つ？':G.n===1?(G.serveNo===1?'あなたのサーブ。どう打つ？':'セカンドサーブ。どう打つ？'):['余裕で追いついた！どう打つ？','追いついた！どう打つ？','なんとか追いついた！どう打つ？'][G.fast];
@@ -400,7 +403,7 @@ function draw(){
   cl.toggle('chance',hot&&!pinch);cl.toggle('pinch',pinch);
   // あと1本で決まる場面：マッチポイント、40-40なら1本勝負
   const play=!setup&&G.phase!=='end'&&!G.over,[p0,p1]=G.pts,last=play&&p0===3&&p1===3,mp=play&&!last?(p0===3?0:p1===3?1:-1):-1,asking=G.phase==='pick'||G.phase==='wait';
-  cl.toggle('df',G.phase==='show'&&G.t==='ダブルフォルト！');
+  for(const [c,t] of [['df','ダブルフォルト！'],['fa','フォルト！'],['rm','リターンミス！'],['ace','サービスエース！']])cl.toggle(c,G.phase==='show'&&G.t===t);
   const band=(bg,ink,t,sub='')=>`<g class="ribbon"><path d="M-10 ${sub?104:118}H410V178H-10z" fill="${bg}"/><path d="M-10 ${sub?108:122}H410M-10 174H410" stroke="#fff" stroke-width="2.500"/>${sub?`<text x="200" y="127" fill="${ink}" style="font-size:17px;letter-spacing:0">${sub}</text>`:''}<text x="200" y="165" fill="${ink}" style="font-size:${t.length>6?38:46}px">${t}</text></g>`;
   if(!asking||!hot&&(G.n>1||G.serveNo>1||mp<0&&!last))$('flash').innerHTML='';
   else if(G.phase==='pick')$('flash').innerHTML=hot?band(pinch?'#e5281d':'#ffd21f',pinch?'#fff':'#1d2a2e',pinch?'ピンチ！':'チャンス！'):last?band('#17323a','#fff','1本勝負！','40-40'):band('#17323a','#e2f04a','マッチポイント！',BOARD[mp]);
@@ -414,8 +417,8 @@ function draw(){
     const o=(id,v,l)=>l.map((x,i)=>`<button id="${id}${i}" data-${id}="${i}" aria-pressed="${v===i}" ${x[2]?'disabled':''}>${x[0]}<small>${x[1]}</small></button>`).join('');
     if(G.phase==='end'){
       const avg=p=>G.reads[p][1]?(G.reads[p][0]/G.reads[p][1]).toFixed(1):'–',a=avg(0);
-      say(`ゲーム！ ${NAME[G.w]}の勝ち`,`全${G.shots}球。あなたの読みは平均${a}個一致、サービスエースは${G.ace[0]}本でした。`);
-      if(watching()){say(`ゲーム！ ${NAME[G.w]}の勝ち`,`全${G.shots}球。`);b.innerHTML=[0,1].map(p=>`<p>${NAME[p]}：平均${avg(p)}個一致、エース${G.ace[p]}本</p>`).join('')+`<p class="or">次のゲームも自動で映ります。</p>`;notice();return trend()}
+      say(`ゲーム！ ${winner()}の勝ち`,`全${G.shots}球。あなたの読みは平均${a}個一致、サービスエースは${G.ace[0]}本でした。`);
+      if(watching()){say(`ゲーム！ ${winner()}の勝ち`,`全${G.shots}球。`);b.innerHTML=[0,1].map(p=>`<p>${NAME[p]}：平均${avg(p)}個一致、エース${G.ace[p]}本</p>`).join('')+`<p class="or">次のゲームも自動で映ります。</p>`;notice();return trend()}
       if(O){b.innerHTML=`<button class="go" id="again">もう一度対戦する</button>`;notice();return trend()}
     }else say('1ゲーム勝負',form.mode===1?'':'4ポイント先取、40-40になると1本勝負です。');
     const role=l=>`<p>最初の役</p><div class="opt">${o('sv',G.server,[['サーバ','あなたがサーブ'],['レシーバ','あなたがリターン']])}</div>`;
@@ -536,7 +539,7 @@ function dDraw(b){
   const wait=G.phase==='wait';
   if(G.phase==='end'){
     if(!G.done){G.done=true;G.games[G.w]++}
-    $('say').className='';if(O)return dEnd(b);say(`ゲーム！ ${NAME[G.w]}の勝ち`,`ゲームカウント ${G.games[0]}-${G.games[1]}`);
+    $('say').className='';if(O)return dEnd(b);say(`ゲーム！ ${winner()}の勝ち`,`ゲームカウント ${G.games[0]}-${G.games[1]}`);
     const n=(G.srv+1)%4;
     b.innerHTML=`<p>全${G.shots}球。ポーチ成功：あなたのペア${G.poach[0]}回、${NAME[1]}${G.poach[1]}回</p><button class="go" id="dnext">次のゲームへ（${P(n)}のサーブ）</button>`;
     return trend();
@@ -763,7 +766,7 @@ function notice(){
   $('note').textContent=!nm?'':o.d.left&&o.d.left!==o.n.uid?`${nm}は退出しました`:o.d.game>o.game&&o.game>=0?`${nm}が再戦待ちです`:away?`${nm}の通信が途切れています`:'';
 }
 function lobby(b){
-  const url=`${location.origin}${location.pathname}?v=22#${shown(O.code)}`,msg=`テニス読み合いゲームで対戦しよう！\nコート番号：${shown(O.code)}\n${url}`;
+  const url=`${location.origin}${location.pathname}?v=23#${shown(O.code)}`,msg=`テニス読み合いゲームで対戦しよう！\nコート番号：${shown(O.code)}\n${url}`;
   $('say').className='';
   if(watching()){say('対戦する2人を待っています…','そろうと、自動で試合が映ります。');b.innerHTML=`<div class="num">${shown(O.code)}</div>`;notice();return trend()}
   say('友人を待っています…','この番号か、招待のリンクを送ってください。観戦する人も同じ番号で入れます。');
@@ -932,7 +935,7 @@ async function dSit(i){
 }
 const dAway=(o,p)=>o.d.seats[p]&&p!==(o.watch?-1:o.seat)&&(o.seen[p].turn.endsWith('x')||Date.now()-o.seen[p].at>80000);
 function dLobby(b){
-  const o=O,d=o.d,host=d.host===o.n.uid,url=`${location.origin}${location.pathname}?v=22#${shown(o.code)}`,msg=`テニス読み合いゲームでダブルスをしよう！\nコート番号：${shown(o.code)}\n${url}`,n=dHumans(o).length;
+  const o=O,d=o.d,host=d.host===o.n.uid,url=`${location.origin}${location.pathname}?v=23#${shown(o.code)}`,msg=`テニス読み合いゲームでダブルスをしよう！\nコート番号：${shown(o.code)}\n${url}`,n=dHumans(o).length;
   $('say').className='';say(n<4?`あと${4-n}人入れます`:'4人そろいました！',o.watch?'始まると、自動で試合が映ります。':n<4?'空いている席を押すと、席を移れます。':'');
   const seat=p=>{const me=d.seats[p]===o.n.uid,away=dAway(o,p);return`<button data-seat="${p}" class="${d.seats[p]?'on':''} ${me?'me':''}" ${o.watch||me||d.seats[p]&&!(host&&away)?'disabled':''}>${d.seats[p]?esc(d.names[p])+(away?'<br><small>通信切れ'+(host?'・押すと空席に':'')+'</small>':''):'空席'}</button>`};
   b.innerHTML=`<div class="num s">${shown(o.code)}</div><div class="seats"><div class="pair"><p>ペア1</p>${seat(0)}${seat(2)}</div><div class="pair"><p>ペア2</p>${seat(1)}${seat(3)}</div></div>`
@@ -943,7 +946,7 @@ function dLobby(b){
 }
 function dEnd(b){
   const o=O,host=o.d.host===o.n.uid;o.wins=G.games;
-  say(`ゲーム！ ${NAME[G.w]}の勝ち`,`ゲームカウント ${G.games[0]}-${G.games[1]}`);
+  say(`ゲーム！ ${winner()}の勝ち`,`ゲームカウント ${G.games[0]}-${G.games[1]}`);
   b.innerHTML=`<p>全${G.shots}球。ポーチ成功：${NAME[0]}${G.poach[0]}回、${NAME[1]}${G.poach[1]}回</p>`+(o.watch?'<p class="or">次のゲームも自動で映ります。</p>':`<button class="go" id="dnext">次のゲームへ（${P((G.srv+1)%4)}のサーブ）</button>${host?'<button class="go alt" id="regroup">席替えをする</button>':''}`);
   dNotice();trend();
 }
